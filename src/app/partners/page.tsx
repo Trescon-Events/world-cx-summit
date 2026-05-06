@@ -9,18 +9,6 @@ type Partner = {
   category?: string;
 };
 
-interface DynamicSponsor {
-  id: string;
-  name: string;
-  logo: string;
-  description: string;
-  tier: "lead" | "strategic" | "associate" | "media";
-  section_label: string;
-  website: string;
-  display_order: number;
-  created_at: string;
-}
-
 const LEGACY_STRATEGIC: Partner[] = [
   {
     name: "Tata Communications",
@@ -193,23 +181,6 @@ const LEGACY_MEDIA = mediaPartners;
 
 export default function PartnersPage() {
   const [active, setActive] = useState<Partner | null>(null);
-  const [dynamicSponsors, setDynamicSponsors] = useState<DynamicSponsor[]>([]);
-
-  useEffect(() => {
-    fetch("/api/sponsors")
-      .then(r => r.ok ? r.json() : [])
-      .then(data => setDynamicSponsors([...data].sort((a: DynamicSponsor, b: DynamicSponsor) => a.display_order - b.display_order)));
-  }, []);
-
-  const dynLead = dynamicSponsors.filter(s => s.tier === "lead");
-  const dynStrategic = dynamicSponsors.filter(s => s.tier === "strategic");
-  const dynAssociate = dynamicSponsors.filter(s => s.tier === "associate");
-  const dynMedia = dynamicSponsors.filter(s => s.tier === "media");
-
-  function dynToPartner(s: DynamicSponsor): Partner {
-    const fallbackCategory = s.tier.charAt(0).toUpperCase() + s.tier.slice(1) + " Sponsor";
-    return { name: s.name, logo: s.logo, desc: s.description, category: s.section_label || fallbackCategory };
-  }
 
   // Lock body scroll when modal is open
   useEffect(() => {
@@ -607,52 +578,16 @@ export default function PartnersPage() {
           </div>
         </div>
 
-        {/* ── Lead Sponsor (dynamic only) ── */}
-        {dynLead.length > 0 && (
-          <div className="pt-section" style={{ paddingBottom: 0 }}>
-            {dynLead.map(s => (
-              <div key={s.id}>
-                <div className="pt-tier-label">
-                  <div className="pt-tier-line gold" />
-                  <span className="pt-tier-text gold">{s.section_label || "Title Sponsor"}</span>
-                  <div className="pt-tier-line gold" />
-                </div>
-              <div
-                style={{
-                  border: "1px solid rgba(201,168,76,0.3)",
-                  background: "rgba(201,168,76,0.04)",
-                  display: "flex", flexDirection: "column",
-                  alignItems: "center", justifyContent: "center",
-                  padding: "40px 32px", marginBottom: 24,
-                  cursor: "pointer",
-                }}
-                onClick={() => setActive(dynToPartner(s))}
-                role="button"
-                tabIndex={0}
-                onKeyDown={e => e.key === "Enter" && setActive(dynToPartner(s))}
-                aria-label={`Learn more about ${s.name}`}
-              >
-                <div style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: "#C9A84C", marginBottom: 20 }}>
-                  {(s.section_label || "Title Sponsor").toUpperCase()}
-                </div>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={s.logo} alt={s.name} style={{ maxWidth: 200, maxHeight: 80, objectFit: "contain", display: "block" }} />
-                {s.name && <div style={{ fontSize: 14, fontWeight: 700, color: "#fff", marginTop: 16 }}>{s.name}</div>}
-              </div>
-              </div>
-            ))}
-          </div>
-        )}
 
         {/* ── Sponsors ── */}
         <div className="pt-section">
 
           <div className="pt-block-head">
             <div className="pt-block-title">Official <em>Sponsors</em></div>
-            <div className="pt-block-count">{dynamicSponsors.length + strategicSponsors.length + LEGACY_ASSOCIATE.length} Partners · 4 June 2026</div>
+            <div className="pt-block-count">{strategicSponsors.length + LEGACY_ASSOCIATE.length} Partners · 4 June 2026</div>
           </div>
 
-          {(dynStrategic.length > 0 || strategicSponsors.length > 0) && (
+          {strategicSponsors.length > 0 && (
             <>
               <div className="pt-tier-label">
                 <div className="pt-tier-line coral" />
@@ -660,17 +595,6 @@ export default function PartnersPage() {
                 <div className="pt-tier-line coral" />
               </div>
               <div className="pt-strategic-row">
-                {dynStrategic.map(s => (
-                  <div key={s.id} className="pt-tile pt-strategic-tile" onClick={() => setActive(dynToPartner(s))} role="button" tabIndex={0} onKeyDown={e => e.key === "Enter" && setActive(dynToPartner(s))} aria-label={`Learn more about ${s.name}`}>
-                    <div className="pt-strategic-badge">Strategic</div>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={s.logo} alt={s.name} />
-                    <div className="pt-tile-hint">
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                      About
-                    </div>
-                  </div>
-                ))}
                 {strategicSponsors.map((s) => (
                   <div key={s.name} className="pt-tile pt-strategic-tile" onClick={() => setActive(s)} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setActive(s)} aria-label={`Learn more about ${s.name}`}>
                     <div className="pt-strategic-badge">Strategic</div>
@@ -686,7 +610,7 @@ export default function PartnersPage() {
             </>
           )}
 
-          {(dynAssociate.length > 0 || LEGACY_ASSOCIATE.length > 0) && (
+          {LEGACY_ASSOCIATE.length > 0 && (
             <>
               <div className="pt-tier-label">
                 <div className="pt-tier-line gold" />
@@ -694,16 +618,6 @@ export default function PartnersPage() {
                 <div className="pt-tier-line gold" />
               </div>
               <div className="pt-associate-grid">
-                {dynAssociate.map(s => (
-                  <div key={s.id} className="pt-tile pt-associate-tile" onClick={() => setActive(dynToPartner(s))} role="button" tabIndex={0} onKeyDown={e => e.key === "Enter" && setActive(dynToPartner(s))} aria-label={`Learn more about ${s.name}`}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={s.logo} alt={s.name} />
-                    <div className="pt-tile-hint">
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                      About
-                    </div>
-                  </div>
-                ))}
                 {LEGACY_ASSOCIATE.map((s) => (
                   <div key={s.name} className="pt-tile pt-associate-tile" onClick={() => setActive(s)} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setActive(s)} aria-label={`Learn more about ${s.name}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -727,16 +641,6 @@ export default function PartnersPage() {
               <h2 className="pt-sec-h2">Our <em>Media</em> Network</h2>
             </div>
             <div className="pt-media-grid">
-              {dynMedia.map(s => (
-                <div key={s.id} className="pt-tile pt-media-tile" onClick={() => setActive(dynToPartner(s))} role="button" tabIndex={0} onKeyDown={e => e.key === "Enter" && setActive(dynToPartner(s))} aria-label={`Learn more about ${s.name}`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={s.logo} alt={s.name} />
-                  <div className="pt-tile-hint">
-                    <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                    Info
-                  </div>
-                </div>
-              ))}
               {LEGACY_MEDIA.map((m) => (
                 <div key={m.name} className="pt-tile pt-media-tile" onClick={() => setActive(m)} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setActive(m)} aria-label={`Learn more about ${m.name}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}

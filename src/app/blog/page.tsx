@@ -1,62 +1,9 @@
-"use client";
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import { blogPosts, BlogPost } from "@/data/blog";
-
-interface DynamicPost {
-  id: string;
-  slug: string;
-  title: string;
-  category: string;
-  categoryColor: "coral" | "gold";
-  author: string;
-  authorTitle: string;
-  excerpt: string;
-  content: string;
-  cover_image: string;
-  cover_alt: string;
-  published: boolean;
-  publish_date: string;
-  read_time: string;
-  created_at: string;
-  updated_at: string;
-}
-
-function dynToPost(d: DynamicPost): BlogPost {
-  return {
-    slug: d.slug,
-    title: d.title,
-    category: d.category,
-    categoryColor: d.categoryColor,
-    author: d.author,
-    authorTitle: d.authorTitle,
-    publishDate: d.publish_date,
-    readTime: d.read_time,
-    excerpt: d.excerpt,
-    coverImage: d.cover_image,
-    coverAlt: d.cover_alt,
-    content: d.content,
-  };
-}
+import { blogPosts } from "@/data/blog";
 
 export default function BlogPage() {
-  const [allPosts, setAllPosts] = useState<BlogPost[]>([]);
-
-  useEffect(() => {
-    fetch("/api/blog")
-      .then(r => r.ok ? r.json() : [])
-      .then((dynamic: DynamicPost[]) => {
-        const dynConverted = dynamic.map(dynToPost);
-        const dynSlugs = new Set(dynConverted.map(p => p.slug));
-        const legacyFiltered = blogPosts.filter(p => !dynSlugs.has(p.slug));
-        setAllPosts([...dynConverted, ...legacyFiltered]);
-      });
-  }, []);
-
-  // While loading, show hardcoded posts
-  const displayPosts = allPosts.length > 0 ? allPosts : blogPosts;
-  const featured = displayPosts[0];
-  const rest = displayPosts.slice(1);
+  const featured = blogPosts[0];
+  const rest = blogPosts.slice(1);
 
   return (
     <>

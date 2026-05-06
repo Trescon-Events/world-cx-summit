@@ -1,20 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
 import Link from "next/link";
 
 const BASE = "/speakers/";
-
-interface DynamicSpeaker {
-  id: string;
-  name: string;
-  title: string;
-  company: string;
-  photo: string;
-  bio: string;
-  edition: "2026" | "2025";
-  display_order: number;
-  created_at: string;
-}
 
 const LEGACY_SPEAKERS = [
   { name: "Gurpreet Jolly",      title: "Head - CX Operations & Service Delivery",              company: "AJIO",                  img: `${BASE}Gurpreet.png`              },
@@ -43,17 +30,6 @@ const LEGACY_SPEAKERS = [
 ];
 
 export default function SpeakersPage() {
-  const [confirmedSpeakers, setConfirmedSpeakers] = useState<DynamicSpeaker[]>([]);
-
-  useEffect(() => {
-    fetch("/api/speakers")
-      .then(r => r.ok ? r.json() : [])
-      .then(data => setConfirmedSpeakers(
-        data
-          .filter((s: DynamicSpeaker) => s.edition === "2026")
-          .sort((a: DynamicSpeaker, b: DynamicSpeaker) => a.display_order - b.display_order)
-      ));
-  }, []);
 
   return (
     <>
@@ -303,12 +279,10 @@ export default function SpeakersPage() {
               <p className="spk-sub">
                 World CX Summit has brought together the most senior customer experience minds from India&apos;s top enterprises. Here are the leaders from our previous edition.
               </p>
-              {confirmedSpeakers.length === 0 && (
-                <div className="spk-badge">
+              <div className="spk-badge">
                   <span className="spk-badge-dot" />
                   2026 Speaker Lineup — Announcements Coming Soon
                 </div>
-              )}
             </div>
             <Link href="/enquire" className="wcx-btn-outline">
               Apply to Speak
@@ -319,57 +293,6 @@ export default function SpeakersPage() {
 
         {/* Body */}
         <div className="spk-body">
-
-          {/* 2026 Confirmed speakers */}
-          {confirmedSpeakers.length > 0 && (
-            <div className="spk-2026-section">
-              <div className="spk-2026-heading">
-                <div className="spk-2026-label">Confirmed Speakers &middot; 2026</div>
-                <div className="spk-2026-line" />
-              </div>
-              <div className="spk-grid">
-                {confirmedSpeakers.map(s => {
-                  const initials = s.name.split(" ").slice(0,2).map(w => w[0]).join("");
-                  return (
-                    <div key={s.id} className="spk-card">
-                      <div className="spk-img-wrap">
-                        {s.photo ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={s.photo}
-                            alt={s.name}
-                            className="spk-img"
-                            onError={e => {
-                              const wrap = (e.target as HTMLImageElement).parentElement!;
-                              (e.target as HTMLImageElement).style.display = "none";
-                              if (!wrap.querySelector(".spk-fallback")) {
-                                const fb = document.createElement("div");
-                                fb.className = "spk-fallback";
-                                fb.innerHTML = `<span class="spk-fallback-initials">${initials}</span>`;
-                                wrap.prepend(fb);
-                              }
-                            }}
-                          />
-                        ) : (
-                          <div className="spk-fallback">
-                            <span className="spk-fallback-initials">{initials}</span>
-                          </div>
-                        )}
-                        <div className="spk-img-overlay" />
-                        <div className="spk-company-pill">{s.company}</div>
-                        <div className="spk-year-badge">2026</div>
-                      </div>
-                      <div className="spk-bar" />
-                      <div className="spk-info">
-                        <div className="spk-name">{s.name}</div>
-                        <div className="spk-role">{s.title}</div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
 
           {/* 2025 Legacy speakers */}
           <div className="spk-section-head">

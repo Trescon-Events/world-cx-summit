@@ -1,78 +1,12 @@
 "use client";
-import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { blogPosts, BlogPost } from "@/data/blog";
 
-interface DynamicPost {
-  id: string;
-  slug: string;
-  title: string;
-  category: string;
-  categoryColor: "coral" | "gold";
-  author: string;
-  authorTitle: string;
-  excerpt: string;
-  content: string;
-  cover_image: string;
-  cover_alt: string;
-  published: boolean;
-  publish_date: string;
-  read_time: string;
-  created_at: string;
-  updated_at: string;
-}
-
-function dynToPost(d: DynamicPost): BlogPost {
-  return {
-    slug: d.slug,
-    title: d.title,
-    category: d.category,
-    categoryColor: d.categoryColor,
-    author: d.author,
-    authorTitle: d.authorTitle,
-    publishDate: d.publish_date,
-    readTime: d.read_time,
-    excerpt: d.excerpt,
-    coverImage: d.cover_image,
-    coverAlt: d.cover_alt,
-    content: d.content,
-  };
-}
-
 export default function BlogPostPage() {
   const params = useParams();
   const slug = typeof params.slug === "string" ? params.slug : Array.isArray(params.slug) ? params.slug[0] : "";
-  const [post, setPost] = useState<BlogPost | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    if (!slug) return;
-    // First check hardcoded posts for instant render
-    const legacy = blogPosts.find(p => p.slug === slug);
-    if (legacy) setPost(legacy);
-
-    fetch("/api/blog")
-      .then(r => r.ok ? r.json() : [])
-      .then((dynamic: DynamicPost[]) => {
-        const found = dynamic.find(p => p.slug === slug);
-        if (found) {
-          setPost(dynToPost(found));
-        } else if (!legacy) {
-          setPost(null);
-        }
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
-  }, [slug]);
-
-  if (loading && !post) {
-    return (
-      <div style={{ background: "#0A1628", minHeight: "100vh", paddingTop: 72, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <div style={{ color: "rgba(255,255,255,0.3)", fontSize: 13 }}>Loading...</div>
-      </div>
-    );
-  }
+  const post: BlogPost | undefined = blogPosts.find(p => p.slug === slug);
 
   if (!post) {
     return (

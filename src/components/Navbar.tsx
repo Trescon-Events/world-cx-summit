@@ -15,6 +15,7 @@ export default function Navbar() {
 
   const links = [
     { href: "/",         label: "Home"     },
+    { href: "/attend",   label: "Attend"   },
     { href: "/agenda",   label: "Agenda"   },
     { href: "/speakers", label: "Speakers" },
     { href: "/partners", label: "Partners" },
