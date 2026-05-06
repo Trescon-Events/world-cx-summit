@@ -110,9 +110,9 @@ export default function EnquirePage() {
           background: var(--coral);
         }
         .eq-h1 {
-          font-size: clamp(26px, 3.2vw, 44px);
+          font-size: clamp(28px, 4vw, 54px);
           font-weight: 900; letter-spacing: -0.03em;
-          color: #fff; line-height: 1.1; margin: 0 0 18px;
+          color: #fff; line-height: 1.12; margin: 0 0 18px;
         }
         .eq-h1 em { font-style: normal; color: var(--coral); }
         .eq-desc {

@@ -180,9 +180,9 @@ export default function AgendaPage() {
           text-transform: uppercase; color: var(--coral); margin-bottom: 12px;
         }
         .ag-h1 {
-          font-size: clamp(32px, 5vw, 64px); font-weight: 900;
-          letter-spacing: -0.03em; color: #fff; line-height: 1.05;
-          text-transform: uppercase; margin-bottom: 20px;
+          font-size: clamp(28px, 4vw, 54px); font-weight: 900;
+          letter-spacing: -0.03em; color: #fff; line-height: 1.12;
+          margin-bottom: 20px;
         }
         .ag-h1 em { color: var(--gold); font-style: normal; }
         .ag-h2 {
@@ -626,7 +626,7 @@ export default function AgendaPage() {
             <div className="ag-cfs-hero">
               <div className="ag-cfs-inner">
                 <div className="ag-overline">Applications Open</div>
-                <h1 className="ag-h1" style={{ fontSize: "clamp(28px, 4vw, 52px)" }}>
+                <h1 className="ag-h1">
                   Share Your<br /><em>CX Story</em>
                 </h1>
                 <p className="ag-lead" style={{ margin: "0 auto 36px", textAlign: "center" }}>

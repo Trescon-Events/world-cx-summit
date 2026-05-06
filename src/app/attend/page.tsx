@@ -162,13 +162,12 @@ export default function AttendPage() {
           background: var(--coral); flex-shrink: 0;
         }
         .att-h1 {
-          font-size: clamp(32px, 5vw, 64px);
+          font-size: clamp(28px, 4vw, 54px);
           font-weight: 900;
           letter-spacing: -0.03em;
           color: #fff;
-          line-height: 1.05;
+          line-height: 1.12;
           margin-bottom: 20px;
-          text-transform: uppercase;
         }
         .att-h1 span { color: var(--gold); }
         .att-sub {

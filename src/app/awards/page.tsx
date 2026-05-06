@@ -255,9 +255,9 @@ export default function AwardsPage() {
           background: var(--gold); flex-shrink: 0; opacity: 0.60;
         }
         .aw-h1 {
-          font-size: clamp(28px, 5vw, 64px);
+          font-size: clamp(28px, 4vw, 54px);
           font-weight: 900; letter-spacing: -0.03em;
-          line-height: 1.0; color: #fff; margin: 0 0 16px;
+          line-height: 1.12; color: #fff; margin: 0 0 16px;
         }
         .aw-h1 span { color: var(--gold); }
         .aw-sub {

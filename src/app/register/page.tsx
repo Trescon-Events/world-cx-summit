@@ -102,9 +102,9 @@ export default function RegisterPage() {
           background: var(--coral); opacity: 0.60; flex-shrink: 0;
         }
         .rg-h1 {
-          font-size: clamp(30px, 4.5vw, 52px);
+          font-size: clamp(28px, 4vw, 54px);
           font-weight: 900; letter-spacing: -0.03em;
-          color: #fff; line-height: 1.05; margin: 0 0 18px;
+          color: #fff; line-height: 1.12; margin: 0 0 18px;
         }
         .rg-h1 em { font-style: normal; color: var(--coral); }
         .rg-sub {

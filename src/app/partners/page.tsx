@@ -251,9 +251,9 @@ export default function PartnersPage() {
           background: var(--coral); flex-shrink: 0; opacity: 0.60;
         }
         .pt-h1 {
-          font-size: clamp(24px, 3.8vw, 46px);
+          font-size: clamp(28px, 4vw, 54px);
           font-weight: 900; letter-spacing: -0.03em;
-          line-height: 1.05; color: #fff; margin: 0;
+          line-height: 1.12; color: #fff; margin: 0;
         }
         .pt-h1 em { font-style: normal; color: var(--coral); }
 

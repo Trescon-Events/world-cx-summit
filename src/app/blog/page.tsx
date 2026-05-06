@@ -41,9 +41,9 @@ export default function BlogPage() {
           background: var(--coral); flex-shrink: 0;
         }
         .blp-h1 {
-          font-size: clamp(28px, 4vw, 52px);
+          font-size: clamp(28px, 4vw, 54px);
           font-weight: 900; letter-spacing: -0.03em;
-          color: #fff; line-height: 1.08; margin: 0 0 14px;
+          color: #fff; line-height: 1.12; margin: 0 0 14px;
         }
         .blp-h1 span { color: var(--coral); }
         .blp-sub {

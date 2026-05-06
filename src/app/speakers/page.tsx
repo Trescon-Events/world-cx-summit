@@ -74,9 +74,9 @@ export default function SpeakersPage() {
           background: var(--gold); flex-shrink: 0;
         }
         .spk-h1 {
-          font-size: clamp(28px, 4vw, 52px);
+          font-size: clamp(28px, 4vw, 54px);
           font-weight: 900; letter-spacing: -0.03em;
-          color: #fff; line-height: 1.1; margin-bottom: 14px;
+          color: #fff; line-height: 1.12; margin-bottom: 14px;
         }
         .spk-h1 span { color: var(--gold); }
         .spk-sub {
