@@ -92,15 +92,15 @@ export default function SponsorshipSection() {
         }
         .sp-stat:last-child { border-right: none; }
         .sp-stat-n {
-          font-size: 28px; font-weight: 900;
-          letter-spacing: -0.04em; color: #fff;
+          font-size: 32px; font-weight: 900;
+          letter-spacing: -0.02em; color: var(--gold);
           line-height: 1; margin-bottom: 4px;
         }
-        .sp-stat-n span { color: var(--coral); }
+        .sp-stat-n span { color: var(--gold); }
         .sp-stat-l {
           font-size: 9px; font-weight: 700;
-          letter-spacing: 0.16em; text-transform: uppercase;
-          color: var(--text-muted);
+          letter-spacing: 0.14em; text-transform: uppercase;
+          color: rgba(255,255,255,0.45);
         }
 
         /* Buttons */

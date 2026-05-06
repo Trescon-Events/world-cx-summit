@@ -237,16 +237,16 @@ export default function AttendPage() {
         }
         .att-stat:hover { background: rgba(54,188,176,0.05); }
         .att-stat-val {
-          font-size: clamp(40px, 5vw, 64px);
+          font-size: 32px;
           font-weight: 900;
-          letter-spacing: -0.04em;
+          letter-spacing: -0.02em;
           color: var(--gold);
           line-height: 1;
           margin-bottom: 8px;
         }
         .att-stat-lbl {
-          font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
-          text-transform: uppercase; color: rgba(255,255,255,0.4);
+          font-size: 9px; font-weight: 700; letter-spacing: 0.14em;
+          text-transform: uppercase; color: rgba(255,255,255,0.45);
         }
 
         /* What to expect */

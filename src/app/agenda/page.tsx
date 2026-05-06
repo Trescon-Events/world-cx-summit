@@ -215,12 +215,12 @@ export default function AgendaPage() {
         }
         .ag-ov-stat { text-align: center; }
         .ag-ov-stat-val {
-          font-size: clamp(32px, 4vw, 52px); font-weight: 900;
-          letter-spacing: -0.04em; color: var(--gold); line-height: 1;
+          font-size: 32px; font-weight: 900;
+          letter-spacing: -0.02em; color: var(--gold); line-height: 1;
         }
         .ag-ov-stat-lbl {
-          font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
-          text-transform: uppercase; color: rgba(255,255,255,0.35);
+          font-size: 9px; font-weight: 700; letter-spacing: 0.14em;
+          text-transform: uppercase; color: rgba(255,255,255,0.45);
           margin-top: 6px;
         }
         .ag-ov-grid {
