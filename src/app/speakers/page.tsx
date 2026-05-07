@@ -1,35 +1,35 @@
 "use client";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 
-const BASE = "/speakers/";
+const PASS_URL = "https://konfhub.com/checkout/world-cx-summit-awards?ticketId=93844%7C1%3B&selectedCode=MKTWEBSITE";
 
-const LEGACY_SPEAKERS = [
-  { name: "Gurpreet Jolly",      title: "Head - CX Operations & Service Delivery",              company: "AJIO",                  img: `${BASE}Gurpreet.png`              },
-  { name: "Deepak Maloo",        title: "AVP, Customer Experience & Restaurant Experience",      company: "Swiggy",                img: `${BASE}Deepak.png`                },
-  { name: "Priya Chakravarthy",  title: "Vice President - Experience",                           company: "BluSmart",               img: `${BASE}Priya.png`                 },
-  { name: "Nikhil Godbole",      title: "Group Head of Customer Service",                        company: "Jupiter Money",          img: `${BASE}Nikhil.png`                },
-  { name: "Rahul Poddar",        title: "Country Head - Martech",                                company: "Narayana Health",        img: `${BASE}Rahul.png`                 },
-  { name: "Rahul Garg",          title: "Head - Customer Experience",                            company: "Tata Play",              img: `${BASE}Rahul-Garg.png`            },
-  { name: "Deepak Nayak",        title: "Sr Vice President - Customer Experience",               company: "Gameskraft",             img: `${BASE}Deepak-Nayak.png`          },
-  { name: "Satish Patil",        title: "Director - CX",                                         company: "Samsung Research India", img: `${BASE}Satish-Patil.png`          },
-  { name: "Vindhya Shanmugam",   title: "Head - Customer Experience",                            company: "Myntra",                 img: `${BASE}Vindhya.png`               },
-  { name: "Pinkustar Borah",     title: "Head - Customer Experience",                            company: "Hindustan Unilever",     img: `${BASE}Pinkustar.png`             },
-  { name: "Kalyani Seshadri",    title: "Head - CX & Loyalty",                                   company: "Titan / Tanishq",        img: `${BASE}Kalyani.png`               },
-  { name: "Satish Bettadapur",   title: "Director - Customer Experience",                        company: "HP",                     img: `${BASE}Satish.png`                },
-  { name: "Lakshman Velayutham", title: "Head - Customer Service",                               company: "Ujjivan Small Finance Bank", img: `${BASE}Lakshman.png`          },
-  { name: "Sirishkar B",         title: "Vice President - CX Solutions",                         company: "Tata Communications",    img: `${BASE}Sirishkar.png`             },
-  { name: "Ankit Goenka",        title: "Chief Customer Officer",                                company: "Bajaj Allianz",          img: `${BASE}Ankit.png`                 },
-  { name: "Komal Prasad B",      title: "Head - Customer Experience & CRM",                      company: "Prestige Group",         img: `${BASE}Komal.png`                 },
-  { name: "Tanuj Diwan",         title: "Co-Founder",                                            company: "SurveySensum",           img: `${BASE}Tanuj.png`                 },
-  { name: "Ramanathan RV",       title: "Head - Customer Success & CX",                          company: "Hyperface",              img: `${BASE}Ramanathan.png`            },
-  { name: "Rakhi Rana",          title: "Head - Customer Experience",                            company: "Drools",                 img: `${BASE}Rakhi.png`                 },
-  { name: "Kedar Ravangave",     title: "Head - Customer Experience",                            company: "Amazon India",           img: `${BASE}Kedar.png`                 },
-  { name: "Rajnish Sharma",      title: "Chief Executive Officer",                               company: "ICCS",                   img: `${BASE}Rajnish.png`               },
-  { name: "Anand Viswanathan",   title: "Vice President - CX Solutions",                         company: "Tata Communications",    img: `${BASE}Anand.png`                 },
-  { name: "Aravindan S",         title: "Director - Customer Experience",                        company: "Tata Communications",    img: `${BASE}Aravindan.png`             },
-];
+interface Speaker {
+  id: string;
+  name: string;
+  title: string;
+  company: string;
+  img: string;
+  bio: string;
+  linkedin: string;
+  twitter: string;
+}
 
 export default function SpeakersPage() {
+  const [speakers, setSpeakers] = useState<Speaker[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    fetch("/api/speakers")
+      .then(r => r.json())
+      .then(d => {
+        setSpeakers(d.speakers ?? []);
+        if (d.error) setError(d.error);
+      })
+      .catch(() => setError("Failed to load speakers"))
+      .finally(() => setLoading(false));
+  }, []);
 
   return (
     <>
@@ -107,25 +107,6 @@ export default function SpeakersPage() {
           padding: 64px 40px 100px;
         }
 
-        /* 2026 Confirmed section */
-        .spk-2026-section {
-          margin-bottom: 64px;
-        }
-        .spk-2026-heading {
-          display: flex; align-items: center; gap: 16px;
-          margin-bottom: 32px;
-        }
-        .spk-2026-label {
-          display: inline-flex; align-items: center; gap: 8px;
-          font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
-          text-transform: uppercase; color: #36BCB0;
-          border-left: 3px solid #36BCB0; padding-left: 12px;
-        }
-        .spk-2026-line {
-          flex: 1; height: 1px;
-          background: linear-gradient(90deg, rgba(54,188,176,0.3), transparent);
-        }
-
         /* Section heading */
         .spk-section-head {
           display: flex; align-items: center; gap: 16px;
@@ -133,8 +114,9 @@ export default function SpeakersPage() {
         }
         .spk-section-label {
           font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
-          text-transform: uppercase; color: var(--text-muted);
+          text-transform: uppercase; color: var(--text-muted); white-space: nowrap;
         }
+        .spk-section-label.live { color: #36BCB0; }
         .spk-section-line {
           flex: 1; height: 1px;
           background: linear-gradient(90deg, var(--border), transparent);
@@ -165,12 +147,9 @@ export default function SpeakersPage() {
         }
         .spk-img-wrap::after {
           content: '';
-          position: absolute;
-          inset: 0;
-          box-shadow: inset 0 0 32px rgba(54,188,176,0.22),
-                      inset 0 0 8px  rgba(54,188,176,0.10);
-          pointer-events: none;
-          z-index: 3;
+          position: absolute; inset: 0;
+          box-shadow: inset 0 0 32px rgba(54,188,176,0.22), inset 0 0 8px rgba(54,188,176,0.10);
+          pointer-events: none; z-index: 3;
         }
         .spk-img {
           width: 100%; height: 100%;
@@ -178,26 +157,19 @@ export default function SpeakersPage() {
           transition: transform 0.5s ease; display: block;
         }
         .spk-card:hover .spk-img { transform: scale(1.05); }
-        .spk-img-tint { display: none; }
         .spk-img-overlay {
           position: absolute; inset: 0;
           background: linear-gradient(to bottom, transparent 50%, rgba(10,22,40,0.7) 80%, rgba(10,22,40,0.95) 100%);
           z-index: 2;
         }
-        .spk-company-pill { z-index: 3; }
         .spk-fallback {
           width: 100%; height: 100%;
-          display: flex;
-          align-items: center;
-          justify-content: center;
+          display: flex; align-items: center; justify-content: center;
           background: linear-gradient(135deg, #0F1E38 0%, #152233 100%);
         }
         .spk-fallback-initials {
-          font-size: 48px;
-          font-weight: 900;
-          letter-spacing: -0.03em;
-          color: rgba(201,168,76,0.35);
-          user-select: none;
+          font-size: 48px; font-weight: 900; letter-spacing: -0.03em;
+          color: rgba(201,168,76,0.35); user-select: none;
         }
         .spk-company-pill {
           position: absolute; bottom: 14px; left: 14px;
@@ -206,14 +178,6 @@ export default function SpeakersPage() {
           background: rgba(10,22,40,0.80); backdrop-filter: blur(8px);
           border: 1px solid rgba(201,168,76,0.25); padding: 5px 12px;
           z-index: 3;
-        }
-        .spk-year-badge {
-          position: absolute; top: 12px; right: 12px;
-          font-size: 9px; font-weight: 700; letter-spacing: 0.14em;
-          text-transform: uppercase; color: #C9A84C;
-          background: rgba(201,168,76,0.15);
-          border: 1px solid rgba(201,168,76,0.30);
-          padding: 3px 8px; z-index: 4;
         }
         .spk-bar {
           height: 2px;
@@ -229,14 +193,58 @@ export default function SpeakersPage() {
         }
         .spk-role { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
 
-        /* 2026 CTA section */
+        /* Loading skeleton */
+        .spk-skeleton-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 16px; margin-bottom: 64px;
+        }
+        .spk-skeleton-card {
+          background: var(--bg-surface); border: 1px solid var(--border);
+          overflow: hidden;
+        }
+        .spk-skeleton-img {
+          aspect-ratio: 3/4;
+          background: linear-gradient(90deg, #0F1E38 25%, #152233 50%, #0F1E38 75%);
+          background-size: 200% 100%;
+          animation: shimmer 1.5s infinite;
+        }
+        .spk-skeleton-text {
+          padding: 18px 20px;
+        }
+        .spk-skeleton-line {
+          height: 12px; border-radius: 4px; margin-bottom: 8px;
+          background: linear-gradient(90deg, #0F1E38 25%, #152233 50%, #0F1E38 75%);
+          background-size: 200% 100%;
+          animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+          0% { background-position: 200% 0; }
+          100% { background-position: -200% 0; }
+        }
+
+        /* Coming soon state */
+        .spk-coming-soon {
+          text-align: center; padding: 80px 40px;
+          background: var(--bg-surface); border: 1px solid var(--border);
+          margin-bottom: 64px;
+        }
+        .spk-cs-icon {
+          width: 64px; height: 64px; border-radius: 50%;
+          background: rgba(201,168,76,0.10); border: 1px solid rgba(201,168,76,0.25);
+          display: flex; align-items: center; justify-content: center;
+          margin: 0 auto 24px; color: var(--gold);
+        }
+        .spk-cs-title { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+        .spk-cs-sub { font-size: 14px; color: var(--text-muted); max-width: 440px; margin: 0 auto; line-height: 1.65; }
+
+        /* CTA */
         .spk-cta-box {
           background: var(--bg-surface);
           border: 1px solid rgba(201,168,76,0.15);
           padding: 48px 40px;
           text-align: center;
-          position: relative;
-          overflow: hidden;
+          position: relative; overflow: hidden;
         }
         .spk-cta-box::before {
           content: '';
@@ -251,19 +259,18 @@ export default function SpeakersPage() {
         .spk-cta-h3 span { color: var(--gold); }
         .spk-cta-p {
           font-size: 14px; color: var(--text-body);
-          max-width: 480px; margin: 0 auto 28px;
-          line-height: 1.7;
+          max-width: 480px; margin: 0 auto 28px; line-height: 1.7;
         }
         .spk-cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
-        @media (max-width: 1024px) { .spk-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 1024px) { .spk-grid, .spk-skeleton-grid { grid-template-columns: repeat(3, 1fr); } }
         @media (max-width: 768px) {
-          .spk-grid { grid-template-columns: repeat(2, 1fr); }
+          .spk-grid, .spk-skeleton-grid { grid-template-columns: repeat(2, 1fr); }
           .spk-hero { padding: 56px 24px 48px; }
           .spk-body { padding: 40px 24px 72px; }
         }
         @media (max-width: 480px) {
-          .spk-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+          .spk-grid, .spk-skeleton-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
           .spk-cta-box { padding: 36px 24px; }
         }
       `}</style>
@@ -275,14 +282,17 @@ export default function SpeakersPage() {
           <div className="spk-hero-inner">
             <div>
               <div className="spk-overline">Speaker Lineup</div>
-              <h1 className="spk-h1"><span>Past Speakers</span><br />Who Shaped the Conversation</h1>
+              <h1 className="spk-h1">
+                <span>World CX Summit</span><br />
+                2026 Speakers
+              </h1>
               <p className="spk-sub">
-                World CX Summit has brought together the most senior customer experience minds from India&apos;s top enterprises. Here are the leaders from our previous edition.
+                India&apos;s most senior customer experience leaders — keynote speakers, panellists, and fireside guests for 4 June 2026 in Bengaluru.
               </p>
               <div className="spk-badge">
-                  <span className="spk-badge-dot" />
-                  2026 Speaker Lineup — Announcements Coming Soon
-                </div>
+                <span className="spk-badge-dot" />
+                {loading ? "Loading lineup…" : speakers.length > 0 ? `${speakers.length} Confirmed Speakers` : "Lineup Announcements Coming Soon"}
+              </div>
             </div>
             <Link href="/enquire" className="wcx-btn-outline">
               Apply to Speak
@@ -294,60 +304,115 @@ export default function SpeakersPage() {
         {/* Body */}
         <div className="spk-body">
 
-          {/* 2025 Legacy speakers */}
-          <div className="spk-section-head">
-            <div className="spk-section-label">Previous Edition — {LEGACY_SPEAKERS.length} Speakers</div>
-            <div className="spk-section-line" />
-          </div>
+          {/* Loading state */}
+          {loading && (
+            <>
+              <div className="spk-section-head">
+                <div className="spk-section-label live">Loading speakers…</div>
+                <div className="spk-section-line" />
+              </div>
+              <div className="spk-skeleton-grid">
+                {Array.from({ length: 8 }).map((_, i) => (
+                  <div key={i} className="spk-skeleton-card">
+                    <div className="spk-skeleton-img" />
+                    <div className="spk-skeleton-text">
+                      <div className="spk-skeleton-line" style={{ width: "70%" }} />
+                      <div className="spk-skeleton-line" style={{ width: "50%" }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
 
-          <div className="spk-grid">
-            {LEGACY_SPEAKERS.map((s) => {
-              const initials = s.name.split(" ").slice(0,2).map((w) => w[0]).join("");
-              return (
-                <div key={s.name} className="spk-card">
-                  <div className="spk-img-wrap">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={s.img}
-                      alt={s.name}
-                      className="spk-img"
-                      onError={(e) => {
-                        const wrap = (e.target as HTMLImageElement).parentElement!;
-                        (e.target as HTMLImageElement).style.display = "none";
-                        if (!wrap.querySelector(".spk-fallback")) {
-                          const fb = document.createElement("div");
-                          fb.className = "spk-fallback";
-                          fb.innerHTML = `<span class="spk-fallback-initials">${initials}</span>`;
-                          wrap.prepend(fb);
-                        }
-                      }}
-                    />
-                    <div className="spk-img-tint" />
-                    <div className="spk-img-overlay" />
-                    <div className="spk-company-pill">{s.company}</div>
-                  </div>
-                  <div className="spk-bar" />
-                  <div className="spk-info">
-                    <div className="spk-name">{s.name}</div>
-                    <div className="spk-role">{s.title}</div>
-                  </div>
+          {/* Speakers loaded */}
+          {!loading && speakers.length > 0 && (
+            <>
+              <div className="spk-section-head">
+                <div className="spk-section-label live">2026 Confirmed — {speakers.length} Speakers</div>
+                <div className="spk-section-line" />
+              </div>
+
+              <div className="spk-grid">
+                {speakers.map((s) => {
+                  const initials = s.name.split(" ").slice(0, 2).map(w => w[0]).join("");
+                  return (
+                    <div key={s.id || s.name} className="spk-card">
+                      <div className="spk-img-wrap">
+                        {s.img ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={s.img}
+                            alt={s.name}
+                            className="spk-img"
+                            onError={(e) => {
+                              const wrap = (e.target as HTMLImageElement).parentElement!;
+                              (e.target as HTMLImageElement).style.display = "none";
+                              if (!wrap.querySelector(".spk-fallback")) {
+                                const fb = document.createElement("div");
+                                fb.className = "spk-fallback";
+                                fb.innerHTML = `<span class="spk-fallback-initials">${initials}</span>`;
+                                wrap.prepend(fb);
+                              }
+                            }}
+                          />
+                        ) : (
+                          <div className="spk-fallback">
+                            <span className="spk-fallback-initials">{initials}</span>
+                          </div>
+                        )}
+                        <div className="spk-img-overlay" />
+                        {s.company && <div className="spk-company-pill">{s.company}</div>}
+                      </div>
+                      <div className="spk-bar" />
+                      <div className="spk-info">
+                        <div className="spk-name">{s.name}</div>
+                        <div className="spk-role">{s.title}</div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
+
+          {/* No speakers — coming soon */}
+          {!loading && speakers.length === 0 && (
+            <>
+              <div className="spk-section-head">
+                <div className="spk-section-label">2026 Speaker Lineup</div>
+                <div className="spk-section-line" />
+              </div>
+              <div className="spk-coming-soon">
+                <div className="spk-cs-icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
                 </div>
-              );
-            })}
-          </div>
+                <div className="spk-cs-title">Speaker Announcements Coming Soon</div>
+                <div className="spk-cs-sub">
+                  The 2026 speaker lineup is being curated right now.
+                  Applications to speak are open — join 400+ senior CX leaders on 4 June 2026 in Bengaluru.
+                  {error && <span style={{ display: "block", marginTop: 12, color: "rgba(255,255,255,0.25)", fontSize: 11 }}>{error}</span>}
+                </div>
+              </div>
+            </>
+          )}
 
-          {/* 2026 CTA */}
+          {/* CTA */}
           <div className="spk-cta-box">
-            <div className="spk-cta-h3">Ready for <span>2026?</span></div>
+            <div className="spk-cta-h3">Want to speak at <span>World CX Summit 2026?</span></div>
             <p className="spk-cta-p">
-              The 2026 speaker lineup is being curated right now. Applications to speak are open — join 400+ senior CX leaders on 4 June 2026 in Bengaluru.
+              Applications for keynotes, panel discussions, and fireside chats are open.
+              Join 400+ senior CX leaders on stage in Bengaluru.
             </p>
             <div className="spk-cta-btns">
               <Link href="/enquire" className="wcx-btn-gold">
                 Apply to Speak
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </Link>
-              <a href="https://konfhub.com/checkout/world-cx-summit-awards?ticketId=93844%7C1%3B&selectedCode=MKTWEBSITE" target="_blank" rel="noopener noreferrer" className="wcx-btn-primary">
+              <a href={PASS_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-primary">
                 Get Your Pass
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>

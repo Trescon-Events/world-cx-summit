@@ -9,10 +9,10 @@
   --gold:         #C9A84C;
   --gold-light:   #DBC06A;
   --indigo:       #2BA89D;
-  --border:       rgba(255,255,255,0.08);
-  --border-coral: rgba(54,188,176,0.25);
-  --text-body:    rgba(255,255,255,0.70);
-  --text-muted:   rgba(255,255,255,0.40);
+  --border:       rgba(255,255,255,0.10);
+  --border-coral: rgba(54,188,176,0.30);
+  --text-body:    rgba(255,255,255,0.88);
+  --text-muted:   rgba(255,255,255,0.58);
 }
 
 html { scroll-behavior: smooth; }
@@ -21,7 +21,11 @@ body {
   background: var(--bg-primary);
   color: #fff;
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
@@ -42,7 +46,7 @@ img, video { display: block; max-width: 100%; }
   text-transform: uppercase;
   padding: 14px 32px;
   border: none;
-  border-radius: 10px;
+  border-radius: 14px;
   cursor: pointer;
   transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
   white-space: nowrap;
@@ -68,7 +72,7 @@ img, video { display: block; max-width: 100%; }
   text-transform: uppercase;
   padding: 13px 32px;
   border: 1.5px solid rgba(255,255,255,0.30);
-  border-radius: 10px;
+  border-radius: 14px;
   cursor: pointer;
   transition: border-color 0.2s, color 0.2s, transform 0.2s;
   white-space: nowrap;
@@ -96,7 +100,7 @@ img, video { display: block; max-width: 100%; }
   text-transform: uppercase;
   padding: 14px 32px;
   border: none;
-  border-radius: 10px;
+  border-radius: 14px;
   cursor: pointer;
   transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
   white-space: nowrap;
@@ -112,7 +116,7 @@ img, video { display: block; max-width: 100%; }
 
 /* ── Global card / box rounded corners ── */
 
-/* Large cards → 16px radius */
+/* Large cards → 20px radius */
 .wcx-about-card, .wcx-spk-card, .tst-card, .bl-card,
 .wcx-topic-card,
 .ag-ov-card, .ag-session-card, .ag-cfs-card, .ag-pillar,
@@ -121,16 +125,20 @@ img, video { display: block; max-width: 100%; }
 .aw-award-card, .aw-crit-card, .aw-jury-card, .aw-why-card, .aw-step,
 .rg-spons-card, .rg-delegate-wrap, .rg-why-item,
 .bl-featured, .eq-wrap,
-.hap-card { border-radius: 16px !important; }
+.hap-card,
+.net-split-panel, .net-pre-event-box, .net-app-band,
+.net-phone-session-card { border-radius: 20px !important; }
 
-/* Smaller tiles → 12px radius */
+/* Smaller tiles → 14px radius */
 .mp-tile, .mp-spons-tile,
-.pt-tile, .pt-associate-tile, .pt-strategic-tile, .pt-media-tile { border-radius: 12px !important; }
+.pt-tile, .pt-associate-tile, .pt-strategic-tile, .pt-media-tile,
+.net-ind-tag, .net-role-row { border-radius: 14px !important; }
 
 /* ── Ensure cards without a border get one (glow needs a border to show) ── */
 .bl-card, .hap-card, .wcx-topic-card,
 .att-benefit-card, .aw-step, .rg-why-item,
-.bl-featured { border: 1px solid rgba(255,255,255,0.07); }
+.net-split-panel, .net-pre-event-box,
+.bl-featured { border: 1px solid rgba(255,255,255,0.09); }
 
 /* ── Smooth transitions on all cards ── */
 .wcx-about-card, .wcx-spk-card, .tst-card, .bl-card,
@@ -143,8 +151,9 @@ img, video { display: block; max-width: 100%; }
 .aw-award-card, .aw-crit-card, .aw-jury-card, .aw-why-card, .aw-step,
 .rg-spons-card, .rg-delegate-wrap, .rg-why-item,
 .bl-featured, .eq-wrap,
-.hap-card {
-  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s, background 0.25s !important;
+.hap-card,
+.net-split-panel, .net-pre-event-box {
+  transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease, background 0.25s ease !important;
 }
 
 /* ── Teal glow on hover — primary cards ── */
@@ -156,37 +165,56 @@ img, video { display: block; max-width: 100%; }
 .aw-crit-card:hover, .aw-why-card:hover, .aw-step:hover,
 .rg-delegate-wrap:hover, .rg-why-item:hover,
 .bl-featured:hover, .eq-wrap:hover,
-.hap-card:hover {
-  border-color: rgba(54,188,176,0.70) !important;
+.hap-card:hover,
+.net-split-panel:hover, .net-pre-event-box:hover {
+  border-color: rgba(54,188,176,0.80) !important;
   box-shadow:
-    0 0 0 1px rgba(54,188,176,0.35),
-    0 0 28px rgba(54,188,176,0.38),
-    0 0 56px rgba(54,188,176,0.15),
-    inset 0 0 32px rgba(54,188,176,0.06) !important;
-  transform: translateY(-3px);
+    0 0 0 1px rgba(54,188,176,0.45),
+    0 0 20px rgba(54,188,176,0.50),
+    0 0 48px rgba(54,188,176,0.25),
+    0 0 80px rgba(54,188,176,0.10),
+    inset 0 0 28px rgba(54,188,176,0.07) !important;
+  transform: translateY(-4px);
 }
 
 /* ── Gold glow on hover — award / pass / sponsor cards ── */
 .aw-award-card:hover, .aw-jury-card:hover,
 .att-pass-card:hover,
 .rg-spons-card:hover {
-  border-color: rgba(201,168,76,0.70) !important;
+  border-color: rgba(201,168,76,0.80) !important;
   box-shadow:
-    0 0 0 1px rgba(201,168,76,0.35),
-    0 0 28px rgba(201,168,76,0.38),
-    0 0 56px rgba(201,168,76,0.15),
-    inset 0 0 32px rgba(201,168,76,0.06) !important;
-  transform: translateY(-3px);
+    0 0 0 1px rgba(201,168,76,0.45),
+    0 0 20px rgba(201,168,76,0.50),
+    0 0 48px rgba(201,168,76,0.25),
+    0 0 80px rgba(201,168,76,0.10),
+    inset 0 0 28px rgba(201,168,76,0.07) !important;
+  transform: translateY(-4px);
 }
 
 /* ── Tile glow — scrolling marquee / partner tiles (no lift) ── */
 .mp-tile:hover, .mp-spons-tile:hover,
 .pt-tile:hover, .pt-associate-tile:hover, .pt-strategic-tile:hover, .pt-media-tile:hover {
-  border-color: rgba(54,188,176,0.55) !important;
+  border-color: rgba(54,188,176,0.65) !important;
   box-shadow:
-    0 0 0 1px rgba(54,188,176,0.30),
-    0 0 20px rgba(54,188,176,0.30),
-    0 0 44px rgba(54,188,176,0.14) !important;
+    0 0 0 1px rgba(54,188,176,0.35),
+    0 0 18px rgba(54,188,176,0.40),
+    0 0 40px rgba(54,188,176,0.18) !important;
+}
+
+/* ── Utility: apply teal glow to any element ── */
+.wcx-glow-hover {
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 20px;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
+}
+.wcx-glow-hover:hover {
+  border-color: rgba(54,188,176,0.80) !important;
+  box-shadow:
+    0 0 0 1px rgba(54,188,176,0.45),
+    0 0 20px rgba(54,188,176,0.50),
+    0 0 48px rgba(54,188,176,0.25),
+    inset 0 0 28px rgba(54,188,176,0.07);
+  transform: translateY(-4px);
 }
 
 /* ── Eyebrow label ── */

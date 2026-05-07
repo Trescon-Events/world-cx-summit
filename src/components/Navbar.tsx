@@ -14,12 +14,13 @@ export default function Navbar() {
   }, []);
 
   const links = [
-    { href: "/",         label: "Home"     },
-    { href: "/attend",   label: "Attend"   },
-    { href: "/agenda",   label: "Agenda"   },
-    { href: "/speakers", label: "Speakers" },
-    { href: "/partners", label: "Partners" },
-    { href: "/blog",     label: "Blog"     },
+    { href: "/",              label: "Home"          },
+    { href: "/attend",        label: "Attend"        },
+    { href: "/agenda",        label: "Agenda"        },
+    { href: "/speakers",      label: "Speakers"      },
+    { href: "/partners",      label: "Partner"       },
+    { href: "/networking",    label: "Connect"       },
+    { href: "/knowledge-hub", label: "Knowledge Hub" },
   ];
 
   return (
@@ -55,39 +56,13 @@ export default function Navbar() {
           flex-shrink: 0;
           display: flex;
           align-items: center;
-          gap: 16px;
-        }
-        .wcx-nav-logo-divider {
-          width: 1px; height: 32px;
-          background: rgba(255,255,255,0.15);
-          flex-shrink: 0;
-        }
-        .wcx-nav-logo-meta {
-          display: flex;
-          flex-direction: column;
-          gap: 2px;
-        }
-        .wcx-nav-logo-date {
-          font-size: 13px;
-          font-weight: 800;
-          color: #fff;
-          letter-spacing: 0.04em;
-          line-height: 1;
-        }
-        .wcx-nav-logo-venue {
-          font-size: 10px;
-          font-weight: 500;
-          color: rgba(255,255,255,0.45);
-          letter-spacing: 0.10em;
-          text-transform: uppercase;
-          line-height: 1.4;
         }
 
         /* Links */
         .wcx-nav-links {
           display: flex;
           align-items: center;
-          gap: 28px;
+          gap: 24px;
           list-style: none;
           margin: 0 auto;
           padding: 0;
@@ -259,8 +234,6 @@ export default function Navbar() {
         }
         @media (max-width: 768px) {
           .wcx-nav-inner { padding: 0 20px; }
-          .wcx-nav-logo-meta { display: none; }
-          .wcx-nav-logo-divider { display: none; }
         }
       `}</style>
 
@@ -269,11 +242,6 @@ export default function Navbar() {
 
           <Link href="/" className="wcx-nav-logo" aria-label="World CX Summit & Awards">
             <Logo width={100} />
-            <div className="wcx-nav-logo-divider" />
-            <div className="wcx-nav-logo-meta">
-              <div className="wcx-nav-logo-date">4 JUNE 2026</div>
-              <div className="wcx-nav-logo-venue">Bengaluru, India</div>
-            </div>
           </Link>
 
           <ul className="wcx-nav-links">

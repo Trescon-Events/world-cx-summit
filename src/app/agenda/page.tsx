@@ -1,6 +1,18 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
+
+type AgendaSession = {
+  id: number;
+  title: string;
+  desc: string;
+  start: string;
+  end: string;
+  type: string;
+  location: string;
+  order: number;
+  speakers: { name: string; designation: string; organisation: string; image_url: string }[];
+};
 
 const PASS_URL = "https://konfhub.com/checkout/world-cx-summit-awards?ticketId=93844%7C1%3B&selectedCode=MKTWEBSITE";
 
@@ -55,71 +67,6 @@ const CONTENT_PILLARS = [
   },
 ];
 
-const AGENDA_BLOCKS = [
-  {
-    time: "08:00 – 09:00",
-    type: "registration",
-    label: "Registration",
-    title: "Delegate Check-In & Networking Breakfast",
-    desc: "Welcome to World CX Summit. Collect your badge, connect with fellow delegates, and enjoy breakfast.",
-  },
-  {
-    time: "09:00 – 09:30",
-    type: "ceremony",
-    label: "Opening",
-    title: "Opening Ceremony & Welcome Address",
-    desc: "Official welcome from the World CX Summit host and keynote preview of the day ahead.",
-  },
-  {
-    time: "09:30 – 10:30",
-    type: "keynote",
-    label: "Keynote",
-    title: "Morning Keynotes — The State of CX in India 2026",
-    desc: "Senior CX leaders from India's largest enterprises set the stage with insights on where CX is heading.",
-  },
-  {
-    time: "10:30 – 12:30",
-    type: "panel",
-    label: "Panels",
-    title: "Panel Discussions & Fireside Chats — Session Block 1",
-    desc: "Deep dives across AI-first CX, omnichannel, and hyper-personalisation with cross-industry perspectives.",
-  },
-  {
-    time: "12:30 – 13:30",
-    type: "networking",
-    label: "Networking",
-    title: "Networking Lunch",
-    desc: "Facilitated networking lunch with 400+ senior CX professionals.",
-  },
-  {
-    time: "13:30 – 15:30",
-    type: "panel",
-    label: "Panels",
-    title: "Panel Discussions & Product Showcases — Session Block 2",
-    desc: "Technology providers demonstrate solutions alongside CX leaders sharing real-world transformation stories.",
-  },
-  {
-    time: "15:30 – 16:00",
-    type: "break",
-    label: "Break",
-    title: "Coffee Break & Exhibition Floor",
-    desc: "Refreshments and open networking with sponsors and exhibitors.",
-  },
-  {
-    time: "16:00 – 17:30",
-    type: "keynote",
-    label: "Keynote",
-    title: "Afternoon Keynotes — CX Leadership Spotlight",
-    desc: "Closing keynote addresses from Chief Customer Officers and CX heads of India's most recognised brands.",
-  },
-  {
-    time: "18:00 – 21:00",
-    type: "awards",
-    label: "Awards",
-    title: "World CX Awards Ceremony & Gala Dinner",
-    desc: "100+ award categories recognising excellence in customer experience. The most prestigious CX night in India.",
-  },
-];
 
 const TYPE_STYLES: Record<string, { dot: string; badge: string; badgeText: string; label: string }> = {
   keynote:      { dot: "#36BCB0", badge: "rgba(54,188,176,0.12)",  badgeText: "#36BCB0",  label: "Keynote"      },
@@ -133,10 +80,29 @@ const TYPE_STYLES: Record<string, { dot: string; badge: string; badgeText: strin
 };
 
 
-type Tab = "overview" | "snapshot" | "pillars" | "call";
+type Tab = "overview" | "agenda" | "themes";
 
 export default function AgendaPage() {
   const [tab, setTab] = useState<Tab>("overview");
+  const [sessions, setSessions] = useState<AgendaSession[]>([]);
+  const [agendaLoading, setAgendaLoading] = useState(false);
+  const [agendaError, setAgendaError] = useState(false);
+
+  useEffect(() => {
+    if (tab !== "agenda" || sessions.length > 0) return;
+    setAgendaLoading(true);
+    setAgendaError(false);
+    fetch("/api/agenda")
+      .then((r) => r.json())
+      .then((d) => {
+        setSessions(d.sessions ?? []);
+        setAgendaLoading(false);
+      })
+      .catch(() => {
+        setAgendaError(true);
+        setAgendaLoading(false);
+      });
+  }, [tab, sessions.length]);
 
   return (
     <>
@@ -269,6 +235,29 @@ export default function AgendaPage() {
         .ag-session.break-type::before,
         .ag-session.registration-type::before,
         .ag-session.networking-type::before { background: rgba(255,255,255,0.25); }
+        .ag-session.fireside-type::before { background: #a78bfa; }
+
+        /* Shimmer skeleton */
+        @keyframes ag-shimmer { 0% { opacity: 0.4; } 50% { opacity: 0.7; } 100% { opacity: 0.4; } }
+        .ag-shimmer { background: rgba(255,255,255,0.08); animation: ag-shimmer 1.4s ease-in-out infinite; }
+
+        /* Speaker chips inside sessions */
+        .ag-session-speakers { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+        .ag-spk-chip {
+          display: flex; align-items: center; gap: 6px;
+          background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+          padding: 4px 10px 4px 4px; border-radius: 20px;
+        }
+        .ag-spk-chip-avatar {
+          width: 22px; height: 22px; border-radius: 50%; object-fit: cover;
+        }
+        .ag-spk-chip-initials {
+          width: 22px; height: 22px; border-radius: 50%;
+          background: rgba(54,188,176,0.15); display: flex; align-items: center;
+          justify-content: center; font-size: 9px; font-weight: 800; color: #36BCB0;
+        }
+        .ag-spk-chip-name { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.7); }
+        .ag-session-location { margin-top: 8px; font-size: 10px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
         .ag-session-time-start { font-size: 12px; font-weight: 800; color: #fff; margin-bottom: 3px; }
         .ag-session-time-end { font-size: 10px; color: var(--text-muted); }
         .ag-session-card {
@@ -368,42 +357,6 @@ export default function AgendaPage() {
         .ag-spk-2026-note p { font-size: 14px; color: rgba(255,255,255,0.7); }
         .ag-spk-2026-note strong { color: #36BCB0; }
 
-        /* ── CALL FOR SPEAKERS ── */
-        .ag-cfs-hero {
-          background: var(--bg-surface); padding: 80px 40px 72px;
-          text-align: center; border-bottom: 1px solid rgba(201,168,76,0.10);
-          position: relative; overflow: hidden;
-        }
-        .ag-cfs-hero::before {
-          content: ''; position: absolute; inset: 0;
-          background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(201,168,76,0.07) 0%, transparent 70%);
-          pointer-events: none;
-        }
-        .ag-cfs-inner { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
-        .ag-cfs-criteria {
-          display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-          max-width: 1200px; margin: 0 auto; padding: 0 40px 64px;
-        }
-        .ag-cfs-card {
-          background: var(--bg-surface); border: 1px solid var(--border);
-          padding: 28px 24px; transition: border-color 0.3s;
-        }
-        .ag-cfs-card:hover { border-color: rgba(201,168,76,0.30); }
-        .ag-cfs-num {
-          font-size: 32px; font-weight: 900; letter-spacing: -0.04em;
-          color: var(--gold); opacity: 0.4; margin-bottom: 12px;
-        }
-        .ag-cfs-card-title { font-size: 14px; font-weight: 800; color: #fff; margin-bottom: 8px; }
-        .ag-cfs-card-desc { font-size: 12px; color: var(--text-body); line-height: 1.7; }
-        .ag-cfs-form {
-          background: var(--bg-surface); border: 1px solid rgba(201,168,76,0.20);
-          max-width: 700px; margin: 0 auto 64px; padding: 48px 40px;
-          position: relative;
-        }
-        .ag-cfs-form::before {
-          content: ''; position: absolute; top: 0; left: 0; right: 0;
-          height: 2px; background: linear-gradient(90deg, #36BCB0, #C9A84C);
-        }
 
         /* Responsive */
         @media (max-width: 1024px) {
@@ -437,9 +390,8 @@ export default function AgendaPage() {
           <div className="ag-tabbar-inner">
             {([
               ["overview", "Overview"],
-              ["snapshot", "Agenda Snapshot"],
-              ["pillars",  "Content Pillars"],
-              ["call",     "Call for Speakers"],
+              ["agenda",   "Agenda"],
+              ["themes",   "Themes"],
             ] as [Tab, string][]).map(([id, label]) => (
               <button key={id} className={`ag-tab${tab === id ? " active" : ""}`} onClick={() => setTab(id)}>
                 {label}
@@ -500,16 +452,16 @@ export default function AgendaPage() {
             </div>
 
             <div style={{ textAlign: "center", padding: "0 40px 64px" }}>
-              <button className="wcx-btn-gold" onClick={() => setTab("snapshot")}>
-                View Agenda Snapshot
+              <button className="wcx-btn-gold" onClick={() => setTab("agenda")}>
+                View Agenda
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </button>
             </div>
           </>
         )}
 
-        {/* ── AGENDA SNAPSHOT ── */}
-        {tab === "snapshot" && (
+        {/* ── AGENDA ── */}
+        {tab === "agenda" && (
           <>
             <div style={{ background: "var(--bg-surface)", padding: "56px 40px 48px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
               <div style={{ maxWidth: 1200, margin: "0 auto" }}>
@@ -556,37 +508,94 @@ export default function AgendaPage() {
               <div>
                 <div className="ag-timeline">
                   <div className="ag-tl-line"><div className="ag-tl-sparkle" /></div>
-                  {AGENDA_BLOCKS.map((s) => {
+
+                  {/* Loading skeletons */}
+                  {agendaLoading && Array.from({ length: 7 }).map((_, i) => (
+                    <div key={i} className="ag-session break-type">
+                      <div>
+                        <div className="ag-shimmer" style={{ width: 54, height: 13, borderRadius: 4 }} />
+                        <div className="ag-shimmer" style={{ width: 38, height: 10, borderRadius: 4, marginTop: 5 }} />
+                      </div>
+                      <div className="ag-session-card" style={{ opacity: 0.6 }}>
+                        <div className="ag-shimmer" style={{ width: 72, height: 20, borderRadius: 4, marginBottom: 10 }} />
+                        <div className="ag-shimmer" style={{ width: "65%", height: 14, borderRadius: 4, marginBottom: 7 }} />
+                        <div className="ag-shimmer" style={{ width: "85%", height: 11, borderRadius: 4 }} />
+                      </div>
+                    </div>
+                  ))}
+
+                  {/* Error */}
+                  {agendaError && (
+                    <div style={{ padding: "48px 0", textAlign: "center" }}>
+                      <div style={{ fontSize: 14, color: "var(--text-muted)", marginBottom: 12 }}>Could not load agenda. Please refresh and try again.</div>
+                      <button
+                        onClick={() => { setAgendaError(false); setSessions([]); }}
+                        style={{ fontSize: 12, color: "var(--coral)", background: "none", border: "1px solid rgba(255,100,80,0.3)", padding: "6px 16px", cursor: "pointer" }}
+                      >
+                        Retry
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Live sessions */}
+                  {!agendaLoading && !agendaError && sessions.map((s) => {
                     const cfg = TYPE_STYLES[s.type] || TYPE_STYLES.break;
-                    const [start, end] = s.time.split(" – ");
                     return (
-                      <div key={s.time} className={`ag-session ${s.type}-type`}>
+                      <div key={s.id} className={`ag-session ${s.type}-type`}>
                         <div>
-                          <div className="ag-session-time-start">{start}</div>
-                          <div className="ag-session-time-end">{end}</div>
+                          <div className="ag-session-time-start">{s.start}</div>
+                          <div className="ag-session-time-end">{s.end}</div>
                         </div>
                         <div className="ag-session-card">
                           <span className="ag-session-badge" style={{ background: cfg.badge, color: cfg.badgeText, border: `1px solid ${cfg.badgeText}22` }}>
                             <span style={{ width: 5, height: 5, borderRadius: "50%", background: cfg.dot, display: "inline-block" }} />
                             {cfg.label}
                           </span>
-                          <div className="ag-session-title">{s.title}</div>
-                          <div className="ag-session-desc">{s.desc}</div>
+                          <div className="ag-session-title">{s.title as string}</div>
+                          {s.desc && <div className="ag-session-desc">{s.desc as string}</div>}
+                          {s.speakers.length > 0 && (
+                            <div className="ag-session-speakers">
+                              {s.speakers.map((sp, i) => (
+                                <div key={i} className="ag-spk-chip">
+                                  {sp.image_url ? (
+                                    <img src={sp.image_url as string} alt={sp.name as string} className="ag-spk-chip-avatar" />
+                                  ) : (
+                                    <div className="ag-spk-chip-initials">{(sp.name as string).charAt(0)}</div>
+                                  )}
+                                  <span className="ag-spk-chip-name">{sp.name as string}</span>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                          {s.location && (
+                            <div className="ag-session-location">
+                              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                              {s.location as string}
+                            </div>
+                          )}
                         </div>
                       </div>
                     );
                   })}
                 </div>
-                <div className="ag-snap-note">
-                  Full agenda with confirmed speakers and session details will be published 4 weeks before the event.
-                </div>
+
+                {!agendaLoading && !agendaError && sessions.length > 0 && (
+                  <div className="ag-snap-note">
+                    Agenda is live — speaker details and timings are updated as confirmed closer to 4 June 2026.
+                  </div>
+                )}
+                {!agendaLoading && !agendaError && sessions.length === 0 && (
+                  <div className="ag-snap-note">
+                    Full agenda with confirmed speakers and session details will be published closer to the event.
+                  </div>
+                )}
               </div>
             </div>
           </>
         )}
 
-        {/* ── CONTENT PILLARS ── */}
-        {tab === "pillars" && (
+        {/* ── THEMES ── */}
+        {tab === "themes" && (
           <>
             <div style={{ background: "var(--bg-surface)", padding: "64px 40px 56px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
               <div style={{ maxWidth: 1200, margin: "0 auto" }}>
@@ -610,73 +619,16 @@ export default function AgendaPage() {
                 ))}
               </div>
               <div style={{ textAlign: "center", marginTop: 48 }}>
-                <button className="wcx-btn-gold" onClick={() => setTab("call")}>
+                <Link href="/speakers" className="wcx-btn-gold" style={{ display: "inline-flex" }}>
                   Apply to Speak on These Topics
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </button>
-              </div>
-            </div>
-          </>
-        )}
-
-
-        {/* ── CALL FOR SPEAKERS ── */}
-        {tab === "call" && (
-          <>
-            <div className="ag-cfs-hero">
-              <div className="ag-cfs-inner">
-                <div className="ag-overline">Applications Open</div>
-                <h1 className="ag-h1">
-                  Share Your<br /><em>CX Story</em>
-                </h1>
-                <p className="ag-lead" style={{ margin: "0 auto 36px", textAlign: "center" }}>
-                  We are curating the 2026 speaker lineup now. If you have a real-world CX transformation story, a bold perspective, or a new framework to share — we want to hear from you.
-                </p>
-                <Link href="/enquire" className="wcx-btn-gold">
-                  Apply to Speak
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </Link>
               </div>
             </div>
-
-            <div className="ag-cfs-criteria">
-              {[
-                { num: "01", title: "Real Transformation Stories", desc: "We prioritise practitioners over consultants. Share a real initiative — what worked, what didn't, and what you learned." },
-                { num: "02", title: "Senior CX Practitioners", desc: "Our audience is Head of CX and above. Speakers should be at a comparable level with direct programme ownership." },
-                { num: "03", title: "Data-Driven Insights", desc: "Back your story with numbers. NPS impact, CSAT improvements, revenue influence — specific outcomes matter." },
-                { num: "04", title: "No Product Pitches", desc: "Sessions are knowledge-first. Vendor presentations are welcome as part of sponsorship packages — not the general agenda." },
-                { num: "05", title: "Aligned to Content Pillars", desc: "Your topic should map to one of our 8 content pillars. Cross-pillar themes are welcome if the angle is sharp." },
-                { num: "06", title: "Available on 4 June 2026", desc: "In-person only. Bengaluru, India. Virtual or pre-recorded sessions are not offered for the main stage." },
-              ].map(c => (
-                <div key={c.num} className="ag-cfs-card">
-                  <div className="ag-cfs-num">{c.num}</div>
-                  <div className="ag-cfs-card-title">{c.title}</div>
-                  <div className="ag-cfs-card-desc">{c.desc}</div>
-                </div>
-              ))}
-            </div>
-
-            <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 40px" }}>
-              <div className="ag-cfs-form">
-                <div style={{ textAlign: "center", marginBottom: 32 }}>
-                  <div className="ag-overline" style={{ textAlign: "center" }}>Ready to Apply?</div>
-                  <h3 style={{ fontSize: 24, fontWeight: 900, color: "#fff", letterSpacing: "-0.02em", marginBottom: 10 }}>
-                    Submit Your <span style={{ color: "var(--gold)" }}>Speaker Application</span>
-                  </h3>
-                  <p style={{ fontSize: 14, color: "var(--text-body)", maxWidth: 440, margin: "0 auto", lineHeight: 1.7 }}>
-                    Fill in our enquiry form with your proposed topic, session format, and a brief bio. Our programme team will get back to you within 5 business days.
-                  </p>
-                </div>
-                <div style={{ textAlign: "center" }}>
-                  <Link href="/enquire" className="wcx-btn-gold" style={{ display: "inline-flex" }}>
-                    Go to Application Form
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                  </Link>
-                </div>
-              </div>
-            </div>
           </>
         )}
+
+
 
       </div>
     </>

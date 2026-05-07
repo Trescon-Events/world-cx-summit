@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 
+type TabKey = "overview" | "sponsors" | "exhibitors" | "media" | "associations";
+
 type Partner = {
   name: string;
   logo: string;
@@ -179,8 +181,18 @@ const mediaPartners: Partner[] = [
 
 const LEGACY_MEDIA = mediaPartners;
 
+const ASSOCIATION_PARTNERS: Partner[] = [
+  {
+    name: "Customer Experience Professionals Association",
+    logo: "/sponsors/konfhub.png",
+    category: "Association Partner",
+    desc: "A global community of CX practitioners driving standards, education, and advocacy for customer experience excellence.",
+  },
+];
+
 export default function PartnersPage() {
   const [active, setActive] = useState<Partner | null>(null);
+  const [tab, setTab] = useState<TabKey>("overview");
 
   // Lock body scroll when modal is open
   useEffect(() => {
@@ -256,6 +268,30 @@ export default function PartnersPage() {
           line-height: 1.12; color: #fff; margin: 0;
         }
         .pt-h1 em { font-style: normal; color: var(--coral); }
+
+        /* ── Tab bar ── */
+        .pt-tabbar {
+          background: var(--bg-surface);
+          border-bottom: 1px solid rgba(255,255,255,0.07);
+          position: sticky; top: 72px; z-index: 50;
+        }
+        .pt-tabbar-inner {
+          max-width: 1240px; margin: 0 auto;
+          padding: 0 40px;
+          display: flex; gap: 0;
+          overflow-x: auto; scrollbar-width: none;
+        }
+        .pt-tabbar-inner::-webkit-scrollbar { display: none; }
+        .pt-tab {
+          font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+          text-transform: uppercase; color: rgba(255,255,255,0.4);
+          padding: 16px 22px; cursor: pointer;
+          border: none; background: none; font-family: inherit;
+          border-bottom: 2px solid transparent; white-space: nowrap;
+          transition: color 0.2s, border-color 0.2s;
+        }
+        .pt-tab:hover { color: rgba(255,255,255,0.7); }
+        .pt-tab.active { color: var(--coral); border-bottom-color: var(--coral); }
 
         /* ── Section ── */
         .pt-section {
@@ -578,8 +614,87 @@ export default function PartnersPage() {
           </div>
         </div>
 
+        {/* ── Tab Bar ── */}
+        <div className="pt-tabbar">
+          <div className="pt-tabbar-inner">
+            {([
+              ["overview",     "Overview"],
+              ["sponsors",     "Sponsors"],
+              ["exhibitors",   "Exhibitors"],
+              ["media",        "Media"],
+              ["associations", "Associations"],
+            ] as [TabKey, string][]).map(([id, label]) => (
+              <button key={id} className={`pt-tab${tab === id ? " active" : ""}`} onClick={() => setTab(id)}>
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
 
-        {/* ── Sponsors ── */}
+        {/* ── OVERVIEW TAB ── */}
+        {tab === "overview" && (
+          <>
+            <div className="pt-section">
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 2, background: "rgba(255,255,255,0.04)", marginBottom: 48 }}>
+                {[
+                  { val: "2", lbl: "Strategic Sponsors" },
+                  { val: `${associateSponsors.length}`, lbl: "Associate Sponsors" },
+                  { val: `${mediaPartners.length}`, lbl: "Media Partners" },
+                  { val: "40+", lbl: "Countries Reached" },
+                ].map(s => (
+                  <div key={s.lbl} style={{ background: "var(--bg-surface)", padding: "28px 24px", textAlign: "center" }}>
+                    <div style={{ fontSize: 32, fontWeight: 900, letterSpacing: "-0.04em", color: "var(--gold)", marginBottom: 8 }}>{s.val}</div>
+                    <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(255,255,255,0.45)" }}>{s.lbl}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16 }}>
+                {[
+                  { title: "Strategic Sponsors", count: `${strategicSponsors.length} Partner${strategicSponsors.length !== 1 ? "s" : ""}`, desc: "Category-exclusive, premium brand positioning across all summit touchpoints — from keynote branding to delegate bags.", cta: "sponsors" as TabKey, accent: "var(--coral)" },
+                  { title: "Associate Sponsors", count: `${associateSponsors.length} Partners`, desc: "Strong visibility with exhibition space, delegate communications, and session branding opportunities.", cta: "sponsors" as TabKey, accent: "var(--gold)" },
+                  { title: "Media Partners", count: `${mediaPartners.length} Publications`, desc: "Pan-India and global media coverage across digital, print, and broadcast reaching millions of business readers.", cta: "media" as TabKey, accent: "var(--coral)" },
+                ].map(item => (
+                  <div key={item.title} style={{ background: "var(--bg-surface)", border: "1px solid var(--border)", padding: "28px 24px", cursor: "pointer", transition: "border-color 0.3s" }}
+                    onClick={() => setTab(item.cta)}>
+                    <div style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", color: item.accent, marginBottom: 8 }}>{item.count}</div>
+                    <div style={{ fontSize: 16, fontWeight: 800, color: "#fff", marginBottom: 10 }}>{item.title}</div>
+                    <div style={{ fontSize: 13, color: "var(--text-body)", lineHeight: 1.65 }}>{item.desc}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div style={{ background: "var(--bg-surface)", borderTop: "1px solid rgba(255,255,255,0.06)", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+              <div className="pt-section">
+                <div className="pt-sec-head">
+                  <div className="pt-sec-overline">Why Partner</div>
+                  <h2 className="pt-sec-h2">The <em>Partnership</em> Advantage</h2>
+                  <p className="pt-sec-sub">400+ senior CX decision-makers. 40+ countries. One day that defines the year.</p>
+                </div>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16 }}>
+                  {[
+                    { num: "01", title: "Qualified Audience", desc: "Every delegate is Head of CX, VP, or C-suite. Zero filler — your message reaches buyers and influencers only." },
+                    { num: "02", title: "Category Leadership", desc: "Be the definitive brand in your category at India's most prestigious CX event of the year." },
+                    { num: "03", title: "Lead Generation", desc: "Live demos, hosted buyer meetings, and lead scanning turn conversations into pipeline at the event." },
+                    { num: "04", title: "Content Integration", desc: "Sponsor panels, whitepapers, and fireside chats — put your expertise at the heart of the programme." },
+                    { num: "05", title: "Media Amplification", desc: "18+ media partners amplify your participation to millions of business readers across India and globally." },
+                    { num: "06", title: "Awards Presence", desc: "The World CX Awards Gala — India's most prestigious CX evening — is the highest-impact branding moment of the year." },
+                  ].map(item => (
+                    <div key={item.num} style={{ background: "var(--bg-surface)", border: "1px solid var(--border)", padding: "28px 24px" }}>
+                      <div style={{ fontSize: 32, fontWeight: 900, letterSpacing: "-0.04em", color: "var(--gold)", opacity: 0.3, marginBottom: 12 }}>{item.num}</div>
+                      <div style={{ fontSize: 14, fontWeight: 800, color: "#fff", marginBottom: 8 }}>{item.title}</div>
+                      <div style={{ fontSize: 12, color: "var(--text-body)", lineHeight: 1.7 }}>{item.desc}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+
+        {/* ── SPONSORS TAB ── */}
+        {tab === "sponsors" && (
         <div className="pt-section">
 
           <div className="pt-block-head">
@@ -632,30 +747,143 @@ export default function PartnersPage() {
             </>
           )}
         </div>
+        )}
 
-        {/* ── Media Partners ── */}
-        <div className="pt-section-alt">
+        {/* ── EXHIBITORS TAB ── */}
+        {tab === "exhibitors" && (
           <div className="pt-section">
-            <div className="pt-sec-head">
-              <div className="pt-sec-overline">Media Partners</div>
-              <h2 className="pt-sec-h2">Our <em>Media</em> Network</h2>
+            <div className="pt-block-head">
+              <div className="pt-block-title">Exhibition <em>Floor</em></div>
+              <div className="pt-block-count">4 June 2026 · Bengaluru</div>
             </div>
-            <div className="pt-media-grid">
-              {LEGACY_MEDIA.map((m) => (
-                <div key={m.name} className="pt-tile pt-media-tile" onClick={() => setActive(m)} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setActive(m)} aria-label={`Learn more about ${m.name}`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={m.logo} alt={m.name} />
-                  <div className="pt-tile-hint">
-                    <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                    Info
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "start", marginBottom: 48 }}>
+              <div>
+                <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: "var(--coral)", marginBottom: 12 }}>Exhibition Opportunity</div>
+                <h2 style={{ fontSize: "clamp(22px, 3vw, 38px)", fontWeight: 900, letterSpacing: "-0.02em", color: "#fff", lineHeight: 1.15, marginBottom: 16 }}>Showcase Your <span style={{ color: "var(--gold)" }}>CX Solutions</span></h2>
+                <p style={{ fontSize: 15, color: "var(--text-body)", lineHeight: 1.8, marginBottom: 24 }}>
+                  The World CX Summit exhibition floor gives technology providers, solution vendors, and service companies direct access to 400+ senior CX decision-makers in a single day. Live demos, real conversations, and qualified pipeline.
+                </p>
+                <Link href="/enquire" className="wcx-btn-primary" style={{ display: "inline-flex" }}>
+                  Enquire About Exhibition Space
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </Link>
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                {[
+                  { num: "01", title: "Prime Exhibition Space", desc: "High-traffic floor positions in the main networking and break area — maximum dwell time." },
+                  { num: "02", title: "Live Product Demonstrations", desc: "Dedicated demo slots to show your solution in action to pre-qualified buyers." },
+                  { num: "03", title: "Lead Scanning Technology", desc: "Scan delegate badges to capture qualified leads with full contact details and session interests." },
+                  { num: "04", title: "Hosted Buyer Programme", desc: "Pre-arranged 1:1 meetings with senior CX decision-makers matched to your target profile." },
+                  { num: "05", title: "Exhibition Catalogue Listing", desc: "Full profile in the delegate app and printed event guide distributed to all 400+ attendees." },
+                  { num: "06", title: "Post-Event Follow-Up Support", desc: "Lead list and introductions to delegates who visited your stand after the event." },
+                ].map(item => (
+                  <div key={item.num} style={{ background: "var(--bg-surface)", border: "1px solid var(--border)", padding: "18px 22px", display: "flex", gap: 16 }}>
+                    <div style={{ fontSize: 11, fontWeight: 900, color: "var(--gold)", opacity: 0.5, minWidth: 24 }}>{item.num}</div>
+                    <div>
+                      <div style={{ fontSize: 13, fontWeight: 800, color: "#fff", marginBottom: 4 }}>{item.title}</div>
+                      <div style={{ fontSize: 12, color: "var(--text-body)", lineHeight: 1.65 }}>{item.desc}</div>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
+            </div>
+            <div style={{ background: "rgba(201,168,76,0.06)", border: "1px solid rgba(201,168,76,0.15)", padding: "24px 28px", textAlign: "center" }}>
+              <p style={{ fontSize: 14, color: "var(--gold)", fontWeight: 600, marginBottom: 12 }}>Exhibition spaces are limited. Early bookings receive preferred floor positioning.</p>
+              <Link href="/enquire" className="wcx-btn-outline" style={{ display: "inline-flex" }}>Request Exhibition Pack</Link>
             </div>
           </div>
-        </div>
+        )}
 
-        {/* ── CTA ── */}
+        {/* ── MEDIA TAB ── */}
+        {tab === "media" && (
+          <div className="pt-section-alt">
+            <div className="pt-section">
+              <div className="pt-sec-head">
+                <div className="pt-sec-overline">Media Partners</div>
+                <h2 className="pt-sec-h2">Our <em>Media</em> Network</h2>
+                <p className="pt-sec-sub">{mediaPartners.length} publications across India and globally amplifying World CX Summit coverage.</p>
+              </div>
+              <div className="pt-media-grid">
+                {LEGACY_MEDIA.map((m) => (
+                  <div key={m.name} className="pt-tile pt-media-tile" onClick={() => setActive(m)} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setActive(m)} aria-label={`Learn more about ${m.name}`}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={m.logo} alt={m.name} />
+                    <div className="pt-tile-hint">
+                      <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                      Info
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div style={{ marginTop: 40, textAlign: "center" }}>
+                <Link href="/enquire" className="wcx-btn-primary" style={{ display: "inline-flex" }}>
+                  Become a Media Partner
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ── ASSOCIATIONS TAB ── */}
+        {tab === "associations" && (
+          <div className="pt-section">
+            <div className="pt-block-head">
+              <div className="pt-block-title">Association <em>Partners</em></div>
+              <div className="pt-block-count">Industry Bodies · Professional Communities</div>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "start", marginBottom: 48 }}>
+              <div>
+                <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: "var(--coral)", marginBottom: 12 }}>Association Partnership</div>
+                <h2 style={{ fontSize: "clamp(22px, 3vw, 38px)", fontWeight: 900, letterSpacing: "-0.02em", color: "#fff", lineHeight: 1.15, marginBottom: 16 }}>Grow Your <span style={{ color: "var(--gold)" }}>CX Community</span></h2>
+                <p style={{ fontSize: 15, color: "var(--text-body)", lineHeight: 1.8, marginBottom: 24 }}>
+                  Association partnerships give professional bodies and industry organisations the opportunity to engage their members with India&apos;s leading CX event. Co-promote to your network, run joint initiatives, and position your association at the centre of CX leadership in India.
+                </p>
+                <Link href="/enquire" className="wcx-btn-primary" style={{ display: "inline-flex" }}>
+                  Enquire About Association Partnership
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </Link>
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                {[
+                  { title: "Member Discount Codes", desc: "Exclusive delegate pass discounts distributed to your members — a tangible benefit that drives engagement." },
+                  { title: "Co-Branded Marketing", desc: "Joint promotions across your email, social, and event channels. Combined reach, shared credibility." },
+                  { title: "Panel Representation", desc: "Opportunity to nominate a speaker or panellist from your association to the programme committee." },
+                  { title: "Exhibition Presence", desc: "Dedicated association area on the exhibition floor for member-to-member engagement during networking sessions." },
+                ].map(item => (
+                  <div key={item.title} style={{ background: "var(--bg-surface)", border: "1px solid var(--border)", padding: "18px 22px" }}>
+                    <div style={{ fontSize: 13, fontWeight: 800, color: "#fff", marginBottom: 6 }}>{item.title}</div>
+                    <div style={{ fontSize: 12, color: "var(--text-body)", lineHeight: 1.65 }}>{item.desc}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {ASSOCIATION_PARTNERS.length > 0 && (
+              <>
+                <div className="pt-tier-label">
+                  <div className="pt-tier-line coral" />
+                  <span className="pt-tier-text coral">Current Association Partners</span>
+                  <div className="pt-tier-line coral" />
+                </div>
+                <div className="pt-associate-grid">
+                  {ASSOCIATION_PARTNERS.map((s) => (
+                    <div key={s.name} className="pt-tile pt-associate-tile" onClick={() => setActive(s)} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setActive(s)} aria-label={`Learn more about ${s.name}`}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={s.logo} alt={s.name} />
+                      <div className="pt-tile-hint">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        About
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        )}
+
+        {/* ── CTA — shown on all tabs ── */}
         <div className="pt-cta">
           <div className="pt-cta-inner">
             <h2 className="pt-cta-h2">Partner with World CX Summit</h2>
