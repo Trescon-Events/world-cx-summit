@@ -25,15 +25,27 @@ function toIST(utcStr: string | null | undefined): string {
 
 function classifySession(title: string, tags: string[] = []): string {
   const t = title.toLowerCase();
+
+  // Title-based — high confidence signals
   if (t.includes("registration") || t.includes("check-in")) return "registration";
   if (t.includes("welcome") || t.includes("opening") || t.includes("vote of thanks") || t.includes("facilitating")) return "ceremony";
   if (t.includes("coffee") || t.includes("boomwhacker") || t.includes("percussion")) return "break";
   if (t.includes("lunch") || t.includes("luncheon")) return "networking";
   if (t.includes("cocktail") || t.includes("networking session") || t.includes("peer networking")) return "networking";
+  if (t.includes("awards") || t.includes("gala")) return "awards";
+  if (t.includes("reserved for")) return "techtalk";
+
+  // Tag-based — use KonfHub tags as source of truth for session format
+  if (tags.includes("Tech Talk"))        return "techtalk";
+  if (tags.includes("Panel Discussion")) return "panel";
+  if (tags.includes("Fireside Chat"))    return "fireside";
+  if (tags.includes("Coffee Break"))     return "break";
+  if (tags.includes("Keynote"))          return "keynote";
+
+  // Title fallback
   if (t.includes("panel") || t.includes("discussion")) return "panel";
   if (t.includes("fireside")) return "fireside";
-  if (t.includes("awards") || t.includes("gala")) return "awards";
-  if (tags.includes("Tech Talk") || t.includes("reserved for")) return "techtalk";
+
   return "keynote";
 }
 
