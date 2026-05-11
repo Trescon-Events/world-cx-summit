@@ -109,14 +109,14 @@ export default function TresconSection() {
       <div className="trc-banner">
         <div className="trc-ghost">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-trescon-10years.jpeg" alt="" aria-hidden="true" />
+          <img src="/trescon-logo.png" alt="" aria-hidden="true" />
         </div>
 
         <div className="trc-inner">
           <div className="trc-logo-block">
             <div className="trc-managed">Event Managed By</div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-trescon-10years.jpeg" alt="Trescon" className="trc-logo" />
+            <img src="/trescon-logo.png" alt="Trescon" className="trc-logo" />
           </div>
           <div className="trc-divider" />
           <div className="trc-text">

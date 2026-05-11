@@ -538,7 +538,7 @@ export default function Hero() {
             <div className="wcx-hero-badge-trescon-wrap">
               <span className="wcx-hero-badge-event-by">Event by</span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo-trescon-10years.jpeg" alt="Trescon Global" className="wcx-hero-badge-trescon-logo" />
+              <img src="/trescon-logo.png" alt="Trescon Global" className="wcx-hero-badge-trescon-logo" />
             </div>
           </div>
           </div>

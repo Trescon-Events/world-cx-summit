@@ -250,7 +250,7 @@ export default function Footer() {
       <footer className="ft-footer">
         <div className="ft-ghost">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-trescon-10years.jpeg" alt="" aria-hidden="true" />
+          <img src="/trescon-logo.png" alt="" aria-hidden="true" />
         </div>
 
         {/* Main columns */}
@@ -268,7 +268,7 @@ export default function Footer() {
             <div className="ft-trescon-block">
               <div className="ft-trescon-label">An Event By</div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo-trescon-10years.jpeg" alt="Trescon Global" className="ft-trescon-logo" />
+              <img src="/trescon-logo.png" alt="Trescon Global" className="ft-trescon-logo" />
               <p className="ft-trescon-desc">
                 Trescon is a global business events and consulting firm providing a wide range of business services to a diversified client base — delivering innovative, high-quality platforms for growth markets worldwide.
               </p>
