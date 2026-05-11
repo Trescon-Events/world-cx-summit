@@ -3,7 +3,10 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Logo from "@/components/Logo";
 
-type Child = { href: string; label: string };
+const PASS_URL    = "https://konfhub.com/checkout/world-cx-summit-awards?ticketId=93844%7C1%3B&selectedCode=MKTWEBSITE";
+const ENQUIRE_URL = "https://share.hsforms.com/1uRSH1Js6QMih9EfpLNl-Jw1rb8t";
+
+type Child = { href: string; label: string; external?: boolean };
 type NavItem =
   | { href: string; label: string; children?: undefined }
   | { label: string; href?: undefined; children: Child[] };
@@ -13,41 +16,40 @@ const NAV: NavItem[] = [
   {
     label: "Attend",
     children: [
-      { href: "/attend",   label: "Overview" },
-      { href: "/register", label: "Get Your Pass" },
-      { href: "/attend",   label: "Delegate" },
-      { href: "/attend",   label: "Sponsor" },
-      { href: "/attend",   label: "Exhibitor" },
-      { href: "/attend",   label: "Media Partner" },
-      { href: "/attend",   label: "FAQs" },
+      { href: "/attend",                 label: "Overview" },
+      { href: "/attend?tab=delegate",    label: "Delegate" },
+      { href: ENQUIRE_URL,               label: "Sponsor",       external: true },
+      { href: ENQUIRE_URL,               label: "Exhibitor",     external: true },
+      { href: ENQUIRE_URL,               label: "Media Partner", external: true },
+      { href: "/attend?tab=faqs",        label: "FAQs" },
     ],
   },
   {
     label: "Agenda",
     children: [
-      { href: "/agenda", label: "Overview" },
-      { href: "/agenda", label: "Agenda" },
-      { href: "/agenda", label: "Themes" },
+      { href: "/agenda",            label: "Overview" },
+      { href: "/agenda?tab=agenda", label: "Agenda" },
+      { href: "/agenda?tab=themes", label: "Themes" },
     ],
   },
-  { href: "/speakers",  label: "Speakers" },
+  { href: "/speakers", label: "Speakers" },
   {
     label: "Partners",
     children: [
-      { href: "/partners", label: "Overview" },
-      { href: "/partners", label: "Sponsors" },
-      { href: "/partners", label: "Exhibitors" },
-      { href: "/partners", label: "Media Partners" },
-      { href: "/enquire",  label: "Become a Partner" },
+      { href: "/partners",                  label: "Overview" },
+      { href: "/partners?tab=sponsors",     label: "Sponsors" },
+      { href: "/partners?tab=exhibitors",   label: "Exhibitors" },
+      { href: "/partners?tab=media",        label: "Media Partners" },
+      { href: ENQUIRE_URL,                  label: "Become a Partner", external: true },
     ],
   },
   {
     label: "Connect",
     children: [
-      { href: "/networking", label: "Overview" },
-      { href: "/networking", label: "Networking" },
-      { href: "/networking", label: "Attendee App" },
-      { href: "/enquire",    label: "Enquire" },
+      { href: "/networking",                    label: "Overview" },
+      { href: "/networking",                    label: "Networking" },
+      { href: "/networking?tab=attendee-app",   label: "Attendee App" },
+      { href: ENQUIRE_URL,                      label: "Enquire", external: true },
     ],
   },
   { href: "/knowledge-hub", label: "Knowledge Hub" },
@@ -310,11 +312,17 @@ export default function Navbar() {
                   </button>
                   {openDrop === item.label && (
                     <div className="wcx-dropdown">
-                      {item.children.map((c, ci) => (
-                        <Link key={ci} href={c.href} className="wcx-dd-link" onClick={() => setOpenDrop(null)}>
-                          {c.label}
-                        </Link>
-                      ))}
+                      {item.children.map((c, ci) =>
+                        c.external ? (
+                          <a key={ci} href={c.href} className="wcx-dd-link" target="_blank" rel="noopener noreferrer" onClick={() => setOpenDrop(null)}>
+                            {c.label}
+                          </a>
+                        ) : (
+                          <Link key={ci} href={c.href} className="wcx-dd-link" onClick={() => setOpenDrop(null)}>
+                            {c.label}
+                          </Link>
+                        )
+                      )}
                     </div>
                   )}
                 </li>
@@ -334,8 +342,8 @@ export default function Navbar() {
           </Link>
 
           <div className="wcx-nav-ctas">
-            <Link href="/enquire" className="wcx-nav-enquire">Enquire</Link>
-            <Link href="/register" className="wcx-nav-register">Register</Link>
+            <a href={ENQUIRE_URL} className="wcx-nav-enquire" target="_blank" rel="noopener noreferrer">Enquire</a>
+            <a href={PASS_URL} className="wcx-nav-register" target="_blank" rel="noopener noreferrer">Register</a>
           </div>
 
           <button
@@ -366,16 +374,29 @@ export default function Navbar() {
                 className="wcx-mob-children"
                 style={{ maxHeight: mobileOpen === item.label ? `${item.children.length * 48}px` : "0" }}
               >
-                {item.children.map((c, ci) => (
-                  <Link
-                    key={ci}
-                    href={c.href}
-                    className="wcx-mob-child"
-                    onClick={() => { setMenuOpen(false); setMobileOpen(null); }}
-                  >
-                    {c.label}
-                  </Link>
-                ))}
+                {item.children.map((c, ci) =>
+                  c.external ? (
+                    <a
+                      key={ci}
+                      href={c.href}
+                      className="wcx-mob-child"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => { setMenuOpen(false); setMobileOpen(null); }}
+                    >
+                      {c.label}
+                    </a>
+                  ) : (
+                    <Link
+                      key={ci}
+                      href={c.href}
+                      className="wcx-mob-child"
+                      onClick={() => { setMenuOpen(false); setMobileOpen(null); }}
+                    >
+                      {c.label}
+                    </Link>
+                  )
+                )}
               </div>
             </div>
           ) : (
@@ -398,8 +419,8 @@ export default function Navbar() {
           </span>
         </Link>
         <div className="wcx-mob-btns">
-          <Link href="/enquire" className="wcx-btn-outline" style={{ textAlign: "center" }} onClick={() => setMenuOpen(false)}>Enquire</Link>
-          <Link href="/register" className="wcx-btn-primary" style={{ textAlign: "center" }} onClick={() => setMenuOpen(false)}>Register</Link>
+          <a href={ENQUIRE_URL} className="wcx-btn-outline" style={{ textAlign: "center" }} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Enquire</a>
+          <a href={PASS_URL} className="wcx-btn-primary" style={{ textAlign: "center" }} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Register</a>
         </div>
       </div>
     </>

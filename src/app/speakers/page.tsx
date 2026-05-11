@@ -2,7 +2,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 
-const PASS_URL = "https://konfhub.com/checkout/world-cx-summit-awards?ticketId=93844%7C1%3B&selectedCode=MKTWEBSITE";
+const PASS_URL  = "https://konfhub.com/checkout/world-cx-summit-awards?ticketId=93844%7C1%3B&selectedCode=MKTWEBSITE";
+const SPEAK_URL = "https://share.hsforms.com/1xadl8nfMQKaPqJ4mbugQaQ1rb8t";
 
 interface Speaker {
   id: string;
@@ -294,10 +295,10 @@ export default function SpeakersPage() {
                 {loading ? "Loading lineup…" : speakers.length > 0 ? `${speakers.length} Confirmed Speakers` : "Lineup Announcements Coming Soon"}
               </div>
             </div>
-            <Link href="/enquire" className="wcx-btn-outline">
+            <a href={SPEAK_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-outline">
               Apply to Speak
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </Link>
+            </a>
           </div>
         </div>
 
@@ -408,10 +409,10 @@ export default function SpeakersPage() {
               Join 400+ senior CX leaders on stage in Bengaluru.
             </p>
             <div className="spk-cta-btns">
-              <Link href="/enquire" className="wcx-btn-gold">
+              <a href={SPEAK_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-gold">
                 Apply to Speak
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </Link>
+              </a>
               <a href={PASS_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-primary">
                 Get Your Pass
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>

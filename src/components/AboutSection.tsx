@@ -1,5 +1,7 @@
 "use client";
-import Link from "next/link";
+
+const PASS_URL    = "https://konfhub.com/checkout/world-cx-summit-awards?ticketId=93844%7C1%3B&selectedCode=MKTWEBSITE";
+const ENQUIRE_URL = "https://share.hsforms.com/1uRSH1Js6QMih9EfpLNl-Jw1rb8t";
 
 export default function AboutSection() {
   return (
@@ -172,13 +174,13 @@ export default function AboutSection() {
               </p>
             </div>
             <div className="wcx-about-ctas">
-              <Link href="/register" className="wcx-btn-primary">
+              <a href={PASS_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-primary">
                 Register Now
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </Link>
-              <Link href="/enquire" className="wcx-btn-outline">
+              </a>
+              <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-outline">
                 Explore Sponsorship
-              </Link>
+              </a>
             </div>
           </div>
 

@@ -1,6 +1,8 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
+
+const ENQUIRE_URL = "https://share.hsforms.com/1uRSH1Js6QMih9EfpLNl-Jw1rb8t";
 
 type Tab = "overview" | "attendee-app" | "ai-matchmaking" | "photo-gallery" | "whatsapp";
 
@@ -95,6 +97,14 @@ const WA_GROUPS = [
 
 export default function NetworkingPage() {
   const [tab, setTab] = useState<Tab>("overview");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const t = params.get("tab") as Tab | null;
+    if (t && (["overview","attendee-app","ai-matchmaking","photo-gallery","whatsapp"] as string[]).includes(t)) {
+      setTab(t);
+    }
+  }, []);
 
   const TABS: [Tab, string][] = [
     ["overview",       "Overview"],
@@ -490,7 +500,7 @@ export default function NetworkingPage() {
                   Claim Your Pass
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
-                <Link href="/enquire" className="wcx-btn-outline">Enquire</Link>
+                <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-outline">Enquire</a>
               </div>
               <div className="net-hero-stats">
                 {[
@@ -579,7 +589,7 @@ export default function NetworkingPage() {
                     Claim Your Pass
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                   </a>
-                  <Link href="/enquire" className="wcx-btn-outline">Enquire About Sponsorship</Link>
+                  <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-outline">Enquire About Sponsorship</a>
                 </div>
               </div>
             </div>

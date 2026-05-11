@@ -1,8 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 
-const PASS_URL = "https://konfhub.com/checkout/world-cx-summit-awards?ticketId=93844%7C1%3B&selectedCode=MKTWEBSITE";
+const PASS_URL    = "https://konfhub.com/checkout/world-cx-summit-awards?ticketId=93844%7C1%3B&selectedCode=MKTWEBSITE";
+const ENQUIRE_URL = "https://share.hsforms.com/1uRSH1Js6QMih9EfpLNl-Jw1rb8t";
 
 const STATS = [
   { value: "400+", label: "Senior Attendees" },
@@ -65,6 +66,14 @@ type Tab = "overview" | "delegate" | "sponsor" | "exhibitor" | "media-partner" |
 export default function AttendPage() {
   const [tab, setTab] = useState<Tab>("overview");
   const [faqOpen, setFaqOpen] = useState<number | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const t = params.get("tab") as Tab | null;
+    if (t && (["overview","delegate","sponsor","exhibitor","media-partner","faqs"] as string[]).includes(t)) {
+      setTab(t);
+    }
+  }, []);
 
   return (
     <>
@@ -671,9 +680,9 @@ export default function AttendPage() {
                   Get Your Pass
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
-                <Link href="/enquire" className="wcx-btn-outline">
+                <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-outline">
                   Enquire Now
-                </Link>
+                </a>
               </div>
             </div>
           </>
@@ -736,10 +745,10 @@ export default function AttendPage() {
                 <div className="att-overline">Sponsorship Opportunities</div>
                 <h1 className="att-h1">Reach <em style={{ color: "#C9A84C" }}>400+ CX Decision-Makers</em></h1>
                 <p className="att-sub">Sponsoring World CX Summit puts your brand in front of India's most senior customer experience leadership — in a focused, high-trust environment where business gets done.</p>
-                <Link href="/enquire" className="att-hero-cta" style={{ background: "#C9A84C" }}>
+                <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="att-hero-cta" style={{ background: "#C9A84C" }}>
                   Enquire About Sponsorship
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </Link>
+                </a>
               </div>
             </div>
             <div className="att-benefits-section">
@@ -769,10 +778,10 @@ export default function AttendPage() {
                     ))}
                   </div>
                 </div>
-                <Link href="/enquire" className="att-hero-cta" style={{ background: "#C9A84C", flexShrink: 0 }}>
+                <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="att-hero-cta" style={{ background: "#C9A84C", flexShrink: 0 }}>
                   Get Sponsorship Deck
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </Link>
+                </a>
               </div>
             </div>
           </>
@@ -786,10 +795,10 @@ export default function AttendPage() {
                 <div className="att-overline">Exhibitor Opportunities</div>
                 <h1 className="att-h1">Showcase to <em style={{ color: "#36BCB0" }}>Serious Buyers</em></h1>
                 <p className="att-sub">The World CX Summit exhibition floor puts your product or solution in front of 400+ CX leaders who are actively evaluating technology, services, and partners. No tyre-kickers — only decision-makers.</p>
-                <Link href="/enquire" className="att-hero-cta">
+                <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="att-hero-cta">
                   Enquire About Exhibition
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </Link>
+                </a>
               </div>
             </div>
             <div className="att-benefits-section">
@@ -819,10 +828,10 @@ export default function AttendPage() {
                     ))}
                   </div>
                 </div>
-                <Link href="/enquire" className="att-hero-cta" style={{ flexShrink: 0 }}>
+                <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="att-hero-cta" style={{ flexShrink: 0 }}>
                   Book Your Stand
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </Link>
+                </a>
               </div>
             </div>
           </>
@@ -836,10 +845,10 @@ export default function AttendPage() {
                 <div className="att-overline">Media Partnership</div>
                 <h1 className="att-h1">Cover India&apos;s <em style={{ color: "#C9A84C" }}>CX Summit</em></h1>
                 <p className="att-sub">World CX Summit is India's premier customer experience event. Media partners and accredited journalists get full access to cover the event, interview speakers, and publish exclusive content from the summit floor.</p>
-                <Link href="/enquire" className="att-hero-cta" style={{ background: "#C9A84C" }}>
+                <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="att-hero-cta" style={{ background: "#C9A84C" }}>
                   Apply for Media Partnership
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </Link>
+                </a>
               </div>
             </div>
             <div className="att-benefits-section">
@@ -870,10 +879,10 @@ export default function AttendPage() {
                     ))}
                   </div>
                 </div>
-                <Link href="/enquire" className="att-hero-cta" style={{ background: "#C9A84C", flexShrink: 0 }}>
+                <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="att-hero-cta" style={{ background: "#C9A84C", flexShrink: 0 }}>
                   Apply Now
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </Link>
+                </a>
               </div>
             </div>
           </>
@@ -916,10 +925,10 @@ export default function AttendPage() {
                 <div style={{ fontSize: 14, fontWeight: 700, color: "#fff", marginBottom: 4 }}>Still have questions?</div>
                 <div style={{ fontSize: 13, color: "var(--text-body)" }}>Our team responds to all enquiries within one business day.</div>
               </div>
-              <Link href="/enquire" className="wcx-btn-primary" style={{ flexShrink: 0 }}>
+              <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-primary" style={{ flexShrink: 0 }}>
                 Contact Us
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </Link>
+              </a>
             </div>
           </div>
         )}

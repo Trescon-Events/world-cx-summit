@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 
+const ENQUIRE_URL = "https://share.hsforms.com/1uRSH1Js6QMih9EfpLNl-Jw1rb8t";
+
 type TabKey = "overview" | "sponsors" | "exhibitors" | "media";
 
 type Partner = {
@@ -14,6 +16,14 @@ type Partner = {
 export default function PartnersPage() {
   const [active, setActive] = useState<Partner | null>(null);
   const [tab, setTab] = useState<TabKey>("overview");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const t = params.get("tab") as TabKey | null;
+    if (t && (["overview","sponsors","exhibitors","media"] as string[]).includes(t)) {
+      setTab(t);
+    }
+  }, []);
 
   // Live data from KonfHub
   const [sponsors,     setSponsors]     = useState<Partner[]>([]);
@@ -456,10 +466,10 @@ export default function PartnersPage() {
               <div className="pt-overline">World CX Summit 2026</div>
               <h1 className="pt-h1">Our <em>Partners</em><br />&amp; Sponsors</h1>
             </div>
-            <Link href="/enquire" className="wcx-btn-primary">
+            <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-primary">
               Become a Partner
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </Link>
+            </a>
           </div>
         </div>
 
@@ -619,10 +629,10 @@ export default function PartnersPage() {
                 ))}
               </div>
               <div style={{ marginTop: 40, textAlign: "center" }}>
-                <Link href="/enquire" className="wcx-btn-primary" style={{ display: "inline-flex" }}>
+                <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-primary" style={{ display: "inline-flex" }}>
                   Enquire About Exhibition Space
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </Link>
+                </a>
               </div>
             </div>
           </div>
@@ -650,10 +660,10 @@ export default function PartnersPage() {
                 ))}
               </div>
               <div style={{ marginTop: 40, textAlign: "center" }}>
-                <Link href="/enquire" className="wcx-btn-primary" style={{ display: "inline-flex" }}>
+                <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-primary" style={{ display: "inline-flex" }}>
                   Become a Media Partner
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </Link>
+                </a>
               </div>
             </div>
           </div>
@@ -667,10 +677,10 @@ export default function PartnersPage() {
               Position your brand in front of 400+ senior CX leaders, technology heads and innovators. Explore exclusive sponsorship and media partnership opportunities.
             </p>
             <div className="pt-cta-btns">
-              <Link href="/enquire" className="pt-btn-white">
+              <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="pt-btn-white">
                 Enquire Now
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </Link>
+              </a>
               <Link href="/register" className="pt-btn-ghost">
                 View Packages
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>

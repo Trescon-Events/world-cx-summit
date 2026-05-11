@@ -14,7 +14,8 @@ type AgendaSession = {
   speakers: { name: string; designation: string; organisation: string; image_url: string }[];
 };
 
-const PASS_URL = "https://konfhub.com/checkout/world-cx-summit-awards?ticketId=93844%7C1%3B&selectedCode=MKTWEBSITE";
+const PASS_URL  = "https://konfhub.com/checkout/world-cx-summit-awards?ticketId=93844%7C1%3B&selectedCode=MKTWEBSITE";
+const SPEAK_URL = "https://share.hsforms.com/1xadl8nfMQKaPqJ4mbugQaQ1rb8t";
 
 const CONTENT_PILLARS = [
   {
@@ -95,6 +96,15 @@ const TYPE_FILTERS = [
 
 export default function AgendaPage() {
   const [tab, setTab] = useState<Tab>("overview");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const t = params.get("tab") as Tab | null;
+    if (t && (["overview","agenda","themes"] as string[]).includes(t)) {
+      setTab(t);
+    }
+  }, []);
+
   const [sessions, setSessions] = useState<AgendaSession[]>([]);
   const [agendaLoading, setAgendaLoading] = useState(false);
   const [agendaError, setAgendaError] = useState(false);
@@ -669,10 +679,10 @@ export default function AgendaPage() {
                 ))}
               </div>
               <div style={{ textAlign: "center", marginTop: 48 }}>
-                <Link href="/speakers" className="wcx-btn-gold" style={{ display: "inline-flex" }}>
+                <a href={SPEAK_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-gold" style={{ display: "inline-flex" }}>
                   Apply to Speak on These Topics
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </Link>
+                </a>
               </div>
             </div>
           </>
