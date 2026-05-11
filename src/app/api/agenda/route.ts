@@ -23,7 +23,7 @@ function toIST(utcStr: string | null | undefined): string {
   }
 }
 
-function classifySession(title: string): string {
+function classifySession(title: string, tags: string[] = []): string {
   const t = title.toLowerCase();
   if (t.includes("registration") || t.includes("check-in")) return "registration";
   if (t.includes("welcome") || t.includes("opening") || t.includes("vote of thanks") || t.includes("facilitating")) return "ceremony";
@@ -33,6 +33,7 @@ function classifySession(title: string): string {
   if (t.includes("panel") || t.includes("discussion")) return "panel";
   if (t.includes("fireside")) return "fireside";
   if (t.includes("awards") || t.includes("gala")) return "awards";
+  if (tags.includes("Tech Talk") || t.includes("reserved for")) return "techtalk";
   return "keynote";
 }
 
@@ -76,9 +77,6 @@ export async function GET() {
       .filter((s) => {
         // Only sessions in the WCX track (if we got track data)
         if (allowedIds.size > 0 && !allowedIds.has(s.session_id as number)) return false;
-        // Hide placeholder sponsor slots
-        const title = (s.session_title as string) ?? "";
-        if (title.toLowerCase().startsWith("reserved for")) return false;
         return true;
       })
       .map((s) => {
@@ -98,7 +96,7 @@ export async function GET() {
           start:    toIST(s.start_timestamp as string),
           end:      toIST(s.end_timestamp as string),
           rawStart: (s.start_timestamp as string) ?? "",
-          type:     classifySession(s.session_title as string),
+          type:     classifySession(s.session_title as string, ((s.tags as {name:string}[]) ?? []).map(t => t.name)),
           location: s.session_location ?? "",
           order:    orderMap.get(s.session_id as number) ?? (s.session_order as number) ?? 999,
           speakers,

@@ -77,6 +77,7 @@ const TYPE_STYLES: Record<string, { dot: string; badge: string; badgeText: strin
   networking:   { dot: "rgba(255,255,255,0.3)", badge: "rgba(255,255,255,0.05)", badgeText: "rgba(255,255,255,0.4)", label: "Networking" },
   ceremony:     { dot: "#C9A84C", badge: "rgba(201,168,76,0.12)",  badgeText: "#C9A84C",  label: "Opening"      },
   awards:       { dot: "#C9A84C", badge: "rgba(201,168,76,0.18)",  badgeText: "#C9A84C",  label: "Awards"       },
+  techtalk:     { dot: "#6366f1", badge: "rgba(99,102,241,0.12)", badgeText: "#6366f1",  label: "Tech Talk"    },
 };
 
 
@@ -491,6 +492,7 @@ export default function AgendaPage() {
                     { label: "Panel Discussion",  dot: "#C9A84C" },
                     { label: "Fireside Chat",     dot: "#a78bfa" },
                     { label: "Awards Ceremony",   dot: "#C9A84C" },
+                    { label: "Tech Talk",          dot: "#6366f1" },
                     { label: "Break / Networking",dot: "rgba(255,255,255,0.3)" },
                   ].map(({ label, dot }) => (
                     <div key={label} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 11, fontWeight: 600, color: "rgba(255,255,255,0.55)", marginBottom: 10 }}>
