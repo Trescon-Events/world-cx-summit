@@ -83,11 +83,22 @@ const TYPE_STYLES: Record<string, { dot: string; badge: string; badgeText: strin
 
 type Tab = "overview" | "agenda" | "themes";
 
+const TYPE_FILTERS = [
+  { value: "",           label: "All" },
+  { value: "keynote",    label: "Keynote" },
+  { value: "panel",      label: "Panel" },
+  { value: "techtalk",   label: "Tech Talk" },
+  { value: "fireside",   label: "Fireside" },
+  { value: "networking", label: "Networking" },
+  { value: "break",      label: "Break" },
+] as const;
+
 export default function AgendaPage() {
   const [tab, setTab] = useState<Tab>("overview");
   const [sessions, setSessions] = useState<AgendaSession[]>([]);
   const [agendaLoading, setAgendaLoading] = useState(false);
   const [agendaError, setAgendaError] = useState(false);
+  const [typeFilter, setTypeFilter] = useState("");
 
   useEffect(() => {
     if (tab !== "agenda" || sessions.length > 0) return;
@@ -287,6 +298,22 @@ export default function AgendaPage() {
           background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.15);
           padding: 18px 24px; margin-top: 32px; border-radius: 10px;
           font-size: 12px; color: var(--gold); font-weight: 600; text-align: center;
+        }
+
+        /* ── Filter pills ── */
+        .ag-filter-bar {
+          display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px;
+        }
+        .ag-filter-pill {
+          font-size: 10px; font-weight: 700; letter-spacing: 0.10em;
+          text-transform: uppercase; padding: 5px 14px; border-radius: 20px;
+          border: 1px solid rgba(255,255,255,0.12); background: transparent;
+          color: rgba(255,255,255,0.45); cursor: pointer; font-family: inherit;
+          transition: color 0.18s, border-color 0.18s, background 0.18s;
+        }
+        .ag-filter-pill:hover { color: rgba(255,255,255,0.8); border-color: rgba(255,255,255,0.28); }
+        .ag-filter-pill.active {
+          background: rgba(54,188,176,0.12); border-color: #36BCB0; color: #36BCB0;
         }
 
         /* ── CONTENT PILLARS ── */
@@ -511,6 +538,19 @@ export default function AgendaPage() {
 
               {/* Timeline */}
               <div>
+                {/* Filter pills */}
+                <div className="ag-filter-bar">
+                  {TYPE_FILTERS.map(f => (
+                    <button
+                      key={f.value}
+                      className={`ag-filter-pill${typeFilter === f.value ? " active" : ""}`}
+                      onClick={() => setTypeFilter(f.value)}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+
                 <div className="ag-timeline">
                   <div className="ag-tl-line"><div className="ag-tl-sparkle" /></div>
 
@@ -543,7 +583,7 @@ export default function AgendaPage() {
                   )}
 
                   {/* Live sessions */}
-                  {!agendaLoading && !agendaError && sessions.map((s) => {
+                  {!agendaLoading && !agendaError && sessions.filter(s => !typeFilter || s.type === typeFilter).map((s) => {
                     const cfg = TYPE_STYLES[s.type] || TYPE_STYLES.break;
                     return (
                       <div key={s.id} className={`ag-session ${s.type}-type`}>
@@ -592,6 +632,11 @@ export default function AgendaPage() {
                 {!agendaLoading && !agendaError && sessions.length === 0 && (
                   <div className="ag-snap-note">
                     Full agenda with confirmed speakers and session details will be published closer to the event.
+                  </div>
+                )}
+                {!agendaLoading && !agendaError && sessions.length > 0 && sessions.filter(s => !typeFilter || s.type === typeFilter).length === 0 && (
+                  <div className="ag-snap-note" style={{ color: "rgba(255,255,255,0.45)" }}>
+                    No sessions match this filter.
                   </div>
                 )}
               </div>

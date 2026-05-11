@@ -49,12 +49,19 @@ function classifySession(title: string, tags: string[] = []): string {
   return "keynote";
 }
 
-export async function GET() {
+export async function GET(req: Request) {
+  const { searchParams } = new URL(req.url);
+  const tagIds = searchParams.get("tag_ids"); // e.g. "fe01c105|08d9d8ec"
+
+  const sessionsUrl = tagIds
+    ? `${SESSIONS_URL}&tag_ids=${encodeURIComponent(tagIds)}`
+    : SESSIONS_URL;
+
   try {
     // Fetch tracks and sessions in parallel
     const [tracksRes, sessionsRes] = await Promise.all([
-      fetch(TRACKS_URL,   { next: { revalidate: 1800 } }),
-      fetch(SESSIONS_URL, { next: { revalidate: 1800 } }),
+      fetch(TRACKS_URL,  { next: { revalidate: 1800 } }),
+      fetch(sessionsUrl, { next: { revalidate: 1800 } }),
     ]);
 
     // Build allowed session ID set from the "World CX Summit & Awards" track
