@@ -5,7 +5,9 @@ const EVENT_DATE = "2026-06-04";
 const TRACK_FILTER = "world cx summit"; // matches "World CX Summit & Awards"
 
 const TRACKS_URL   = `https://api.konfhub.com/event/${EVENT_ID}/public/tracks?track_date=${EVENT_DATE}`;
-const SESSIONS_URL = `https://api.konfhub.com/event/${EVENT_ID}/sessions?sessions_to_return=assigned&session_date=${EVENT_DATE}`;
+// No session_date filter — one session has a wrong UTC date in KonfHub (2026-06-03 instead of 2026-06-04)
+// We rely on track membership (allowedIds) to scope sessions correctly instead.
+const SESSIONS_URL = `https://api.konfhub.com/event/${EVENT_ID}/sessions?sessions_to_return=assigned`;
 
 /** Convert UTC timestamp "2026-06-04 03:30:00" → IST "09:00 AM" (UTC+5:30) */
 function toIST(utcStr: string | null | undefined): string {
@@ -122,8 +124,7 @@ export async function GET(req: Request) {
         };
       })
       .sort((a, b) => {
-        // Sort by real UTC timestamp, fall back to track order
-        if (a.rawStart && b.rawStart) return (a.rawStart as string).localeCompare(b.rawStart as string);
+        // Sort by track order (reliable from KonfHub) — timestamps can have wrong dates
         return (a.order as number) - (b.order as number);
       })
       .map(({ rawStart: _raw, ...rest }) => rest);
