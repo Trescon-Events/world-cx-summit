@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 
-const EVENT_SLUG = "world-cx-summit-awards";
+const EVENT_ID  = "e7536c28-b198-40ab-93ee-34bcaf43d909";
 const EVENT_DATE = "2026-06-04";
+const TRACK_FILTER = "world cx summit"; // matches "World CX Summit & Awards"
 
-const TRACKS_URL = `https://api.konfhub.com/event/${EVENT_SLUG}/public/tracks?track_date=${EVENT_DATE}`;
-const SESSIONS_URL = `https://api.konfhub.com/event/${EVENT_SLUG}/sessions?sessions_to_return=assigned&session_date=${EVENT_DATE}`;
+const TRACKS_URL   = `https://api.konfhub.com/event/${EVENT_ID}/public/tracks?track_date=${EVENT_DATE}`;
+const SESSIONS_URL = `https://api.konfhub.com/event/${EVENT_ID}/sessions?sessions_to_return=assigned&session_date=${EVENT_DATE}`;
 
 /** Convert UTC timestamp "2026-06-04 03:30:00" → IST "09:00 AM" (UTC+5:30) */
 function toIST(utcStr: string | null | undefined): string {
@@ -13,9 +14,9 @@ function toIST(utcStr: string | null | undefined): string {
     const dt = new Date(utcStr.replace(" ", "T") + "Z");
     const totalMins = dt.getUTCHours() * 60 + dt.getUTCMinutes() + 330; // +5:30
     const h24 = Math.floor(totalMins / 60) % 24;
-    const m = (totalMins % 60).toString().padStart(2, "0");
+    const m   = (totalMins % 60).toString().padStart(2, "0");
     const ampm = h24 >= 12 ? "PM" : "AM";
-    const h12 = h24 % 12 || 12;
+    const h12  = h24 % 12 || 12;
     return `${h12}:${m} ${ampm}`;
   } catch {
     return "";
@@ -39,25 +40,29 @@ export async function GET() {
   try {
     // Fetch tracks and sessions in parallel
     const [tracksRes, sessionsRes] = await Promise.all([
-      fetch(TRACKS_URL, { next: { revalidate: 1800 } }),
+      fetch(TRACKS_URL,   { next: { revalidate: 1800 } }),
       fetch(SESSIONS_URL, { next: { revalidate: 1800 } }),
     ]);
 
-    // Build a session_order map from the tracks endpoint
-    const orderMap = new Map<number, number>();
+    // Build allowed session ID set from the "World CX Summit & Awards" track
+    const allowedIds = new Set<number>();
+    const orderMap   = new Map<number, number>();
+
     if (tracksRes.ok) {
       const tracks: Record<string, unknown>[] = await tracksRes.json();
-      tracks.forEach((track) => {
-        const trackSessions = track.track_sessions as Record<string, unknown>[] | null;
-        if (!Array.isArray(trackSessions)) return;
-        trackSessions.forEach((s, idx) => {
+      const wcxTrack = tracks.find((t) =>
+        (t.track_title as string).toLowerCase().includes(TRACK_FILTER)
+      );
+      if (wcxTrack) {
+        const trackSessions = wcxTrack.track_sessions as Record<string, unknown>[] | null;
+        (trackSessions ?? []).forEach((s, idx) => {
           const sid = s.session_id as number;
-          if (!orderMap.has(sid)) orderMap.set(sid, idx);
+          allowedIds.add(sid);
+          orderMap.set(sid, s.session_order as number ?? idx);
         });
-      });
+      }
     }
 
-    // Sessions endpoint is the source of truth for timestamps + full details
     if (!sessionsRes.ok) {
       return NextResponse.json(
         { error: `KonfHub sessions API error: ${sessionsRes.status}`, sessions: [] },
@@ -69,8 +74,12 @@ export async function GET() {
 
     const sessions = raw
       .filter((s) => {
+        // Only sessions in the WCX track (if we got track data)
+        if (allowedIds.size > 0 && !allowedIds.has(s.session_id as number)) return false;
+        // Hide placeholder sponsor slots
         const title = (s.session_title as string) ?? "";
-        return !title.toLowerCase().startsWith("reserved for");
+        if (title.toLowerCase().startsWith("reserved for")) return false;
+        return true;
       })
       .map((s) => {
         const speakers = Array.isArray(s.session_speakers)
@@ -96,11 +105,11 @@ export async function GET() {
         };
       })
       .sort((a, b) => {
-        // Sort by real timestamp first, fall back to track order
+        // Sort by real UTC timestamp, fall back to track order
         if (a.rawStart && b.rawStart) return (a.rawStart as string).localeCompare(b.rawStart as string);
         return (a.order as number) - (b.order as number);
       })
-      .map(({ rawStart: _raw, ...rest }) => rest); // strip internal field
+      .map(({ rawStart: _raw, ...rest }) => rest);
 
     return NextResponse.json(
       { sessions },
