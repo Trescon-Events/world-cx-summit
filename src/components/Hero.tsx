@@ -285,9 +285,6 @@ export default function Hero() {
           height: 72px;
           width: auto;
           object-fit: contain;
-          background: #fff;
-          padding: 8px 14px;
-          border-radius: 8px;
         }
 
         /* ── Headline ── */

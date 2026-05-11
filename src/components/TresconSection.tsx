@@ -61,9 +61,6 @@ export default function TresconSection() {
         .trc-logo {
           height: 77px; width: auto;
           object-fit: contain;
-          background: #fff;
-          padding: 10px 16px;
-          border-radius: 8px;
         }
 
         /* Text */

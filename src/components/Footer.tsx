@@ -108,9 +108,6 @@ export default function Footer() {
         .ft-trescon-logo {
           height: 80px; width: auto;
           display: block;
-          background: #fff;
-          padding: 10px 16px;
-          border-radius: 8px;
           margin-bottom: 12px;
           object-fit: contain;
         }
