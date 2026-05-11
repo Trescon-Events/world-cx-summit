@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 
 type AgendaSession = {
@@ -475,16 +475,73 @@ export default function AgendaPage() {
             <div className="ag-section">
               <div className="ag-overline" style={{ textAlign: "center", marginBottom: 40 }}>What Happens on the Day</div>
               <div className="ag-ov-grid">
-                {[
-                  { icon: "🎤", title: "Keynotes", desc: "Senior CX leaders from India's largest enterprises share transformation stories and future strategies." },
-                  { icon: "💬", title: "Panel Discussions", desc: "Cross-industry debates on the most pressing CX challenges — AI, loyalty, omnichannel, and more." },
-                  { icon: "🔥", title: "Fireside Chats", desc: "Intimate one-on-one conversations with Chief Customer Officers and CX innovators." },
-                  { icon: "🚀", title: "Product Showcases", desc: "Technology providers demonstrate live solutions for the CX challenges you face every day." },
-                  { icon: "🤝", title: "Power Networking", desc: "Structured 1:1 meetings and open networking with 400+ pre-qualified CX decision-makers." },
-                  { icon: "🏆", title: "World CX Awards", desc: "India's most prestigious CX recognition — 100+ categories celebrating excellence across every sector." },
-                ].map(item => (
+                {([
+                  {
+                    icon: (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                        <rect x="9" y="2" width="6" height="11" rx="3"/>
+                        <path d="M5 10a7 7 0 0 0 14 0M12 19v3M8 22h8"/>
+                      </svg>
+                    ),
+                    title: "Keynotes",
+                    desc: "Senior CX leaders from India's largest enterprises share transformation stories and future strategies.",
+                  },
+                  {
+                    icon: (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                      </svg>
+                    ),
+                    title: "Panel Discussions",
+                    desc: "Cross-industry debates on the most pressing CX challenges — AI, loyalty, omnichannel, and more.",
+                  },
+                  {
+                    icon: (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        <path d="M8 10h.01M12 10h.01M16 10h.01"/>
+                      </svg>
+                    ),
+                    title: "Fireside Chats",
+                    desc: "Intimate one-on-one conversations with Chief Customer Officers and CX innovators.",
+                  },
+                  {
+                    icon: (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                        <rect x="2" y="3" width="20" height="14" rx="2"/>
+                        <path d="M8 21h8M12 17v4"/>
+                        <path d="M9 8l2 2 4-4"/>
+                      </svg>
+                    ),
+                    title: "Product Showcases",
+                    desc: "Technology providers demonstrate live solutions for the CX challenges you face every day.",
+                  },
+                  {
+                    icon: (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                        <circle cx="12" cy="5" r="2"/>
+                        <circle cx="4" cy="19" r="2"/>
+                        <circle cx="20" cy="19" r="2"/>
+                        <path d="M12 7v4M12 11l-6.5 6.5M12 11l6.5 6.5"/>
+                      </svg>
+                    ),
+                    title: "Power Networking",
+                    desc: "Structured 1:1 meetings and open networking with 400+ pre-qualified CX decision-makers.",
+                  },
+                  {
+                    icon: (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M8 21h8M12 17v4M17 9a5 5 0 0 1-10 0V4h10v5z"/>
+                      </svg>
+                    ),
+                    title: "World CX Awards",
+                    desc: "India's most prestigious CX recognition — 100+ categories celebrating excellence across every sector.",
+                  },
+                ] as { icon: React.ReactNode; title: string; desc: string }[]).map(item => (
                   <div key={item.title} className="ag-ov-card">
-                    <div style={{ fontSize: 28, marginBottom: 14 }}>{item.icon}</div>
+                    <div className="ag-ov-card-icon">{item.icon}</div>
                     <div className="ag-ov-card-title">{item.title}</div>
                     <div className="ag-ov-card-desc">{item.desc}</div>
                   </div>
