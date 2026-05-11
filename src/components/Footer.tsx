@@ -103,7 +103,7 @@ export default function Footer() {
           margin-bottom: 10px;
         }
         .ft-trescon-logo {
-          height: 40px; width: auto;
+          height: 80px; width: auto;
           opacity: 0.85;
           display: block;
           margin-bottom: 12px;
