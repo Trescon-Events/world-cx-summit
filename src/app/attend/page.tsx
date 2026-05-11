@@ -60,7 +60,7 @@ const PASS_INCLUDES = [
   "Post-event session recordings",
 ];
 
-type Tab = "overview" | "delegate" | "sponsor" | "exhibitor" | "media-partner" | "association-partner" | "faqs";
+type Tab = "overview" | "delegate" | "sponsor" | "exhibitor" | "media-partner" | "faqs";
 
 export default function AttendPage() {
   const [tab, setTab] = useState<Tab>("overview");
@@ -568,13 +568,12 @@ export default function AttendPage() {
         <div className="att-tabbar">
           <div className="att-tabbar-inner">
             {([
-              ["overview",             "Overview"],
-              ["delegate",             "Delegate"],
-              ["sponsor",              "Sponsor"],
-              ["exhibitor",            "Exhibitor"],
-              ["media-partner",        "Media Partner"],
-              ["association-partner",  "Association Partner"],
-              ["faqs",                 "FAQs"],
+              ["overview",      "Overview"],
+              ["delegate",      "Delegate"],
+              ["sponsor",       "Sponsor"],
+              ["exhibitor",     "Exhibitor"],
+              ["media-partner", "Media Partner"],
+              ["faqs",          "FAQs"],
             ] as [Tab, string][]).map(([id, label]) => (
               <button key={id} className={`att-tab${tab === id ? " active" : ""}`} onClick={() => setTab(id as Tab)}>
                 {label}
@@ -701,10 +700,8 @@ export default function AttendPage() {
                   { num: "02", title: "Power Networking", desc: "Structured 1:1 meetings and open networking with 400+ Head of CX, CCO, VP CX, and Director CX from India's top brands." },
                   { num: "03", title: "World CX Awards Ceremony", desc: "Attend the most prestigious CX recognition night in India — 100+ award categories across every sector." },
                   { num: "04", title: "Speaker Materials & Recordings", desc: "Post-event access to session summaries, speaker decks, and selected session recordings via the event app." },
-                  { num: "05", title: "Curated Peer Roundtables", desc: "Small-group discussions with 10–15 CX leaders on specific challenges — facilitated and focused." },
-                  { num: "06", title: "Networking Lunch & Breaks", desc: "Hosted lunch and coffee breaks with dedicated time for introductions, follow-ups, and deal conversations." },
-                  { num: "07", title: "Gala Dinner Attendance", desc: "Join 400+ CX leaders for the awards gala dinner — Bengaluru's biggest night in customer experience." },
-                  { num: "08", title: "Event App Access", desc: "Pre-event access to the attendee list, session scheduler, and 1:1 meeting booking — plan your day in advance." },
+                  { num: "05", title: "Networking Lunch & Breaks", desc: "Hosted lunch and coffee breaks with dedicated time for introductions, follow-ups, and deal conversations." },
+                  { num: "06", title: "Event App Access", desc: "Pre-event access to the attendee list, session scheduler, and 1:1 meeting booking — plan your day in advance." },
                 ].map(b => (
                   <div key={b.num} className="att-benefit-card">
                     <div className="att-benefit-num" style={{ color: "#36BCB0" }}>{b.num}</div>
@@ -754,8 +751,7 @@ export default function AttendPage() {
                   { num: "04", title: "Speaking Opportunities", desc: "Sponsored keynote or panel slot to position your brand as a thought leader in front of senior CX practitioners." },
                   { num: "05", title: "1:1 Hosted Meetings", desc: "Pre-scheduled meetings with pre-qualified delegates matched to your target profile — structured for business outcomes." },
                   { num: "06", title: "Awards Category Naming", desc: "Title a World CX Awards category to align your brand with India's most recognised CX recognition programme." },
-                  { num: "07", title: "Networking Dinner Branding", desc: "Exclusive branding at the awards gala dinner — the highest-profile moment of the day with full delegate attendance." },
-                  { num: "08", title: "Post-Event Lead Report", desc: "Detailed post-event report including engagement data, scan leads, and content performance for ROI measurement." },
+                  { num: "07", title: "Post-Event Lead Report", desc: "Detailed post-event report including engagement data, scan leads, and content performance for ROI measurement." },
                 ].map(b => (
                   <div key={b.num} className="att-benefit-card">
                     <div className="att-benefit-num" style={{ color: "#C9A84C" }}>{b.num}</div>
@@ -801,12 +797,11 @@ export default function AttendPage() {
                 {[
                   { num: "01", title: "Prime Exhibition Space", desc: "Branded booth in the main delegate flow area — positioned for maximum footfall throughout the full day." },
                   { num: "02", title: "Live Product Demonstrations", desc: "Show your solution working live to an audience of CX technology buyers, not just general tech audiences." },
-                  { num: "03", title: "Lead Scanning & Badge Technology", desc: "Digital lead capture for every delegate who visits your stand — exported post-event with contact data." },
-                  { num: "04", title: "Pre-Event Visibility", desc: "Listed as an exhibitor on the event website, event app, and all pre-event marketing to 10,000+ CX professionals." },
-                  { num: "05", title: "Hosted Buyer Programme", desc: "Optional upgrade: pre-scheduled 20-minute meetings with qualified delegates matched to your ideal customer profile." },
-                  { num: "06", title: "Networking Breaks at Stand", desc: "Coffee breaks and networking sessions bring the full delegate audience past your exhibition stand." },
-                  { num: "07", title: "Company Profile in Event App", desc: "Full company description, product overview, and team contacts visible to all registered delegates pre-event." },
-                  { num: "08", title: "Post-Event Lead Report", desc: "Full lead report with badge scan data, visit timestamps, and delegate profiles — delivered within 48 hours." },
+                  { num: "03", title: "Pre-Event Visibility", desc: "Listed as an exhibitor on the event website, event app, and all pre-event marketing to 10,000+ CX professionals." },
+                  { num: "04", title: "Hosted Buyer Programme", desc: "Optional upgrade: pre-scheduled 20-minute meetings with qualified delegates matched to your ideal customer profile." },
+                  { num: "05", title: "Networking Breaks at Stand", desc: "Coffee breaks and networking sessions bring the full delegate audience past your exhibition stand." },
+                  { num: "06", title: "Company Profile in Event App", desc: "Full company description, product overview, and team contacts visible to all registered delegates pre-event." },
+                  { num: "07", title: "Post-Event Lead Report", desc: "Full lead report with visit timestamps and delegate profiles — delivered within 48 hours." },
                 ].map(b => (
                   <div key={b.num} className="att-benefit-card">
                     <div className="att-benefit-num" style={{ color: "#36BCB0" }}>{b.num}</div>
@@ -884,57 +879,6 @@ export default function AttendPage() {
           </>
         )}
 
-        {/* ── ASSOCIATION PARTNER TAB ── */}
-        {tab === "association-partner" && (
-          <>
-            <div className="att-audience-hero">
-              <div className="att-audience-hero-inner">
-                <div className="att-overline">Association Partnership</div>
-                <h1 className="att-h1">Partner with <em style={{ color: "#36BCB0" }}>World CX Summit</em></h1>
-                <p className="att-sub">Join as an association, industry body, or professional community to co-promote the summit to your members, gain visibility with India's CX leadership, and be part of the most focused CX conversation in the region.</p>
-                <Link href="/enquire" className="att-hero-cta">
-                  Become an Association Partner
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </Link>
-              </div>
-            </div>
-            <div className="att-benefits-section">
-              <div className="att-benefits-grid">
-                {[
-                  { num: "01", title: "Co-Branding on All Materials", desc: "Your association logo on the event website, digital communications, venue signage, and the event app." },
-                  { num: "02", title: "Complimentary Member Passes", desc: "A set of complimentary delegate passes to distribute to your members — strengthening your community value proposition." },
-                  { num: "03", title: "Joint Email Campaign", desc: "Co-branded email to your member database promoting the event — your association positioned as a key community partner." },
-                  { num: "04", title: "Social Media Cross-Promotion", desc: "Dedicated social posts tagging your association across LinkedIn, Instagram, and Twitter to our combined audiences." },
-                  { num: "05", title: "Speaking Opportunity", desc: "One speaking slot for a senior representative — a panel seat, opening address, or moderated roundtable session." },
-                  { num: "06", title: "Full Networking Access", desc: "Your representative gets full event access to network with 400+ senior CX leaders and build meaningful connections." },
-                  { num: "07", title: "Post-Event Content Sharing", desc: "Access to session summaries, speaker insights, and key data to distribute as exclusive content to your members." },
-                  { num: "08", title: "Multi-Event Partnership Option", desc: "Formalise a multi-event partnership across all Trescon CX events globally for sustained, year-round visibility." },
-                ].map(b => (
-                  <div key={b.num} className="att-benefit-card">
-                    <div className="att-benefit-num" style={{ color: "#36BCB0" }}>{b.num}</div>
-                    <div className="att-benefit-title">{b.title}</div>
-                    <div className="att-benefit-desc">{b.desc}</div>
-                  </div>
-                ))}
-              </div>
-              <div className="att-audience-cta-strip">
-                <div>
-                  <div className="att-audience-cta-label">Who We Partner With</div>
-                  <div className="att-audience-roles">
-                    {["Industry Associations", "CX Communities", "Academic Institutions", "Government Bodies", "Technology Communities", "Professional Networks"].map(r => (
-                      <span key={r} className="att-role-pill">{r}</span>
-                    ))}
-                  </div>
-                </div>
-                <Link href="/enquire" className="att-hero-cta" style={{ flexShrink: 0 }}>
-                  Partner With Us
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </Link>
-              </div>
-            </div>
-          </>
-        )}
-
         {/* ── FAQs TAB ── */}
         {tab === "faqs" && (
           <div style={{ maxWidth: 780, margin: "0 auto", padding: "60px 40px 80px" }}>
@@ -942,15 +886,15 @@ export default function AttendPage() {
             <h2 style={{ fontSize: "clamp(26px, 3vw, 36px)", fontWeight: 800, marginBottom: 40 }}>Frequently Asked Questions</h2>
             {[
               { q: "When and where is World CX Summit 2026?", a: "World CX Summit & Awards 2026 takes place on 4 June 2026 in Bengaluru, India. The venue will be confirmed and communicated to registered delegates." },
-              { q: "Is registration free?", a: "Delegate passes are free to register. 18% GST is applicable. Registration requires a valid work or official email address and is subject to approval. Trescon reserves the right to decline registrations that do not meet the delegate criteria." },
+              { q: "Is registration free?", a: "Delegate passes are free to register. Registration requires a valid work or official email address and is subject to approval. Trescon reserves the right to decline registrations that do not meet the delegate criteria." },
               { q: "Who should attend?", a: "World CX Summit is designed for senior customer experience professionals — Chief Customer Officers, Heads of CX, VP Customer Experience, Directors of Service & Experience, and CX Technology decision-makers from India's leading brands." },
               { q: "How do I register?", a: "Click 'Register Now' from any page on this site. You will be redirected to our registration partner KonfHub, where you can complete your delegate registration. Work email required." },
               { q: "How do I apply to speak?", a: "Visit the Speakers page and click 'Apply to Speak'. Applications for keynotes, panel discussions, and fireside chats are reviewed on a rolling basis. Confirmed speakers are notified directly." },
               { q: "How does sponsorship work?", a: "Sponsorship packages range from Title Sponsor to Associate Sponsor, Exhibitor, and Award Category Sponsor. Each package includes a different combination of branding, speaking, and lead generation benefits. Contact us via the Enquire page for the full sponsorship deck." },
               { q: "How do I become a media partner?", a: "Media partnerships are available for publications, broadcasters, podcasts, and digital outlets covering CX, technology, and business. Apply via the Enquire page selecting 'Media Partnership' as your enquiry type." },
-              { q: "What is included in the delegate pass?", a: "Full-day access to all keynote and panel sessions, the product showcase floor, networking lunch, coffee breaks, the World CX Awards ceremony, gala dinner, event app access, and post-event session materials." },
+              { q: "What is included in the delegate pass?", a: "Full-day access to all keynote and panel sessions, the product showcase floor, networking lunch, coffee breaks, the World CX Awards ceremony, event app access, and post-event session materials." },
               { q: "Will sessions be recorded?", a: "Selected sessions will be made available post-event via the event app to registered delegates. Not all sessions are recorded — speaker consent is required." },
-              { q: "Who organises World CX Summit?", a: "World CX Summit is organised by Trescon, a global business events and intelligence company headquartered in Dubai. Trescon produces 100+ events annually across 40+ countries." },
+              { q: "Who organises World CX Summit?", a: "World CX Summit is organised by Trescon, a global business events and intelligence company headquartered in Dubai. Trescon produces events annually across 40+ countries." },
             ].map((faq, i) => (
               <div key={i} style={{ borderBottom: "1px solid var(--border)", overflow: "hidden" }}>
                 <button

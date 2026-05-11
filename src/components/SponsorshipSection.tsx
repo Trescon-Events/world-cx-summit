@@ -23,14 +23,24 @@ export default function SponsorshipSection() {
         .sp-section {
           background: var(--bg-surface);
           border-top: 2px solid rgba(54,188,176,0.25);
+          padding: 96px 0 100px;
           position: relative;
           overflow: hidden;
         }
 
+        .sp-inner {
+          max-width: 1240px;
+          margin: 0 auto;
+          padding: 0 40px;
+        }
+
         .sp-grid {
           display: grid;
-          grid-template-columns: 400px 1fr;
-          min-height: 560px;
+          grid-template-columns: 5fr 7fr;
+          border-radius: 16px;
+          overflow: hidden;
+          border: 1px solid rgba(54,188,176,0.14);
+          min-height: 520px;
         }
 
         /* ── LEFT: pitch panel — teal-tinted ── */
@@ -38,7 +48,7 @@ export default function SponsorshipSection() {
           background: linear-gradient(150deg, rgba(54,188,176,0.14) 0%, rgba(54,188,176,0.05) 50%, rgba(10,22,40,0.0) 100%),
                       #0F1E38;
           border-right: 1px solid rgba(54,188,176,0.14);
-          padding: 56px 44px;
+          padding: 52px 44px;
           display: flex;
           flex-direction: column;
           justify-content: space-between;
@@ -65,7 +75,7 @@ export default function SponsorshipSection() {
           background: var(--coral); flex-shrink: 0;
         }
         .sp-pitch-h2 {
-          font-size: clamp(24px, 2.4vw, 36px);
+          font-size: clamp(24px, 2.2vw, 34px);
           font-weight: 900; letter-spacing: -0.03em;
           line-height: 1.1; color: #fff;
           margin: 0 0 16px;
@@ -87,12 +97,12 @@ export default function SponsorshipSection() {
         }
         .sp-stat {
           flex: 1;
-          padding: 18px 20px;
+          padding: 18px 16px;
           border-right: 1px solid rgba(255,255,255,0.07);
         }
         .sp-stat:last-child { border-right: none; }
         .sp-stat-n {
-          font-size: 32px; font-weight: 900;
+          font-size: 30px; font-weight: 900;
           letter-spacing: -0.02em; color: var(--gold);
           line-height: 1; margin-bottom: 4px;
         }
@@ -118,7 +128,7 @@ export default function SponsorshipSection() {
           padding: 48px 44px 52px;
           display: flex;
           flex-direction: column;
-          gap: 36px;
+          gap: 32px;
           background: var(--bg-primary);
         }
 
@@ -183,6 +193,7 @@ export default function SponsorshipSection() {
           justify-content: space-between;
           gap: 24px;
           flex-wrap: wrap;
+          margin-top: auto;
         }
         .sp-strip-text {
           font-size: 14px; color: #fff;
@@ -196,6 +207,8 @@ export default function SponsorshipSection() {
         .sp-strip-btns { display: flex; gap: 10px; flex-wrap: wrap; }
 
         @media (max-width: 1024px) {
+          .sp-section { padding: 72px 0 80px; }
+          .sp-inner { padding: 0 32px; }
           .sp-grid { grid-template-columns: 1fr; }
           .sp-pitch { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); padding: 48px 32px; }
           .sp-pitch-btns { flex-direction: row; }
@@ -203,6 +216,8 @@ export default function SponsorshipSection() {
           .sp-audience { padding: 40px 32px; }
         }
         @media (max-width: 640px) {
+          .sp-section { padding: 56px 0 64px; }
+          .sp-inner { padding: 0 20px; }
           .sp-stats { flex-direction: column; }
           .sp-stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
           .sp-stat:last-child { border-bottom: none; }
@@ -211,84 +226,86 @@ export default function SponsorshipSection() {
       `}</style>
 
       <section className="sp-section">
-        <div className="sp-grid">
+        <div className="sp-inner">
+          <div className="sp-grid">
 
-          {/* LEFT — sponsorship pitch */}
-          <div className="sp-pitch">
-            <div className="sp-pitch-top">
-              <div className="sp-pitch-overline">Sponsorship</div>
-              <h2 className="sp-pitch-h2">
-                Showcase Your Brand<br />to <em>India&apos;s Top</em><br />CX Decision-Makers
-              </h2>
-              <p className="sp-pitch-p">
-                Win business, launch products, and build thought leadership at the most senior CX gathering in India.
-              </p>
+            {/* LEFT — sponsorship pitch */}
+            <div className="sp-pitch">
+              <div className="sp-pitch-top">
+                <div className="sp-pitch-overline">Sponsorship</div>
+                <h2 className="sp-pitch-h2">
+                  Showcase Your Brand<br />to <em>India&apos;s Top</em><br />CX Decision-Makers
+                </h2>
+                <p className="sp-pitch-p">
+                  Win business, launch products, and build thought leadership at the most senior CX gathering in India.
+                </p>
 
-              <div className="sp-stats">
-                <div className="sp-stat">
-                  <div className="sp-stat-n">400<span>+</span></div>
-                  <div className="sp-stat-l">Attendees</div>
-                </div>
-                <div className="sp-stat">
-                  <div className="sp-stat-n">12<span>+</span></div>
-                  <div className="sp-stat-l">Sectors</div>
-                </div>
-                <div className="sp-stat">
-                  <div className="sp-stat-n">1</div>
-                  <div className="sp-stat-l">Power Day</div>
+                <div className="sp-stats">
+                  <div className="sp-stat">
+                    <div className="sp-stat-n">400<span>+</span></div>
+                    <div className="sp-stat-l">Attendees</div>
+                  </div>
+                  <div className="sp-stat">
+                    <div className="sp-stat-n">12<span>+</span></div>
+                    <div className="sp-stat-l">Sectors</div>
+                  </div>
+                  <div className="sp-stat">
+                    <div className="sp-stat-n">1</div>
+                    <div className="sp-stat-l">Power Day</div>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="sp-pitch-btns">
-              <Link href="/enquire" className="wcx-btn-primary">
-                Explore Sponsorship
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </Link>
-              <Link href="/register" className="wcx-btn-outline">
-                Register
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </Link>
-            </div>
-          </div>
-
-          {/* RIGHT — audience breakdown */}
-          <div className="sp-audience">
-
-            <div>
-              <div className="sp-aud-block-label">Who You Will Meet</div>
-              <div className="sp-chips">
-                {roles.map((r) => (
-                  <div key={r} className="sp-chip-role">{r}</div>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <div className="sp-aud-block-label">Industry Sectors</div>
-              <div className="sp-chips">
-                {industries.map((ind) => (
-                  <div key={ind} className="sp-chip-ind">{ind}</div>
-                ))}
-              </div>
-            </div>
-
-            {/* bottom strip CTA */}
-            <div className="sp-strip">
-              <div>
-                <div className="sp-strip-text">
-                  Limited seats. <span>4 June 2026 · Bengaluru.</span>
-                </div>
-                <div className="sp-strip-sub">Early-bird passes available — don&apos;t miss your spot.</div>
-              </div>
-              <div className="sp-strip-btns">
-                <Link href="/register" className="wcx-btn-gold">
-                  Register Now
+              <div className="sp-pitch-btns">
+                <Link href="/enquire" className="wcx-btn-primary">
+                  Explore Sponsorship
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </Link>
+                <Link href="/register" className="wcx-btn-outline">
+                  Register
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </Link>
               </div>
             </div>
 
+            {/* RIGHT — audience breakdown */}
+            <div className="sp-audience">
+
+              <div>
+                <div className="sp-aud-block-label">Who You Will Meet</div>
+                <div className="sp-chips">
+                  {roles.map((r) => (
+                    <div key={r} className="sp-chip-role">{r}</div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <div className="sp-aud-block-label">Industry Sectors</div>
+                <div className="sp-chips">
+                  {industries.map((ind) => (
+                    <div key={ind} className="sp-chip-ind">{ind}</div>
+                  ))}
+                </div>
+              </div>
+
+              {/* bottom strip CTA */}
+              <div className="sp-strip">
+                <div>
+                  <div className="sp-strip-text">
+                    Limited seats. <span>4 June 2026 · Bengaluru.</span>
+                  </div>
+                  <div className="sp-strip-sub">Early-bird passes available — don&apos;t miss your spot.</div>
+                </div>
+                <div className="sp-strip-btns">
+                  <Link href="/register" className="wcx-btn-gold">
+                    Register Now
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </Link>
+                </div>
+              </div>
+
+            </div>
           </div>
         </div>
       </section>

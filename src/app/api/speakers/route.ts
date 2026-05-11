@@ -28,16 +28,21 @@ export async function GET() {
 
     const raw = [...uncategorized, ...categorized];
 
-    const speakers = raw.map((s: Record<string, unknown>) => ({
-      id:       s.speaker_id ?? s.id ?? "",
-      name:     s.name ?? "",
-      title:    s.designation ?? s.title ?? "",
-      company:  s.organisation ?? s.organization ?? s.company ?? "",
-      img:      s.image_url ?? s.profile_image_url ?? s.photo ?? "",
-      bio:      s.about ?? s.bio ?? s.description ?? "",
-      linkedin: s.linkedin_url ?? s.linkedin ?? "",
-      twitter:  s.twitter_url ?? s.twitter ?? "",
-    }));
+    const speakers = raw.map((s: Record<string, unknown>) => {
+      // Strip trailing city names (e.g. "Samsung Research India, Bangalore" → "Samsung Research India")
+      const rawCompany = String(s.organisation ?? s.organization ?? s.company ?? "");
+      const company = rawCompany.replace(/,\s*(Bangalore|Mumbai|Delhi|Chennai|Hyderabad|Pune|Kolkata|Noida|Gurugram|Gurgaon)$/i, "").trim();
+      return {
+        id:       s.speaker_id ?? s.id ?? "",
+        name:     s.name ?? "",
+        title:    s.designation ?? s.title ?? "",
+        company,
+        img:      s.image_url ?? s.profile_image_url ?? s.photo ?? "",
+        bio:      s.about ?? s.bio ?? s.description ?? "",
+        linkedin: s.linkedin_url ?? s.linkedin ?? "",
+        twitter:  s.twitter_url ?? s.twitter ?? "",
+      };
+    });
 
     return NextResponse.json({ speakers });
   } catch (err) {

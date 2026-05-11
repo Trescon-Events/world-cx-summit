@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 
-type TabKey = "overview" | "sponsors" | "exhibitors" | "media" | "associations";
+type TabKey = "overview" | "sponsors" | "exhibitors" | "media";
 
 type Partner = {
   name: string;
@@ -11,188 +11,37 @@ type Partner = {
   category?: string;
 };
 
-const LEGACY_STRATEGIC: Partner[] = [
-  {
-    name: "Tata Communications",
-    logo: "/sponsors/tata-communications.png",
-    category: "Strategic Sponsor",
-    desc: "A global digital ecosystem enabler, Tata Communications connects enterprises across 190+ countries with cloud infrastructure, cybersecurity, collaboration, and IoT solutions. A subsidiary of the Tata Group, it powers the digital transformation of many of the world's largest organisations.",
-  },
-  {
-    name: "Tata Teleservices",
-    logo: "/sponsors/tata-teleservice.png",
-    category: "Strategic Sponsor",
-    desc: "Tata Teleservices is India's leading enterprise digital services provider, offering managed connectivity, cloud communications, IoT, and smart workspace solutions. It serves over 1.5 million businesses across the country, helping them thrive in a connected, digital-first economy.",
-  },
-];
-
-const strategicSponsors = LEGACY_STRATEGIC;
-
-const associateSponsors: Partner[] = [
-  {
-    name: "SurveySensum",
-    logo: "/sponsors/SurveySensum.png",
-    category: "Associate Sponsor",
-    desc: "SurveySensum is an AI-powered CX feedback and insights platform that helps businesses collect, analyse, and act on customer feedback in real time. Trusted by leading brands across Asia, it transforms NPS, CSAT, and CES data into actionable intelligence that drives customer loyalty.",
-  },
-  {
-    name: "Hyperface",
-    logo: "/sponsors/hyperface.png",
-    category: "Associate Sponsor",
-    desc: "Hyperface is India's leading credit card infrastructure platform, enabling brands, fintechs, and banks to launch co-branded credit cards and embedded finance products at scale. Its full-stack API platform dramatically reduces the time and cost of bringing financial products to market.",
-  },
-  {
-    name: "ICCS",
-    logo: "/sponsors/iccs.png",
-    category: "Associate Sponsor",
-    desc: "ICCS (International Customer Contact Solutions) is a leading BPO and CX management company delivering omnichannel contact centre services across India. With deep expertise in customer support, sales, and back-office operations, ICCS partners with brands to deliver seamless customer journeys at scale.",
-  },
-  {
-    name: "LimeChat",
-    logo: "/sponsors/lime-chat.png",
-    category: "Associate Sponsor",
-    desc: "LimeChat is an AI-powered conversational commerce platform that helps consumer brands engage, support, and convert customers on WhatsApp, Instagram, and other messaging channels. Its human-like AI agents handle queries, drive sales, and reduce support costs — delivering measurable CX improvement.",
-  },
-  {
-    name: "KonfHub",
-    logo: "/sponsors/konfhub.png",
-    category: "Associate Sponsor",
-    desc: "KonfHub is a unified event management and ticketing platform purpose-built for conferences, workshops, and tech events across India and beyond. It streamlines registration, payments, check-ins, and networking — making it the go-to platform for large-scale professional events.",
-  },
-  {
-    name: "Business Standard",
-    logo: "/sponsors/business-standard.png",
-    category: "Associate Sponsor",
-    desc: "Business Standard is one of India's most respected business dailies and digital media platforms, delivering authoritative coverage of markets, economy, policy, and corporate strategy. With millions of readers, it is an essential source of business intelligence for decision-makers across India.",
-  },
-];
-
-const LEGACY_ASSOCIATE = associateSponsors;
-const mediaPartners: Partner[] = [
-  {
-    name: "Silicon India",
-    logo: "/media-partners/silicon-india.webp",
-    category: "Media Partner",
-    desc: "Silicon India is a leading technology magazine and digital platform covering IT trends, CXO interviews, and innovation across India's thriving tech ecosystem. It reaches senior technology and business leaders with in-depth analysis and executive profiles.",
-  },
-  {
-    name: "Analytics Insight",
-    logo: "/media-partners/analytics-insight.png",
-    category: "Media Partner",
-    desc: "Analytics Insight is a premier digital platform covering artificial intelligence, big data, analytics, and emerging technology for enterprise leaders. It publishes research, rankings, and thought leadership content consumed by millions of technology professionals globally.",
-  },
-  {
-    name: "CIO Tech",
-    logo: "/media-partners/cio-tech.webp",
-    category: "Media Partner",
-    desc: "CIO Tech is a trusted publication for senior IT decision-makers, covering cloud computing, cybersecurity, digital transformation, and technology leadership. It provides CIOs and CTOs with the strategic insights needed to navigate fast-changing technology landscapes.",
-  },
-  {
-    name: "CIO Look",
-    logo: "/media-partners/cio-look.webp",
-    category: "Media Partner",
-    desc: "CIO Look is a global business and technology magazine that recognises inspiring leaders and technology innovators shaping the future of enterprise. It features in-depth profiles, leadership interviews, and coverage of the most impactful digital transformations worldwide.",
-  },
-  {
-    name: "CIO Tech World",
-    logo: "/media-partners/ciotechworld.webp",
-    category: "Media Partner",
-    desc: "CIO Tech World is a technology media platform focused on digital innovation, enterprise IT strategy, and CXO thought leadership. It bridges the gap between technology and business, helping leaders make informed decisions in an era of rapid digital disruption.",
-  },
-  {
-    name: "CIO World Media",
-    logo: "/media-partners/cio-world-media.png",
-    category: "Media Partner",
-    desc: "CIO World Media is a digital media brand covering CIO perspectives, enterprise technology, and digital strategy across Asia and beyond. It connects technology leaders through content, events, and community platforms that foster knowledge sharing and collaboration.",
-  },
-  {
-    name: "Insights Success",
-    logo: "/media-partners/insights-success.png",
-    category: "Media Partner",
-    desc: "Insights Success is a global business magazine featuring success stories, leadership insights, and innovation across industries. It has profiled thousands of companies and leaders worldwide, becoming a trusted platform for organisations to share their growth stories.",
-  },
-  {
-    name: "Magnate Media",
-    logo: "/media-partners/magnate-media.png",
-    category: "Media Partner",
-    desc: "Magnate Media is a dynamic media and content company covering business leadership, entrepreneurship, and industry trends. It produces editorial content and digital properties that celebrate innovation and highlight the leaders driving meaningful change across industries.",
-  },
-  {
-    name: "CIO Prime",
-    logo: "/media-partners/cio-prime.png",
-    category: "Media Partner",
-    desc: "CIO Prime is a specialist publication focused exclusively on chief information officers and technology leadership, covering IT strategy, digital transformation, and enterprise innovation. It provides CIOs with the peer insights and analysis needed to lead effectively.",
-  },
-  {
-    name: "The Women Globe",
-    logo: "/media-partners/the-women-globe.png",
-    category: "Media Partner",
-    desc: "The Women Globe is a global platform championing women leadership, entrepreneurship, and gender diversity in business. It spotlights trailblazing women across industries and advocates for more inclusive workplaces through compelling editorial and community initiatives.",
-  },
-  {
-    name: "The Prime Today",
-    logo: "/media-partners/the-prime-today.png",
-    category: "Media Partner",
-    desc: "The Prime Today is a digital news and content platform delivering timely coverage of business, technology, and lifestyle stories from around the globe. It reaches a broad audience of professionals and decision-makers with curated, credible content.",
-  },
-  {
-    name: "The Dubai Icons",
-    logo: "/media-partners/the-dubai-icons.png",
-    category: "Media Partner",
-    desc: "The Dubai Icons is a premium media brand recognising iconic leaders, businesses, and innovations that are shaping Dubai's standing on the global stage. It profiles the city's most influential figures and the companies driving its world-class ambitions.",
-  },
-  {
-    name: "ZEX PR Wire",
-    logo: "/media-partners/zex.webp",
-    category: "Media Partner",
-    desc: "ZEX PR Wire is a global press release distribution and digital PR platform that connects businesses with thousands of media outlets, journalists, and online publications worldwide. It helps brands amplify their announcements and build credibility at scale.",
-  },
-  {
-    name: "The African Icons",
-    logo: "/media-partners/the-african-icons.png",
-    category: "Media Partner",
-    desc: "The African Icons is a pan-African platform celebrating outstanding leaders, entrepreneurs, and innovators making a lasting impact across the continent. It tells the stories of Africa's most influential change-makers through compelling editorial and digital content.",
-  },
-  {
-    name: "Healthcare Elites",
-    logo: "/media-partners/healthcare-elites.png",
-    category: "Media Partner",
-    desc: "Healthcare Elites is a specialist publication spotlighting excellence in healthcare leadership, innovation, and patient experience globally. It connects healthcare professionals and decision-makers with the ideas, technologies, and leaders shaping the future of healthcare.",
-  },
-  {
-    name: "News Karnataka",
-    logo: "/media-partners/news-karnataka.png",
-    category: "Media Partner",
-    desc: "News Karnataka is Karnataka's leading digital news portal, delivering comprehensive coverage of regional, national, and business news to a wide and engaged readership. It is an essential media touchpoint for reaching audiences across Bengaluru and Karnataka.",
-  },
-  {
-    name: "ACN Newswire",
-    logo: "/media-partners/Acnnewswire.webp",
-    category: "Media Partner",
-    desc: "ACN Newswire is a leading press release distribution service across Asia Pacific, connecting businesses, startups, and enterprises with media, investors, and audiences across the region. It has been a trusted PR distribution partner for thousands of organisations across Asia.",
-  },
-  {
-    name: "Startup News",
-    logo: "/media-partners/startupnews.png",
-    category: "Media Partner",
-    desc: "Startup News is a digital platform dedicated to covering startup ecosystems, entrepreneurship, funding rounds, and innovation stories across India. It is the go-to source for founders, investors, and professionals who want to stay ahead of India's fast-moving startup landscape.",
-  },
-];
-
-const LEGACY_MEDIA = mediaPartners;
-
-const ASSOCIATION_PARTNERS: Partner[] = [
-  {
-    name: "Customer Experience Professionals Association",
-    logo: "/sponsors/konfhub.png",
-    category: "Association Partner",
-    desc: "A global community of CX practitioners driving standards, education, and advocacy for customer experience excellence.",
-  },
-];
-
 export default function PartnersPage() {
   const [active, setActive] = useState<Partner | null>(null);
   const [tab, setTab] = useState<TabKey>("overview");
+
+  // Live data from KonfHub
+  const [sponsors,     setSponsors]     = useState<Partner[]>([]);
+  const [exhibitors,   setExhibitors]   = useState<Partner[]>([]);
+  const [mediaPartners, setMediaPartners] = useState<Partner[]>([]);
+  const [partnersLoading, setPartnersLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("/api/partners")
+      .then((r) => r.json())
+      .then((d) => {
+        setSponsors(d.sponsors ?? []);
+        setExhibitors(d.exhibitors ?? []);
+        setMediaPartners(d.mediaPartners ?? []);
+      })
+      .catch(() => {/* silently keep empty arrays */})
+      .finally(() => setPartnersLoading(false));
+  }, []);
+
+  // Keep local aliases so the rest of the render is unchanged
+  const strategicSponsors = sponsors.filter(
+    (s) => s.category?.toLowerCase().includes("strategic") || s.category?.toLowerCase().includes("title") || s.category?.toLowerCase().includes("platinum")
+  );
+  const associateSponsors = sponsors.filter(
+    (s) => !strategicSponsors.includes(s)
+  );
+  const LEGACY_ASSOCIATE = associateSponsors;
+  const LEGACY_MEDIA = mediaPartners;
 
   // Lock body scroll when modal is open
   useEffect(() => {
@@ -618,11 +467,10 @@ export default function PartnersPage() {
         <div className="pt-tabbar">
           <div className="pt-tabbar-inner">
             {([
-              ["overview",     "Overview"],
-              ["sponsors",     "Sponsors"],
-              ["exhibitors",   "Exhibitors"],
-              ["media",        "Media"],
-              ["associations", "Associations"],
+              ["overview",   "Overview"],
+              ["sponsors",   "Sponsors"],
+              ["exhibitors", "Exhibitors"],
+              ["media",      "Media"],
             ] as [TabKey, string][]).map(([id, label]) => (
               <button key={id} className={`pt-tab${tab === id ? " active" : ""}`} onClick={() => setTab(id)}>
                 {label}
@@ -638,8 +486,8 @@ export default function PartnersPage() {
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 2, background: "rgba(255,255,255,0.04)", marginBottom: 48 }}>
                 {[
                   { val: "2", lbl: "Strategic Sponsors" },
-                  { val: `${associateSponsors.length}`, lbl: "Associate Sponsors" },
-                  { val: `${mediaPartners.length}`, lbl: "Media Partners" },
+                  { val: partnersLoading ? "..." : `${associateSponsors.length}`, lbl: "Associate Sponsors" },
+                  { val: partnersLoading ? "..." : `${mediaPartners.length}`, lbl: "Media Partners" },
                   { val: "40+", lbl: "Countries Reached" },
                 ].map(s => (
                   <div key={s.lbl} style={{ background: "var(--bg-surface)", padding: "28px 24px", textAlign: "center" }}>
@@ -699,7 +547,7 @@ export default function PartnersPage() {
 
           <div className="pt-block-head">
             <div className="pt-block-title">Official <em>Sponsors</em></div>
-            <div className="pt-block-count">{strategicSponsors.length + LEGACY_ASSOCIATE.length} Partners · 4 June 2026</div>
+            <div className="pt-block-count">{partnersLoading ? "Loading..." : `${strategicSponsors.length + LEGACY_ASSOCIATE.length} Partners`} · 4 June 2026</div>
           </div>
 
           {strategicSponsors.length > 0 && (
@@ -751,45 +599,31 @@ export default function PartnersPage() {
 
         {/* ── EXHIBITORS TAB ── */}
         {tab === "exhibitors" && (
-          <div className="pt-section">
-            <div className="pt-block-head">
-              <div className="pt-block-title">Exhibition <em>Floor</em></div>
-              <div className="pt-block-count">4 June 2026 · Bengaluru</div>
-            </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "start", marginBottom: 48 }}>
-              <div>
-                <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: "var(--coral)", marginBottom: 12 }}>Exhibition Opportunity</div>
-                <h2 style={{ fontSize: "clamp(22px, 3vw, 38px)", fontWeight: 900, letterSpacing: "-0.02em", color: "#fff", lineHeight: 1.15, marginBottom: 16 }}>Showcase Your <span style={{ color: "var(--gold)" }}>CX Solutions</span></h2>
-                <p style={{ fontSize: 15, color: "var(--text-body)", lineHeight: 1.8, marginBottom: 24 }}>
-                  The World CX Summit exhibition floor gives technology providers, solution vendors, and service companies direct access to 400+ senior CX decision-makers in a single day. Live demos, real conversations, and qualified pipeline.
-                </p>
+          <div className="pt-section-alt">
+            <div className="pt-section">
+              <div className="pt-sec-head">
+                <div className="pt-sec-overline">Exhibitors</div>
+                <h2 className="pt-sec-h2">Exhibition <em>Floor</em></h2>
+                <p className="pt-sec-sub">{partnersLoading ? "Loading..." : `${exhibitors.length} exhibiting brand${exhibitors.length !== 1 ? "s" : ""}`} · 4 June 2026 · Bengaluru</p>
+              </div>
+              <div className="pt-associate-grid">
+                {exhibitors.map((s) => (
+                  <div key={s.name} className="pt-tile pt-associate-tile" onClick={() => setActive(s)} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setActive(s)} aria-label={`Learn more about ${s.name}`}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={s.logo} alt={s.name} />
+                    <div className="pt-tile-hint">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                      About
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div style={{ marginTop: 40, textAlign: "center" }}>
                 <Link href="/enquire" className="wcx-btn-primary" style={{ display: "inline-flex" }}>
                   Enquire About Exhibition Space
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </Link>
               </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                {[
-                  { num: "01", title: "Prime Exhibition Space", desc: "High-traffic floor positions in the main networking and break area — maximum dwell time." },
-                  { num: "02", title: "Live Product Demonstrations", desc: "Dedicated demo slots to show your solution in action to pre-qualified buyers." },
-                  { num: "03", title: "Lead Scanning Technology", desc: "Scan delegate badges to capture qualified leads with full contact details and session interests." },
-                  { num: "04", title: "Hosted Buyer Programme", desc: "Pre-arranged 1:1 meetings with senior CX decision-makers matched to your target profile." },
-                  { num: "05", title: "Exhibition Catalogue Listing", desc: "Full profile in the delegate app and printed event guide distributed to all 400+ attendees." },
-                  { num: "06", title: "Post-Event Follow-Up Support", desc: "Lead list and introductions to delegates who visited your stand after the event." },
-                ].map(item => (
-                  <div key={item.num} style={{ background: "var(--bg-surface)", border: "1px solid var(--border)", padding: "18px 22px", display: "flex", gap: 16 }}>
-                    <div style={{ fontSize: 11, fontWeight: 900, color: "var(--gold)", opacity: 0.5, minWidth: 24 }}>{item.num}</div>
-                    <div>
-                      <div style={{ fontSize: 13, fontWeight: 800, color: "#fff", marginBottom: 4 }}>{item.title}</div>
-                      <div style={{ fontSize: 12, color: "var(--text-body)", lineHeight: 1.65 }}>{item.desc}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div style={{ background: "rgba(201,168,76,0.06)", border: "1px solid rgba(201,168,76,0.15)", padding: "24px 28px", textAlign: "center" }}>
-              <p style={{ fontSize: 14, color: "var(--gold)", fontWeight: 600, marginBottom: 12 }}>Exhibition spaces are limited. Early bookings receive preferred floor positioning.</p>
-              <Link href="/enquire" className="wcx-btn-outline" style={{ display: "inline-flex" }}>Request Exhibition Pack</Link>
             </div>
           </div>
         )}
@@ -801,7 +635,7 @@ export default function PartnersPage() {
               <div className="pt-sec-head">
                 <div className="pt-sec-overline">Media Partners</div>
                 <h2 className="pt-sec-h2">Our <em>Media</em> Network</h2>
-                <p className="pt-sec-sub">{mediaPartners.length} publications across India and globally amplifying World CX Summit coverage.</p>
+                <p className="pt-sec-sub">{partnersLoading ? "Loading..." : `${mediaPartners.length} publications`} across India and globally amplifying World CX Summit coverage.</p>
               </div>
               <div className="pt-media-grid">
                 {LEGACY_MEDIA.map((m) => (
@@ -822,64 +656,6 @@ export default function PartnersPage() {
                 </Link>
               </div>
             </div>
-          </div>
-        )}
-
-        {/* ── ASSOCIATIONS TAB ── */}
-        {tab === "associations" && (
-          <div className="pt-section">
-            <div className="pt-block-head">
-              <div className="pt-block-title">Association <em>Partners</em></div>
-              <div className="pt-block-count">Industry Bodies · Professional Communities</div>
-            </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "start", marginBottom: 48 }}>
-              <div>
-                <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: "var(--coral)", marginBottom: 12 }}>Association Partnership</div>
-                <h2 style={{ fontSize: "clamp(22px, 3vw, 38px)", fontWeight: 900, letterSpacing: "-0.02em", color: "#fff", lineHeight: 1.15, marginBottom: 16 }}>Grow Your <span style={{ color: "var(--gold)" }}>CX Community</span></h2>
-                <p style={{ fontSize: 15, color: "var(--text-body)", lineHeight: 1.8, marginBottom: 24 }}>
-                  Association partnerships give professional bodies and industry organisations the opportunity to engage their members with India&apos;s leading CX event. Co-promote to your network, run joint initiatives, and position your association at the centre of CX leadership in India.
-                </p>
-                <Link href="/enquire" className="wcx-btn-primary" style={{ display: "inline-flex" }}>
-                  Enquire About Association Partnership
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </Link>
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                {[
-                  { title: "Member Discount Codes", desc: "Exclusive delegate pass discounts distributed to your members — a tangible benefit that drives engagement." },
-                  { title: "Co-Branded Marketing", desc: "Joint promotions across your email, social, and event channels. Combined reach, shared credibility." },
-                  { title: "Panel Representation", desc: "Opportunity to nominate a speaker or panellist from your association to the programme committee." },
-                  { title: "Exhibition Presence", desc: "Dedicated association area on the exhibition floor for member-to-member engagement during networking sessions." },
-                ].map(item => (
-                  <div key={item.title} style={{ background: "var(--bg-surface)", border: "1px solid var(--border)", padding: "18px 22px" }}>
-                    <div style={{ fontSize: 13, fontWeight: 800, color: "#fff", marginBottom: 6 }}>{item.title}</div>
-                    <div style={{ fontSize: 12, color: "var(--text-body)", lineHeight: 1.65 }}>{item.desc}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {ASSOCIATION_PARTNERS.length > 0 && (
-              <>
-                <div className="pt-tier-label">
-                  <div className="pt-tier-line coral" />
-                  <span className="pt-tier-text coral">Current Association Partners</span>
-                  <div className="pt-tier-line coral" />
-                </div>
-                <div className="pt-associate-grid">
-                  {ASSOCIATION_PARTNERS.map((s) => (
-                    <div key={s.name} className="pt-tile pt-associate-tile" onClick={() => setActive(s)} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setActive(s)} aria-label={`Learn more about ${s.name}`}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={s.logo} alt={s.name} />
-                      <div className="pt-tile-hint">
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                        About
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </>
-            )}
           </div>
         )}
 

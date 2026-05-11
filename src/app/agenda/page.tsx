@@ -279,6 +279,9 @@ export default function AgendaPage() {
         }
         .ag-session-title { font-size: 14px; font-weight: 800; color: #fff; line-height: 1.4; margin-bottom: 6px; }
         .ag-session-desc { font-size: 12px; color: var(--text-body); line-height: 1.7; }
+        .ag-session-desc ul { margin: 6px 0 0 16px; padding: 0; list-style: disc; }
+        .ag-session-desc li { margin-bottom: 4px; }
+        .ag-session-desc p { margin: 0 0 4px; }
         .ag-snap-note {
           background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.15);
           padding: 18px 24px; margin-top: 32px; border-radius: 10px;
@@ -552,7 +555,7 @@ export default function AgendaPage() {
                             {cfg.label}
                           </span>
                           <div className="ag-session-title">{s.title as string}</div>
-                          {s.desc && <div className="ag-session-desc">{s.desc as string}</div>}
+                          {s.desc && <div className="ag-session-desc" dangerouslySetInnerHTML={{ __html: s.desc as string }} />}
                           {s.speakers.length > 0 && (
                             <div className="ag-session-speakers">
                               {s.speakers.map((sp, i) => (
