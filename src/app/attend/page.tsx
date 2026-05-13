@@ -8,6 +8,7 @@ const HS_PORTAL = "2953901";
 const HS_FORMS = {
   sponsorExhibitor: "b91487d4-9b3a-40c8-a1f4-47e92cd97e27",
   speaker:          "c5a765f2-77cc-40a6-8fa8-9e266ee81069",
+  media:            "816c065c-3d80-4961-a6d5-a2b44344b258",
 };
 
 function HubSpotForm({ formId, targetId }: { formId: string; targetId: string }) {
@@ -1023,10 +1024,10 @@ export default function AttendPage() {
                 <div className="att-overline">Media Partnership</div>
                 <h1 className="att-h1">Cover India&apos;s <em style={{ color: "#C9A84C" }}>CX Summit</em></h1>
                 <p className="att-sub">World CX Summit is India's premier customer experience event. Media partners and accredited journalists get full access to cover the event, interview speakers, and publish exclusive content from the summit floor.</p>
-                <a href="/enquire" className="att-hero-cta" style={{ background: "#C9A84C" }}>
+                <button onClick={() => document.getElementById("enquire-form")?.scrollIntoView({ behavior: "smooth" })} className="att-hero-cta" style={{ background: "#C9A84C", border: "none", cursor: "pointer" }}>
                   Apply for Media Partnership
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
+                </button>
               </div>
             </div>
             <div className="att-benefits-section">
@@ -1057,10 +1058,23 @@ export default function AttendPage() {
                     ))}
                   </div>
                 </div>
-                <a href="/enquire" className="att-hero-cta" style={{ background: "#C9A84C", flexShrink: 0 }}>
+                <button onClick={() => document.getElementById("enquire-form")?.scrollIntoView({ behavior: "smooth" })} className="att-hero-cta" style={{ background: "#C9A84C", flexShrink: 0, border: "none", cursor: "pointer" }}>
                   Apply Now
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
+                </button>
+              </div>
+            </div>
+
+            {/* Embedded Media Partner Form */}
+            <div id="enquire-form" className="att-form-section">
+              <div className="att-form-heading">
+                <span className="att-form-overline">Media Partnership Enquiry</span>
+                <h2 className="att-form-h2">Apply for <span>Media Partnership</span></h2>
+                <p className="att-form-desc">Fill in the form below and our media team will respond within one business day with accreditation details and the official media pack.</p>
+              </div>
+              <div className="att-form-card" style={{ borderColor: "rgba(201,168,76,0.20)" }}>
+                <div className="att-form-card-bar" style={{ background: "linear-gradient(90deg, #C9A84C, #36BCB0)" }} />
+                <HubSpotForm formId={HS_FORMS.media} targetId="hs-media-form" />
               </div>
             </div>
           </>
