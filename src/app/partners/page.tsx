@@ -43,7 +43,9 @@ export default function PartnersPage() {
   }, []);
 
   // Keep local aliases so the rest of the render is unchanged
-  const strategicSponsors = sponsors;
+  const goldSponsors = sponsors.filter(s => s.category?.toLowerCase().includes("gold"));
+  const bronzeSponsors = sponsors.filter(s => s.category?.toLowerCase().includes("bronze"));
+  const strategicSponsors = goldSponsors;
   const LEGACY_ASSOCIATE: Partner[] = [];
   const LEGACY_MEDIA = mediaPartners;
 
@@ -554,17 +556,17 @@ export default function PartnersPage() {
             <div className="pt-block-count">{partnersLoading ? "Loading..." : `${strategicSponsors.length + LEGACY_ASSOCIATE.length} Partners`} · 4 June 2026</div>
           </div>
 
-          {strategicSponsors.length > 0 && (
+          {goldSponsors.length > 0 && (
             <>
               <div className="pt-tier-label">
-                <div className="pt-tier-line coral" />
-                <span className="pt-tier-text coral">Sponsors</span>
-                <div className="pt-tier-line coral" />
+                <div className="pt-tier-line gold" />
+                <span className="pt-tier-text gold">Gold Sponsors</span>
+                <div className="pt-tier-line gold" />
               </div>
-              <div className="pt-strategic-row">
-                {strategicSponsors.map((s) => (
+              <div className="pt-strategic-row" style={{ marginBottom: 44 }}>
+                {goldSponsors.map((s) => (
                   <div key={s.name} className="pt-tile pt-strategic-tile" onClick={() => setActive(s)} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setActive(s)} aria-label={`Learn more about ${s.name}`}>
-                    <div className="pt-strategic-badge">Sponsor</div>
+                    <div className="pt-strategic-badge" style={{ color: "var(--gold)", background: "rgba(201,168,76,0.08)", borderColor: "rgba(201,168,76,0.22)" }}>Gold</div>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={s.logo} alt={s.name} />
                     <div className="pt-tile-hint">
@@ -577,16 +579,17 @@ export default function PartnersPage() {
             </>
           )}
 
-          {LEGACY_ASSOCIATE.length > 0 && (
+          {bronzeSponsors.length > 0 && (
             <>
               <div className="pt-tier-label">
-                <div className="pt-tier-line gold" />
-                <span className="pt-tier-text gold">Exhibitors</span>
-                <div className="pt-tier-line gold" />
+                <div className="pt-tier-line coral" />
+                <span className="pt-tier-text coral" style={{ color: "#CD7F32", borderColor: "rgba(205,127,50,0.4)" }}>Bronze Sponsors</span>
+                <div className="pt-tier-line coral" style={{ background: "rgba(205,127,50,0.40)" }} />
               </div>
-              <div className="pt-associate-grid">
-                {LEGACY_ASSOCIATE.map((s) => (
-                  <div key={s.name} className="pt-tile pt-associate-tile" onClick={() => setActive(s)} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setActive(s)} aria-label={`Learn more about ${s.name}`}>
+              <div className="pt-strategic-row">
+                {bronzeSponsors.map((s) => (
+                  <div key={s.name} className="pt-tile pt-strategic-tile" style={{ borderColor: "rgba(205,127,50,0.18)" }} onClick={() => setActive(s)} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setActive(s)} aria-label={`Learn more about ${s.name}`}>
+                    <div className="pt-strategic-badge" style={{ color: "#CD7F32", background: "rgba(205,127,50,0.08)", borderColor: "rgba(205,127,50,0.22)" }}>Bronze</div>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={s.logo} alt={s.name} />
                     <div className="pt-tile-hint">
