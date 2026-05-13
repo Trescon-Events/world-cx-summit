@@ -25,7 +25,7 @@ export default function PartnersPage() {
   }, []);
 
   // Live data from KonfHub
-  const [sponsors,     setSponsors]     = useState<Partner[]>([]);
+  const [sponsorCategories, setSponsorCategories] = useState<{ name: string; order: number; sponsors: Partner[] }[]>([]);
   const [exhibitors,   setExhibitors]   = useState<Partner[]>([]);
   const [mediaPartners, setMediaPartners] = useState<Partner[]>([]);
   const [partnersLoading, setPartnersLoading] = useState(true);
@@ -34,7 +34,7 @@ export default function PartnersPage() {
     fetch("/api/partners")
       .then((r) => r.json())
       .then((d) => {
-        setSponsors(d.sponsors ?? []);
+        setSponsorCategories(d.sponsorCategories ?? []);
         setExhibitors(d.exhibitors ?? []);
         setMediaPartners(d.mediaPartners ?? []);
       })
@@ -42,11 +42,7 @@ export default function PartnersPage() {
       .finally(() => setPartnersLoading(false));
   }, []);
 
-  // Keep local aliases so the rest of the render is unchanged
-  const goldSponsors = sponsors.filter(s => s.category?.toLowerCase().includes("gold"));
-  const bronzeSponsors = sponsors.filter(s => s.category?.toLowerCase().includes("bronze"));
-  const strategicSponsors = goldSponsors;
-  const LEGACY_ASSOCIATE: Partner[] = [];
+  const totalSponsors = sponsorCategories.reduce((acc, c) => acc + c.sponsors.length, 0);
   const LEGACY_MEDIA = mediaPartners;
 
   // Lock body scroll when modal is open
@@ -491,7 +487,7 @@ export default function PartnersPage() {
             <div className="pt-section">
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 2, background: "rgba(255,255,255,0.04)", marginBottom: 48 }}>
                 {[
-                  { val: "2", lbl: "Sponsors" },
+                  { val: partnersLoading ? "..." : `${totalSponsors}`, lbl: "Sponsors" },
                   { val: partnersLoading ? "..." : `${exhibitors.length}`, lbl: "Exhibitors" },
                   { val: partnersLoading ? "..." : `${mediaPartners.length}`, lbl: "Media Partners" },
                   { val: "40+", lbl: "Countries Reached" },
@@ -505,7 +501,7 @@ export default function PartnersPage() {
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16 }}>
                 {[
-                  { title: "Sponsors", count: `${strategicSponsors.length} Partner${strategicSponsors.length !== 1 ? "s" : ""}`, desc: "Category-exclusive, premium brand positioning across all summit touchpoints — from keynote branding to delegate bags.", cta: "sponsors" as TabKey, accent: "var(--coral)" },
+                  { title: "Sponsors", count: `${totalSponsors} Partner${totalSponsors !== 1 ? "s" : ""}`, desc: "Category-exclusive, premium brand positioning across all summit touchpoints — from keynote branding to delegate bags.", cta: "sponsors" as TabKey, accent: "var(--coral)" },
                   { title: "Exhibitors", count: `${exhibitors.length} Partners`, desc: "Strong visibility with exhibition space, delegate communications, and session branding opportunities.", cta: "sponsors" as TabKey, accent: "var(--gold)" },
                   { title: "Media Partners", count: `${mediaPartners.length} Publications`, desc: "Pan-India and global media coverage across digital, print, and broadcast reaching millions of business readers.", cta: "media" as TabKey, accent: "var(--coral)" },
                 ].map(item => (
@@ -550,46 +546,30 @@ export default function PartnersPage() {
         {/* ── SPONSORS TAB ── */}
         {tab === "sponsors" && (
         <div className="pt-section">
-
           <div className="pt-block-head">
             <div className="pt-block-title">Official <em>Sponsors</em></div>
-            <div className="pt-block-count">{partnersLoading ? "Loading..." : `${strategicSponsors.length + LEGACY_ASSOCIATE.length} Partners`} · 4 June 2026</div>
+            <div className="pt-block-count">{partnersLoading ? "Loading..." : `${totalSponsors} Partner${totalSponsors !== 1 ? "s" : ""}`} · 4 June 2026</div>
           </div>
 
-          {goldSponsors.length > 0 && (
-            <>
-              <div className="pt-tier-label">
-                <div className="pt-tier-line gold" />
-                <span className="pt-tier-text gold">Gold Sponsors</span>
-                <div className="pt-tier-line gold" />
-              </div>
-              <div className="pt-strategic-row" style={{ marginBottom: 44 }}>
-                {goldSponsors.map((s) => (
-                  <div key={s.name} className="pt-tile pt-strategic-tile" onClick={() => setActive(s)} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setActive(s)} aria-label={`Learn more about ${s.name}`}>
-                    <div className="pt-strategic-badge" style={{ color: "var(--gold)", background: "rgba(201,168,76,0.08)", borderColor: "rgba(201,168,76,0.22)" }}>Gold</div>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={s.logo} alt={s.name} />
-                    <div className="pt-tile-hint">
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                      About
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </>
+          {partnersLoading && (
+            <div style={{ textAlign: "center", padding: "40px 0", color: "var(--text-muted)", fontSize: 13 }}>Loading sponsors...</div>
           )}
 
-          {bronzeSponsors.length > 0 && (
-            <>
+          {!partnersLoading && totalSponsors === 0 && (
+            <div style={{ textAlign: "center", padding: "40px 0", color: "var(--text-muted)", fontSize: 13 }}>Sponsors to be announced.</div>
+          )}
+
+          {sponsorCategories.map((cat, ci) => (
+            <div key={cat.name} style={{ marginBottom: ci < sponsorCategories.length - 1 ? 48 : 0 }}>
               <div className="pt-tier-label">
                 <div className="pt-tier-line coral" />
-                <span className="pt-tier-text coral" style={{ color: "#CD7F32", borderColor: "rgba(205,127,50,0.4)" }}>Bronze Sponsors</span>
-                <div className="pt-tier-line coral" style={{ background: "rgba(205,127,50,0.40)" }} />
+                <span className="pt-tier-text coral">{cat.name}</span>
+                <div className="pt-tier-line coral" />
               </div>
               <div className="pt-strategic-row">
-                {bronzeSponsors.map((s) => (
-                  <div key={s.name} className="pt-tile pt-strategic-tile" style={{ borderColor: "rgba(205,127,50,0.18)" }} onClick={() => setActive(s)} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setActive(s)} aria-label={`Learn more about ${s.name}`}>
-                    <div className="pt-strategic-badge" style={{ color: "#CD7F32", background: "rgba(205,127,50,0.08)", borderColor: "rgba(205,127,50,0.22)" }}>Bronze</div>
+                {cat.sponsors.map((s) => (
+                  <div key={s.name} className="pt-tile pt-strategic-tile" onClick={() => setActive(s)} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setActive(s)} aria-label={`Learn more about ${s.name}`}>
+                    <div className="pt-strategic-badge">{cat.name}</div>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={s.logo} alt={s.name} />
                     <div className="pt-tile-hint">
@@ -599,8 +579,8 @@ export default function PartnersPage() {
                   </div>
                 ))}
               </div>
-            </>
-          )}
+            </div>
+          ))}
         </div>
         )}
 
