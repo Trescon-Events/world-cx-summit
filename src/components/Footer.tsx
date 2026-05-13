@@ -2,7 +2,6 @@
 import Link from "next/link";
 
 const PASS_URL    = "https://konfhub.com/checkout/world-cx-summit-awards?ticketId=93844%7C1%3B&selectedCode=MKTWEBSITE";
-const ENQUIRE_URL = "https://share.hsforms.com/1uRSH1Js6QMih9EfpLNl-Jw1rb8t";
 
 const socials = [
   {
@@ -288,7 +287,7 @@ export default function Footer() {
             <ul className="ft-links">
               <li><a href="https://www.tresconglobal.com/about" target="_blank" rel="noopener noreferrer">About Us</a></li>
               <li><Link href="/blog">Blog &amp; News</Link></li>
-              <li><a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer">Contact Us</a></li>
+              <li><Link href="/enquire">Contact Us</Link></li>
             </ul>
           </div>
 
@@ -296,9 +295,9 @@ export default function Footer() {
           <div>
             <div className="ft-col-title">Useful Links</div>
             <ul className="ft-links">
-              <li><a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer">Media Enquiries</a></li>
-              <li><a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer">Sponsorship</a></li>
-              <li><a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer">Affiliate Program</a></li>
+              <li><Link href="/enquire">Media Enquiries</Link></li>
+              <li><Link href="/attend?tab=sponsor#enquire-form">Sponsorship</Link></li>
+              <li><Link href="/enquire">Affiliate Program</Link></li>
               <li><Link href="/partners">Sponsors</Link></li>
             </ul>
           </div>

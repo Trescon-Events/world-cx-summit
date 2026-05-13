@@ -1,9 +1,51 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 
-const PASS_URL    = "https://konfhub.com/checkout/world-cx-summit-awards?ticketId=93844%7C1%3B&selectedCode=MKTWEBSITE";
-const ENQUIRE_URL = "https://share.hsforms.com/1uRSH1Js6QMih9EfpLNl-Jw1rb8t";
+const PASS_URL = "https://konfhub.com/checkout/world-cx-summit-awards?ticketId=93844%7C1%3B&selectedCode=MKTWEBSITE";
+
+const HS_PORTAL = "2953901";
+const HS_FORMS = {
+  sponsorExhibitor: "b91487d4-9b3a-40c8-a1f4-47e92cd97e27",
+  speaker:          "c5a765f2-77cc-40a6-8fa8-9e266ee81069",
+};
+
+function HubSpotForm({ formId, targetId }: { formId: string; targetId: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const loaded = useRef(false);
+
+  useEffect(() => {
+    loaded.current = false;
+  }, [formId]);
+
+  useEffect(() => {
+    if (loaded.current) return;
+    loaded.current = true;
+
+    const init = () => {
+      if (typeof (window as any).hbspt === "undefined" || !ref.current) return;
+      ref.current.innerHTML = "";
+      (window as any).hbspt.forms.create({
+        portalId: HS_PORTAL,
+        formId,
+        region: "na1",
+        target: `#${targetId}`,
+      });
+    };
+
+    if (typeof (window as any).hbspt !== "undefined") {
+      init();
+    } else {
+      const s = document.createElement("script");
+      s.src = "//js.hsforms.net/forms/embed/v2.js";
+      s.charset = "utf-8";
+      s.onload = () => setTimeout(init, 100);
+      document.head.appendChild(s);
+    }
+  }, [formId, targetId]);
+
+  return <div id={targetId} ref={ref} style={{ minHeight: 120 }} />;
+}
 
 const STATS = [
   { value: "400+", label: "Senior Attendees" },
@@ -61,7 +103,7 @@ const PASS_INCLUDES = [
   "Post-event session recordings",
 ];
 
-type Tab = "overview" | "delegate" | "sponsor" | "exhibitor" | "media-partner" | "faqs";
+type Tab = "overview" | "delegate" | "sponsor" | "exhibitor" | "speaker" | "media-partner" | "faqs";
 
 export default function AttendPage() {
   const [tab, setTab] = useState<Tab>("overview");
@@ -70,8 +112,13 @@ export default function AttendPage() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const t = params.get("tab") as Tab | null;
-    if (t && (["overview","delegate","sponsor","exhibitor","media-partner","faqs"] as string[]).includes(t)) {
+    if (t && (["overview","delegate","sponsor","exhibitor","speaker","media-partner","faqs"] as string[]).includes(t)) {
       setTab(t);
+      if (window.location.hash === "#enquire-form") {
+        setTimeout(() => {
+          document.getElementById("enquire-form")?.scrollIntoView({ behavior: "smooth" });
+        }, 400);
+      }
     }
   }, []);
 
@@ -544,6 +591,48 @@ export default function AttendPage() {
           white-space: nowrap;
         }
 
+        /* ── EMBEDDED FORM SECTION ── */
+        .att-form-section {
+          max-width: 820px;
+          margin: 0 auto;
+          padding: 72px 40px 100px;
+        }
+        .att-form-heading {
+          text-align: center;
+          margin-bottom: 48px;
+        }
+        .att-form-overline {
+          font-size: 10px; font-weight: 700; letter-spacing: 0.22em;
+          text-transform: uppercase; color: var(--coral);
+          display: block; margin-bottom: 14px;
+        }
+        .att-form-h2 {
+          font-size: clamp(24px, 3vw, 36px);
+          font-weight: 900; letter-spacing: -0.02em;
+          color: #fff; margin-bottom: 14px;
+        }
+        .att-form-h2 span { color: var(--gold); }
+        .att-form-h2 em { color: #36BCB0; font-style: normal; }
+        .att-form-desc {
+          font-size: 14px; color: var(--text-body);
+          max-width: 480px; margin: 0 auto;
+          line-height: 1.75;
+        }
+        .att-form-card {
+          background: var(--bg-surface);
+          border: 1px solid rgba(255,255,255,0.08);
+          position: relative;
+          overflow: hidden;
+          padding: 48px 52px 56px;
+        }
+        .att-form-card-bar {
+          position: absolute; top: 0; left: 0; right: 0; height: 2px;
+        }
+        @media (max-width: 640px) {
+          .att-form-section { padding: 48px 24px 72px; }
+          .att-form-card { padding: 36px 24px 44px; }
+        }
+
         /* Responsive */
         @media (max-width: 900px) {
           .att-stats-grid { grid-template-columns: repeat(2, 1fr); }
@@ -581,6 +670,7 @@ export default function AttendPage() {
               ["delegate",      "Delegate"],
               ["sponsor",       "Sponsor"],
               ["exhibitor",     "Exhibitor"],
+              ["speaker",       "Speaker"],
               ["media-partner", "Media Partner"],
               ["faqs",          "FAQs"],
             ] as [Tab, string][]).map(([id, label]) => (
@@ -680,7 +770,7 @@ export default function AttendPage() {
                   Get Your Pass
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
-                <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-outline">
+                <a href="/enquire" className="wcx-btn-outline">
                   Enquire Now
                 </a>
               </div>
@@ -745,10 +835,10 @@ export default function AttendPage() {
                 <div className="att-overline">Sponsorship Opportunities</div>
                 <h1 className="att-h1">Reach <em style={{ color: "#C9A84C" }}>400+ CX Decision-Makers</em></h1>
                 <p className="att-sub">Sponsoring World CX Summit puts your brand in front of India's most senior customer experience leadership — in a focused, high-trust environment where business gets done.</p>
-                <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="att-hero-cta" style={{ background: "#C9A84C" }}>
+                <button onClick={() => document.getElementById("enquire-form")?.scrollIntoView({ behavior: "smooth" })} className="att-hero-cta" style={{ background: "#C9A84C", border: "none", cursor: "pointer" }}>
                   Enquire About Sponsorship
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
+                </button>
               </div>
             </div>
             <div className="att-benefits-section">
@@ -778,10 +868,23 @@ export default function AttendPage() {
                     ))}
                   </div>
                 </div>
-                <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="att-hero-cta" style={{ background: "#C9A84C", flexShrink: 0 }}>
-                  Get Sponsorship Deck
+                <button onClick={() => document.getElementById("enquire-form")?.scrollIntoView({ behavior: "smooth" })} className="att-hero-cta" style={{ background: "#C9A84C", flexShrink: 0, border: "none", cursor: "pointer" }}>
+                  Enquire Now
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
+                </button>
+              </div>
+            </div>
+
+            {/* Embedded Sponsorship Form */}
+            <div id="enquire-form" className="att-form-section">
+              <div className="att-form-heading">
+                <span className="att-form-overline">Sponsorship Enquiry</span>
+                <h2 className="att-form-h2">Get in Touch About <span>Sponsorship</span></h2>
+                <p className="att-form-desc">Fill in the form below and our partnerships team will respond within one business day with the full sponsorship deck.</p>
+              </div>
+              <div className="att-form-card" style={{ borderColor: "rgba(201,168,76,0.20)" }}>
+                <div className="att-form-card-bar" style={{ background: "linear-gradient(90deg, #C9A84C, #36BCB0)" }} />
+                <HubSpotForm formId={HS_FORMS.sponsorExhibitor} targetId="hs-sponsor-form" />
               </div>
             </div>
           </>
@@ -795,10 +898,10 @@ export default function AttendPage() {
                 <div className="att-overline">Exhibitor Opportunities</div>
                 <h1 className="att-h1">Showcase to <em style={{ color: "#36BCB0" }}>Serious Buyers</em></h1>
                 <p className="att-sub">The World CX Summit exhibition floor puts your product or solution in front of 400+ CX leaders who are actively evaluating technology, services, and partners. No tyre-kickers — only decision-makers.</p>
-                <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="att-hero-cta">
+                <button onClick={() => document.getElementById("enquire-form")?.scrollIntoView({ behavior: "smooth" })} className="att-hero-cta" style={{ border: "none", cursor: "pointer" }}>
                   Enquire About Exhibition
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
+                </button>
               </div>
             </div>
             <div className="att-benefits-section">
@@ -828,10 +931,85 @@ export default function AttendPage() {
                     ))}
                   </div>
                 </div>
-                <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="att-hero-cta" style={{ flexShrink: 0 }}>
-                  Book Your Stand
+                <button onClick={() => document.getElementById("enquire-form")?.scrollIntoView({ behavior: "smooth" })} className="att-hero-cta" style={{ flexShrink: 0, border: "none", cursor: "pointer" }}>
+                  Enquire Now
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
+                </button>
+              </div>
+            </div>
+
+            {/* Embedded Exhibitor Form (same as sponsor) */}
+            <div id="enquire-form" className="att-form-section">
+              <div className="att-form-heading">
+                <span className="att-form-overline">Exhibition Enquiry</span>
+                <h2 className="att-form-h2">Book Your <em>Exhibition Stand</em></h2>
+                <p className="att-form-desc">Complete the form below and our team will respond within one business day with stand options and pricing.</p>
+              </div>
+              <div className="att-form-card">
+                <div className="att-form-card-bar" style={{ background: "linear-gradient(90deg, #36BCB0, #C9A84C)" }} />
+                <HubSpotForm formId={HS_FORMS.sponsorExhibitor} targetId="hs-exhibitor-form" />
+              </div>
+            </div>
+          </>
+        )}
+
+        {/* ── SPEAKER TAB ── */}
+        {tab === "speaker" && (
+          <>
+            <div className="att-audience-hero">
+              <div className="att-audience-hero-inner">
+                <div className="att-overline">Apply to Speak</div>
+                <h1 className="att-h1">Share Your <em style={{ color: "#36BCB0" }}>CX Expertise</em></h1>
+                <p className="att-sub">World CX Summit brings together India's most senior CX leaders. We're looking for practitioners — not vendors — with real stories, bold perspectives, and proven results to share from the stage.</p>
+                <button onClick={() => document.getElementById("enquire-form")?.scrollIntoView({ behavior: "smooth" })} className="att-hero-cta" style={{ border: "none", cursor: "pointer" }}>
+                  Apply to Speak
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+            <div className="att-benefits-section">
+              <div className="att-benefits-grid">
+                {[
+                  { num: "01", title: "Keynote Sessions", desc: "30-minute solo keynotes for senior leaders with a bold, data-backed perspective on the future of customer experience." },
+                  { num: "02", title: "Panel Discussions", desc: "60-minute moderated panels of 4–5 speakers debating the most pressing CX challenges facing Indian enterprises." },
+                  { num: "03", title: "Fireside Chats", desc: "Intimate 20-minute conversations between a speaker and a moderator — ideal for personal stories and candid insights." },
+                  { num: "04", title: "Workshop Sessions", desc: "Hands-on, problem-solving sessions for a smaller breakout audience — ideal for practitioners with a practical methodology." },
+                  { num: "05", title: "Speaker Branding", desc: "Your photo, bio, and session listed on the event website, event app, and all marketing communications." },
+                  { num: "06", title: "Full Event Access", desc: "Speakers receive full-day delegate access, VIP networking sessions, and priority seating at the World CX Awards ceremony." },
+                ].map(b => (
+                  <div key={b.num} className="att-benefit-card">
+                    <div className="att-benefit-num" style={{ color: "#36BCB0" }}>{b.num}</div>
+                    <div className="att-benefit-title">{b.title}</div>
+                    <div className="att-benefit-desc">{b.desc}</div>
+                  </div>
+                ))}
+              </div>
+              <div className="att-audience-cta-strip">
+                <div>
+                  <div className="att-audience-cta-label">Ideal Speaker Profiles</div>
+                  <div className="att-audience-roles">
+                    {["Chief Customer Officer", "Head of CX", "VP Customer Experience", "CX Technology Leader", "Director of Service Design", "Chief Digital Officer"].map(r => (
+                      <span key={r} className="att-role-pill">{r}</span>
+                    ))}
+                  </div>
+                </div>
+                <button onClick={() => document.getElementById("enquire-form")?.scrollIntoView({ behavior: "smooth" })} className="att-hero-cta" style={{ flexShrink: 0, border: "none", cursor: "pointer" }}>
+                  Apply Now
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+
+            {/* Embedded Speaker Form */}
+            <div id="enquire-form" className="att-form-section">
+              <div className="att-form-heading">
+                <span className="att-form-overline">Speaker Application</span>
+                <h2 className="att-form-h2">Apply to <em>Speak</em></h2>
+                <p className="att-form-desc">Fill in the form below. Speaker applications are reviewed on a rolling basis and confirmed speakers are notified directly.</p>
+              </div>
+              <div className="att-form-card">
+                <div className="att-form-card-bar" style={{ background: "linear-gradient(90deg, #36BCB0, #C9A84C)" }} />
+                <HubSpotForm formId={HS_FORMS.speaker} targetId="hs-speaker-form" />
               </div>
             </div>
           </>
@@ -845,7 +1023,7 @@ export default function AttendPage() {
                 <div className="att-overline">Media Partnership</div>
                 <h1 className="att-h1">Cover India&apos;s <em style={{ color: "#C9A84C" }}>CX Summit</em></h1>
                 <p className="att-sub">World CX Summit is India's premier customer experience event. Media partners and accredited journalists get full access to cover the event, interview speakers, and publish exclusive content from the summit floor.</p>
-                <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="att-hero-cta" style={{ background: "#C9A84C" }}>
+                <a href="/enquire" className="att-hero-cta" style={{ background: "#C9A84C" }}>
                   Apply for Media Partnership
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
@@ -879,7 +1057,7 @@ export default function AttendPage() {
                     ))}
                   </div>
                 </div>
-                <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="att-hero-cta" style={{ background: "#C9A84C", flexShrink: 0 }}>
+                <a href="/enquire" className="att-hero-cta" style={{ background: "#C9A84C", flexShrink: 0 }}>
                   Apply Now
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
@@ -925,7 +1103,7 @@ export default function AttendPage() {
                 <div style={{ fontSize: 14, fontWeight: 700, color: "#fff", marginBottom: 4 }}>Still have questions?</div>
                 <div style={{ fontSize: 13, color: "var(--text-body)" }}>Our team responds to all enquiries within one business day.</div>
               </div>
-              <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-primary" style={{ flexShrink: 0 }}>
+              <a href="/enquire" className="wcx-btn-primary" style={{ flexShrink: 0 }}>
                 Contact Us
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>

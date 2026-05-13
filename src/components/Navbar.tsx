@@ -3,8 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Logo from "@/components/Logo";
 
-const PASS_URL    = "https://konfhub.com/checkout/world-cx-summit-awards?ticketId=93844%7C1%3B&selectedCode=MKTWEBSITE";
-const ENQUIRE_URL = "https://share.hsforms.com/1uRSH1Js6QMih9EfpLNl-Jw1rb8t";
+const PASS_URL = "https://konfhub.com/checkout/world-cx-summit-awards?ticketId=93844%7C1%3B&selectedCode=MKTWEBSITE";
 
 type Child = { href: string; label: string; external?: boolean };
 type NavItem =
@@ -16,12 +15,13 @@ const NAV: NavItem[] = [
   {
     label: "Attend",
     children: [
-      { href: "/attend",                 label: "Overview" },
-      { href: "/attend?tab=delegate",    label: "Delegate" },
-      { href: ENQUIRE_URL,               label: "Sponsor",       external: true },
-      { href: ENQUIRE_URL,               label: "Exhibitor",     external: true },
-      { href: ENQUIRE_URL,               label: "Media Partner", external: true },
-      { href: "/attend?tab=faqs",        label: "FAQs" },
+      { href: "/attend",                                  label: "Overview" },
+      { href: "/attend?tab=delegate",                     label: "Delegate" },
+      { href: "/attend?tab=sponsor#enquire-form",         label: "Sponsor" },
+      { href: "/attend?tab=exhibitor#enquire-form",       label: "Exhibitor" },
+      { href: "/attend?tab=speaker#enquire-form",         label: "Speaker" },
+      { href: "/attend?tab=media-partner",                label: "Media Partner" },
+      { href: "/attend?tab=faqs",                         label: "FAQs" },
     ],
   },
   {
@@ -36,20 +36,20 @@ const NAV: NavItem[] = [
   {
     label: "Partners",
     children: [
-      { href: "/partners",                  label: "Overview" },
-      { href: "/partners?tab=sponsors",     label: "Sponsors" },
-      { href: "/partners?tab=exhibitors",   label: "Exhibitors" },
-      { href: "/partners?tab=media",        label: "Media Partners" },
-      { href: ENQUIRE_URL,                  label: "Become a Partner", external: true },
+      { href: "/partners",                                label: "Overview" },
+      { href: "/partners?tab=sponsors",                   label: "Sponsors" },
+      { href: "/partners?tab=exhibitors",                 label: "Exhibitors" },
+      { href: "/partners?tab=media",                      label: "Media Partners" },
+      { href: "/attend?tab=sponsor#enquire-form",         label: "Become a Partner" },
     ],
   },
   {
     label: "Connect",
     children: [
-      { href: "/networking",                    label: "Overview" },
-      { href: "/networking",                    label: "Networking" },
-      { href: "/networking?tab=attendee-app",   label: "Attendee App" },
-      { href: ENQUIRE_URL,                      label: "Enquire", external: true },
+      { href: "/networking",                  label: "Overview" },
+      { href: "/networking",                  label: "Networking" },
+      { href: "/networking?tab=attendee-app", label: "Attendee App" },
+      { href: "/enquire",                     label: "Enquire" },
     ],
   },
   { href: "/knowledge-hub", label: "Knowledge Hub" },
@@ -342,7 +342,7 @@ export default function Navbar() {
           </Link>
 
           <div className="wcx-nav-ctas">
-            <a href={ENQUIRE_URL} className="wcx-nav-enquire" target="_blank" rel="noopener noreferrer">Enquire</a>
+            <Link href="/attend?tab=sponsor#enquire-form" className="wcx-nav-enquire">Enquire</Link>
             <a href={PASS_URL} className="wcx-nav-register" target="_blank" rel="noopener noreferrer">Register</a>
           </div>
 
@@ -419,7 +419,7 @@ export default function Navbar() {
           </span>
         </Link>
         <div className="wcx-mob-btns">
-          <a href={ENQUIRE_URL} className="wcx-btn-outline" style={{ textAlign: "center" }} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Enquire</a>
+          <Link href="/attend?tab=sponsor#enquire-form" className="wcx-btn-outline" style={{ textAlign: "center" }} onClick={() => setMenuOpen(false)}>Enquire</Link>
           <a href={PASS_URL} className="wcx-btn-primary" style={{ textAlign: "center" }} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Register</a>
         </div>
       </div>

@@ -1,6 +1,5 @@
 "use client";
 
-const SPEAK_URL = "https://share.hsforms.com/1xadl8nfMQKaPqJ4mbugQaQ1rb8t";
 
 const topics = [
   {
@@ -302,7 +301,7 @@ export default function TopicsSection() {
               </p>
             </div>
             <div className="wcx-topics-head-cta">
-              <a href={SPEAK_URL} target="_blank" rel="noopener noreferrer" className="wcx-topics-speak-btn">
+              <a href="/attend?tab=speaker#enquire-form" className="wcx-topics-speak-btn">
                 <span className="wcx-topics-speak-icon">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
                     <path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/>

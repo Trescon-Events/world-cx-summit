@@ -2,8 +2,6 @@
 import { useState } from "react";
 import Link from "next/link";
 
-const SPEAK_URL   = "https://share.hsforms.com/1xadl8nfMQKaPqJ4mbugQaQ1rb8t";
-const ENQUIRE_URL = "https://share.hsforms.com/1uRSH1Js6QMih9EfpLNl-Jw1rb8t";
 
 const RESOURCES = [
   {
@@ -213,11 +211,11 @@ export default function KnowledgeHubPage() {
           <h3>Speak at World CX Summit 2026</h3>
           <p>Share your expertise with 400+ senior CX leaders. Applications open for keynotes, panels, and fireside chats.</p>
           <div className="kh-cta-btns">
-            <a href={SPEAK_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-primary">
+            <a href="/attend?tab=speaker#enquire-form" className="wcx-btn-primary">
               Apply to Speak
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
-            <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-outline">Enquire</a>
+            <a href="/enquire" className="wcx-btn-outline">Enquire</a>
           </div>
         </div>
       </div>

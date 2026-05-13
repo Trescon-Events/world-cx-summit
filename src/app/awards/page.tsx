@@ -4,7 +4,6 @@ import Link from "next/link";
 
 const HS_PORTAL_ID  = "2953901";
 const HS_FORM_ID    = "a6e0172c-e29d-4e0c-8549-94bc8b4e8ec6";
-const NOMINATE_URL  = "https://share.hsforms.com/1puAXLOKdTgyFSZS8i06Oxg1rb8t";
 
 function AwardsNominationForm() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -657,7 +656,7 @@ export default function AwardsPage() {
               <span>14th Global Edition</span>
             </div>
             <div className="aw-hero-btns">
-              <a href={NOMINATE_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-gold">
+              <a href="/awards#nominate" className="wcx-btn-gold">
                 Nominate Now
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>
@@ -691,7 +690,7 @@ export default function AwardsPage() {
               <p className="aw-award-desc">
                 Celebrating CX professionals for industry leadership, strategic influence and their significant contribution towards delivering excellence and innovation in the CX space. We aim to benchmark CX excellence and innovation in India and recognise the immense talent within the industry — the true flag bearers of customer experience.
               </p>
-              <a href={NOMINATE_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-gold">
+              <a href="/awards#nominate" className="wcx-btn-gold">
                 Nominate for CX Award
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>
@@ -708,7 +707,7 @@ export default function AwardsPage() {
               <p className="aw-award-desc">
                 Honouring marketing visionaries for their industry leadership, strategic impact, and substantial contributions in advancing excellence and innovation within the marketing sphere. Recognising the leaders and innovators who are redefining how brands connect with customers in India&apos;s fast-evolving marketplace.
               </p>
-              <a href={NOMINATE_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-outline">
+              <a href="/awards#nominate" className="wcx-btn-outline">
                 Nominate for Marketing Award
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>

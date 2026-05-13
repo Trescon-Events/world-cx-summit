@@ -4,8 +4,6 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 
 const PASS_URL    = "https://konfhub.com/checkout/world-cx-summit-awards?ticketId=93844%7C1%3B&selectedCode=MKTWEBSITE";
-const ENQUIRE_URL = "https://share.hsforms.com/1uRSH1Js6QMih9EfpLNl-Jw1rb8t";
-const SPEAK_URL   = "https://share.hsforms.com/1xadl8nfMQKaPqJ4mbugQaQ1rb8t";
 
 /* ── Rolling stat digit ── */
 const DIGIT_H = 44;
@@ -578,11 +576,11 @@ export default function Hero() {
               Register Now
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
-            <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-gold">
+            <a href="/attend?tab=sponsor#enquire-form" className="wcx-btn-gold">
               Sponsor / Exhibit
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
-            <a href={SPEAK_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-outline">Speak at the Summit</a>
+            <a href="/attend?tab=speaker#enquire-form" className="wcx-btn-outline">Speak at the Summit</a>
           </div>
         </div>
 

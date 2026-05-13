@@ -241,3 +241,117 @@ img, video { display: block; max-width: 100%; }
   0%,100% { opacity:1; transform:scale(1); }
   50%      { opacity:0.4; transform:scale(0.65); }
 }
+
+/* ── HubSpot Form Dark Theme ── */
+.hs-form fieldset {
+  max-width: 100% !important;
+  border: none !important;
+}
+.hs-form .hs-form-field {
+  margin-bottom: 20px !important;
+}
+.hs-form label {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: rgba(255,255,255,0.55) !important;
+  margin-bottom: 8px !important;
+  display: block !important;
+}
+.hs-form input[type="text"],
+.hs-form input[type="email"],
+.hs-form input[type="tel"],
+.hs-form input[type="number"],
+.hs-form select,
+.hs-form textarea {
+  width: 100% !important;
+  background: rgba(255,255,255,0.04) !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  border-radius: 8px !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  font-family: inherit !important;
+  padding: 13px 16px !important;
+  outline: none !important;
+  transition: border-color 0.2s, box-shadow 0.2s !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+}
+.hs-form input:focus,
+.hs-form select:focus,
+.hs-form textarea:focus {
+  border-color: rgba(54,188,176,0.55) !important;
+  box-shadow: 0 0 0 3px rgba(54,188,176,0.12) !important;
+}
+.hs-form input::placeholder,
+.hs-form textarea::placeholder {
+  color: rgba(255,255,255,0.25) !important;
+}
+.hs-form select option {
+  background: #0F1E38 !important;
+  color: #fff !important;
+}
+.hs-form textarea {
+  resize: vertical !important;
+  min-height: 100px !important;
+}
+.hs-form .hs-error-msgs {
+  list-style: none !important;
+  margin-top: 6px !important;
+}
+.hs-form .hs-error-msgs li label {
+  font-size: 11px !important;
+  color: #ff6b6b !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 500 !important;
+}
+.hs-form .hs-button {
+  background: var(--coral) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  padding: 15px 40px !important;
+  cursor: pointer !important;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s !important;
+  font-family: inherit !important;
+  margin-top: 8px !important;
+  width: 100% !important;
+}
+.hs-form .hs-button:hover {
+  background: var(--coral-light) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 0 24px rgba(54,188,176,0.45) !important;
+}
+.hs-form .hs-richtext {
+  font-size: 12px !important;
+  color: rgba(255,255,255,0.40) !important;
+  line-height: 1.6 !important;
+  margin-bottom: 12px !important;
+}
+.hs-form .legal-consent-container {
+  font-size: 11px !important;
+  color: rgba(255,255,255,0.38) !important;
+  line-height: 1.6 !important;
+  margin-top: 16px !important;
+}
+.hs-form .legal-consent-container input[type="checkbox"] {
+  width: auto !important;
+  margin-right: 8px !important;
+  accent-color: var(--coral) !important;
+}
+.hs-form .inputs-list {
+  list-style: none !important;
+}
+.submitted-message {
+  text-align: center !important;
+  padding: 40px 20px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: var(--coral) !important;
+}
