@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 
-const ENQUIRE_URL = "https://share.hsforms.com/1uRSH1Js6QMih9EfpLNl-Jw1rb8t";
 
 type TabKey = "overview" | "sponsors" | "exhibitors" | "media";
 
@@ -44,13 +43,8 @@ export default function PartnersPage() {
   }, []);
 
   // Keep local aliases so the rest of the render is unchanged
-  const strategicSponsors = sponsors.filter(
-    (s) => s.category?.toLowerCase().includes("strategic") || s.category?.toLowerCase().includes("title") || s.category?.toLowerCase().includes("platinum")
-  );
-  const associateSponsors = sponsors.filter(
-    (s) => !strategicSponsors.includes(s)
-  );
-  const LEGACY_ASSOCIATE = associateSponsors;
+  const strategicSponsors = sponsors;
+  const LEGACY_ASSOCIATE: Partner[] = [];
   const LEGACY_MEDIA = mediaPartners;
 
   // Lock body scroll when modal is open
@@ -466,7 +460,7 @@ export default function PartnersPage() {
               <div className="pt-overline">World CX Summit 2026</div>
               <h1 className="pt-h1">Our <em>Partners</em><br />&amp; Sponsors</h1>
             </div>
-            <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-primary">
+            <a href="/attend?tab=sponsor#enquire-form" className="wcx-btn-primary">
               Become a Partner
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
@@ -495,8 +489,8 @@ export default function PartnersPage() {
             <div className="pt-section">
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 2, background: "rgba(255,255,255,0.04)", marginBottom: 48 }}>
                 {[
-                  { val: "2", lbl: "Strategic Sponsors" },
-                  { val: partnersLoading ? "..." : `${associateSponsors.length}`, lbl: "Associate Sponsors" },
+                  { val: "2", lbl: "Sponsors" },
+                  { val: partnersLoading ? "..." : `${exhibitors.length}`, lbl: "Exhibitors" },
                   { val: partnersLoading ? "..." : `${mediaPartners.length}`, lbl: "Media Partners" },
                   { val: "40+", lbl: "Countries Reached" },
                 ].map(s => (
@@ -509,8 +503,8 @@ export default function PartnersPage() {
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16 }}>
                 {[
-                  { title: "Strategic Sponsors", count: `${strategicSponsors.length} Partner${strategicSponsors.length !== 1 ? "s" : ""}`, desc: "Category-exclusive, premium brand positioning across all summit touchpoints — from keynote branding to delegate bags.", cta: "sponsors" as TabKey, accent: "var(--coral)" },
-                  { title: "Associate Sponsors", count: `${associateSponsors.length} Partners`, desc: "Strong visibility with exhibition space, delegate communications, and session branding opportunities.", cta: "sponsors" as TabKey, accent: "var(--gold)" },
+                  { title: "Sponsors", count: `${strategicSponsors.length} Partner${strategicSponsors.length !== 1 ? "s" : ""}`, desc: "Category-exclusive, premium brand positioning across all summit touchpoints — from keynote branding to delegate bags.", cta: "sponsors" as TabKey, accent: "var(--coral)" },
+                  { title: "Exhibitors", count: `${exhibitors.length} Partners`, desc: "Strong visibility with exhibition space, delegate communications, and session branding opportunities.", cta: "sponsors" as TabKey, accent: "var(--gold)" },
                   { title: "Media Partners", count: `${mediaPartners.length} Publications`, desc: "Pan-India and global media coverage across digital, print, and broadcast reaching millions of business readers.", cta: "media" as TabKey, accent: "var(--coral)" },
                 ].map(item => (
                   <div key={item.title} style={{ background: "var(--bg-surface)", border: "1px solid var(--border)", padding: "28px 24px", cursor: "pointer", transition: "border-color 0.3s" }}
@@ -564,13 +558,13 @@ export default function PartnersPage() {
             <>
               <div className="pt-tier-label">
                 <div className="pt-tier-line coral" />
-                <span className="pt-tier-text coral">Strategic Sponsors</span>
+                <span className="pt-tier-text coral">Sponsors</span>
                 <div className="pt-tier-line coral" />
               </div>
               <div className="pt-strategic-row">
                 {strategicSponsors.map((s) => (
                   <div key={s.name} className="pt-tile pt-strategic-tile" onClick={() => setActive(s)} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setActive(s)} aria-label={`Learn more about ${s.name}`}>
-                    <div className="pt-strategic-badge">Strategic</div>
+                    <div className="pt-strategic-badge">Sponsor</div>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={s.logo} alt={s.name} />
                     <div className="pt-tile-hint">
@@ -587,7 +581,7 @@ export default function PartnersPage() {
             <>
               <div className="pt-tier-label">
                 <div className="pt-tier-line gold" />
-                <span className="pt-tier-text gold">Associate Sponsors</span>
+                <span className="pt-tier-text gold">Exhibitors</span>
                 <div className="pt-tier-line gold" />
               </div>
               <div className="pt-associate-grid">
@@ -629,7 +623,7 @@ export default function PartnersPage() {
                 ))}
               </div>
               <div style={{ marginTop: 40, textAlign: "center" }}>
-                <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-primary" style={{ display: "inline-flex" }}>
+                <a href="/attend?tab=sponsor#enquire-form" className="wcx-btn-primary" style={{ display: "inline-flex" }}>
                   Enquire About Exhibition Space
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
@@ -660,7 +654,7 @@ export default function PartnersPage() {
                 ))}
               </div>
               <div style={{ marginTop: 40, textAlign: "center" }}>
-                <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="wcx-btn-primary" style={{ display: "inline-flex" }}>
+                <a href="/attend?tab=sponsor#enquire-form" className="wcx-btn-primary" style={{ display: "inline-flex" }}>
                   Become a Media Partner
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
@@ -677,7 +671,7 @@ export default function PartnersPage() {
               Position your brand in front of 400+ senior CX leaders, technology heads and innovators. Explore exclusive sponsorship and media partnership opportunities.
             </p>
             <div className="pt-cta-btns">
-              <a href={ENQUIRE_URL} target="_blank" rel="noopener noreferrer" className="pt-btn-white">
+              <a href="/attend?tab=sponsor#enquire-form" className="pt-btn-white">
                 Enquire Now
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>
