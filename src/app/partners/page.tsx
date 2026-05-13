@@ -424,10 +424,72 @@ export default function PartnersPage() {
         }
         .pt-btn-ghost:hover { background: rgba(0,0,0,0.35); border-color: rgba(255,255,255,0.75); }
 
+        /* ── Sponsor tier rows (new layout) ── */
+        .spt-tiers {
+          display: flex; flex-direction: column; gap: 20px;
+        }
+        .spt-tier {
+          position: relative; overflow: hidden;
+          border: 1px solid; border-radius: 20px;
+          padding: 48px 52px;
+          transition: border-color 0.3s;
+        }
+        .spt-band {
+          position: absolute; inset: 0; pointer-events: none; z-index: 0;
+        }
+        .spt-inner {
+          position: relative; z-index: 1;
+          display: grid; grid-template-columns: 260px 1fr;
+          gap: 48px; align-items: center;
+        }
+        .spt-label {
+          display: flex; flex-direction: column; gap: 14px;
+        }
+        .spt-pill {
+          display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+          font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+          border: 1px solid; padding: 7px 18px; border-radius: 100px;
+        }
+        .spt-dot {
+          width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+        }
+        .spt-desc {
+          font-size: 14px; line-height: 1.65;
+          color: rgba(255,255,255,0.45); margin: 0;
+        }
+        .spt-vline {
+          width: 2px; height: 40px; border-radius: 2px; align-self: flex-start;
+        }
+        .spt-cards {
+          display: flex; flex-wrap: wrap; gap: 20px; align-items: center;
+        }
+        .spt-card {
+          position: relative;
+          border: 1px solid; border-radius: 18px; overflow: hidden;
+          cursor: pointer; transition: transform 0.22s, box-shadow 0.22s;
+          min-width: 260px; min-height: 150px;
+          display: flex; align-items: center; justify-content: center;
+          background: rgba(255,255,255,0.01);
+        }
+        .spt-card-bar {
+          position: absolute; top: 0; left: 0; right: 0; height: 3px; z-index: 2;
+        }
+        .spt-logo-wrap {
+          background: #fff; border-radius: 14px;
+          padding: 20px 32px; margin: 16px;
+          display: flex; align-items: center; justify-content: center;
+          position: relative; z-index: 1;
+        }
+        .spt-logo-wrap img {
+          max-width: 200px; max-height: 80px;
+          width: auto; height: auto; object-fit: contain; display: block;
+        }
+
         /* ── Responsive ── */
         @media (max-width: 1024px) {
           .pt-media-grid { grid-template-columns: repeat(4, 1fr); }
           .pt-associate-grid { grid-template-columns: repeat(2, 1fr); }
+          .spt-inner { grid-template-columns: 200px 1fr; gap: 32px; }
         }
         @media (max-width: 768px) {
           .pt-hero { padding: 48px 24px 40px; }
@@ -439,6 +501,10 @@ export default function PartnersPage() {
           .pt-modal { max-width: 100%; }
           .pt-modal-body { padding: 20px 18px 26px; }
           .pt-modal-logo-area { padding: 20px 24px; }
+          .spt-tier { padding: 36px 28px; }
+          .spt-inner { grid-template-columns: 1fr; gap: 24px; }
+          .spt-vline { display: none; }
+          .spt-card { min-width: unset; width: 100%; }
         }
         @media (max-width: 480px) {
           .pt-media-grid { grid-template-columns: repeat(3, 1fr); }
@@ -446,6 +512,7 @@ export default function PartnersPage() {
           .pt-modal-overlay { padding: 12px; align-items: flex-end; }
           .pt-modal { max-width: 100%; }
           .pt-tier-text { font-size: 11px; }
+          .spt-tier { padding: 28px 20px; }
         }
       `}</style>
 
@@ -559,28 +626,67 @@ export default function PartnersPage() {
             <div style={{ textAlign: "center", padding: "40px 0", color: "var(--text-muted)", fontSize: 13 }}>Sponsors to be announced.</div>
           )}
 
-          {sponsorCategories.map((cat, ci) => (
-            <div key={cat.name} style={{ marginBottom: ci < sponsorCategories.length - 1 ? 48 : 0 }}>
-              <div className="pt-tier-label">
-                <div className="pt-tier-line coral" />
-                <span className="pt-tier-text coral">{cat.name}</span>
-                <div className="pt-tier-line coral" />
-              </div>
-              <div className="pt-strategic-row">
-                {cat.sponsors.map((s) => (
-                  <div key={s.name} className="pt-tile pt-strategic-tile" onClick={() => setActive(s)} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setActive(s)} aria-label={`Learn more about ${s.name}`}>
-                    <div className="pt-strategic-badge">{cat.name}</div>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={s.logo} alt={s.name} />
-                    <div className="pt-tile-hint">
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                      About
+          <div className="spt-tiers">
+            {sponsorCategories.map((cat) => {
+              const n = cat.name.toLowerCase();
+              const color = n.includes("gold") ? "#D4AF37"
+                : n.includes("silver") ? "#C0C0C0"
+                : n.includes("bronze") ? "#CD7F32"
+                : n.includes("platinum") ? "#E8D5B7"
+                : n.includes("lead") || n.includes("title") || n.includes("headline") ? "#36BCB0"
+                : "var(--coral)";
+              const colorRgb = n.includes("gold") ? "212,175,55"
+                : n.includes("silver") ? "192,192,192"
+                : n.includes("bronze") ? "205,127,50"
+                : n.includes("platinum") ? "232,213,183"
+                : n.includes("lead") || n.includes("title") || n.includes("headline") ? "54,188,176"
+                : "232,132,92";
+              const desc = n.includes("gold") ? "Premier partners driving the World CX Summit experience."
+                : n.includes("silver") ? "Supporting sponsors amplifying the CX Summit reach."
+                : n.includes("bronze") ? "Valued sponsors supporting the CX Summit community."
+                : n.includes("platinum") ? "Headline partners with exclusive summit positioning."
+                : n.includes("lead") || n.includes("title") ? "Our headline partner shaping the future of CX."
+                : "Official partner of World CX Summit 2026.";
+
+              return (
+                <div key={cat.name} className="spt-tier" style={{ borderColor: `rgba(${colorRgb},0.18)`, background: `rgba(${colorRgb},0.02)` }}>
+                  <div className="spt-band" style={{ background: `radial-gradient(ellipse 70% 100% at 0% 50%, rgba(${colorRgb},0.10) 0%, transparent 70%)` }} />
+                  <div className="spt-inner">
+                    {/* Left label */}
+                    <div className="spt-label">
+                      <div className="spt-pill" style={{ color, borderColor: `rgba(${colorRgb},0.4)`, background: `rgba(${colorRgb},0.10)` }}>
+                        <span className="spt-dot" style={{ background: color, boxShadow: `0 0 8px ${color}` }} />
+                        {cat.name}
+                      </div>
+                      <p className="spt-desc">{desc}</p>
+                      <div className="spt-vline" style={{ background: `linear-gradient(to bottom, ${color}88, transparent)` }} />
+                    </div>
+                    {/* Right cards */}
+                    <div className="spt-cards">
+                      {cat.sponsors.map((s) => (
+                        <div
+                          key={s.name}
+                          className="spt-card"
+                          style={{ borderColor: `rgba(${colorRgb},0.25)` }}
+                          onClick={() => setActive(s)}
+                          role="button" tabIndex={0}
+                          onKeyDown={(e) => e.key === "Enter" && setActive(s)}
+                          onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.boxShadow = `0 8px 40px rgba(${colorRgb},0.2), 0 0 0 1px rgba(${colorRgb},0.35)`; (e.currentTarget as HTMLElement).style.transform = "translateY(-4px)"; }}
+                          onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.boxShadow = "none"; (e.currentTarget as HTMLElement).style.transform = "none"; }}
+                        >
+                          <div className="spt-card-bar" style={{ background: `linear-gradient(90deg, ${color}, rgba(${colorRgb},0.3))` }} />
+                          <div className="spt-logo-wrap">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={s.logo} alt={s.name} />
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   </div>
-                ))}
-              </div>
-            </div>
-          ))}
+                </div>
+              );
+            })}
+          </div>
         </div>
         )}
 
