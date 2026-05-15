@@ -51,10 +51,11 @@ const NAV: NavItem[] = [
     label: "Connect",
     href: "/networking",
     children: [
-      { href: "/networking",                  label: "Overview" },
-      { href: "/networking",                  label: "Networking" },
-      { href: "/networking?tab=attendee-app", label: "Attendee App" },
-      { href: "/enquire",                     label: "Enquire" },
+      { href: "/networking",                        label: "Overview" },
+      { href: "/networking?tab=attendee-app",       label: "Attendee App" },
+      { href: "/networking?tab=ai-matchmaking",     label: "AI Matchmaking" },
+      { href: "/networking?tab=photo-gallery",      label: "Photo Gallery" },
+      { href: "/networking?tab=whatsapp",           label: "WhatsApp Marketing" },
     ],
   },
   { href: "/knowledge-hub", label: "Knowledge Hub" },
@@ -66,7 +67,16 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen]     = useState(false);
   const [openDrop, setOpenDrop]     = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState<string | null>(null);
-  const navRef = useRef<HTMLElement>(null);
+  const navRef      = useRef<HTMLElement>(null);
+  const leaveTimer  = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const onNavEnter = (label: string) => {
+    if (leaveTimer.current) { clearTimeout(leaveTimer.current); leaveTimer.current = null; }
+    setOpenDrop(label);
+  };
+  const onNavLeave = () => {
+    leaveTimer.current = setTimeout(() => { setOpenDrop(null); leaveTimer.current = null; }, 120);
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -326,8 +336,8 @@ export default function Navbar() {
               item.children ? (
                 <li
                   key={item.label}
-                  onMouseEnter={() => setOpenDrop(item.label)}
-                  onMouseLeave={() => setOpenDrop(null)}
+                  onMouseEnter={() => onNavEnter(item.label)}
+                  onMouseLeave={onNavLeave}
                 >
                   <button
                     className={`wcx-nav-drop-trigger${openDrop === item.label ? " active" : ""}`}
@@ -339,7 +349,7 @@ export default function Navbar() {
                     </svg>
                   </button>
                   {openDrop === item.label && (
-                    <div className="wcx-dropdown">
+                    <div className="wcx-dropdown" onMouseEnter={() => onNavEnter(item.label)} onMouseLeave={onNavLeave}>
                       {item.children.map((c, ci) =>
                         c.external ? (
                           <a key={ci} href={c.href} className="wcx-dd-link" target="_blank" rel="noopener noreferrer" onClick={() => setOpenDrop(null)}>
