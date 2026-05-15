@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Logo from "@/components/Logo";
 
 const PASS_URL = "https://konfhub.com/checkout/world-cx-summit-awards?ticketId=93844%7C1%3B&selectedCode=MKTWEBSITE";
@@ -8,12 +9,13 @@ const PASS_URL = "https://konfhub.com/checkout/world-cx-summit-awards?ticketId=9
 type Child = { href: string; label: string; external?: boolean };
 type NavItem =
   | { href: string; label: string; children?: undefined }
-  | { label: string; href?: undefined; children: Child[] };
+  | { label: string; href: string; children: Child[] };
 
 const NAV: NavItem[] = [
   { href: "/", label: "Home" },
   {
     label: "Attend",
+    href: "/attend",
     children: [
       { href: "/attend",                                  label: "Overview" },
       { href: "/attend?tab=delegate",                     label: "Delegate" },
@@ -26,6 +28,7 @@ const NAV: NavItem[] = [
   },
   {
     label: "Agenda",
+    href: "/agenda",
     children: [
       { href: "/agenda",            label: "Overview" },
       { href: "/agenda?tab=agenda", label: "Agenda" },
@@ -35,6 +38,7 @@ const NAV: NavItem[] = [
   { href: "/speakers", label: "Speakers" },
   {
     label: "Partners",
+    href: "/partners",
     children: [
       { href: "/partners",                                label: "Overview" },
       { href: "/partners?tab=sponsors",                   label: "Sponsors" },
@@ -45,6 +49,7 @@ const NAV: NavItem[] = [
   },
   {
     label: "Connect",
+    href: "/networking",
     children: [
       { href: "/networking",                  label: "Overview" },
       { href: "/networking",                  label: "Networking" },
@@ -56,6 +61,7 @@ const NAV: NavItem[] = [
 ];
 
 export default function Navbar() {
+  const router = useRouter();
   const [scrolled, setScrolled]     = useState(false);
   const [menuOpen, setMenuOpen]     = useState(false);
   const [openDrop, setOpenDrop]     = useState<string | null>(null);
@@ -246,19 +252,41 @@ export default function Navbar() {
           padding: 24px 24px 40px; gap: 0; overflow-y: auto;
         }
         .wcx-mobile-menu.open { display: flex; }
-        .wcx-mob-link, .wcx-mob-trigger {
+        .wcx-mob-link {
           font-size: 16px; font-weight: 700;
           color: rgba(255,255,255,0.85); padding: 14px 0;
           border-bottom: 1px solid rgba(54,188,176,0.10);
           display: flex; align-items: center; justify-content: space-between;
           background: none; border-top: none; border-left: none; border-right: none;
           cursor: pointer; width: 100%; text-align: left; transition: color 0.2s;
+          text-decoration: none;
         }
-        .wcx-mob-link:hover, .wcx-mob-trigger:hover { color: var(--coral); }
+        .wcx-mob-link:hover { color: var(--coral); }
+
+        /* Split trigger row: label navigates, chevron toggles accordion */
+        .wcx-mob-trigger-row {
+          display: flex; align-items: center; justify-content: space-between;
+          border-bottom: 1px solid rgba(54,188,176,0.10);
+        }
+        .wcx-mob-trigger-label {
+          font-size: 16px; font-weight: 700;
+          color: rgba(255,255,255,0.85);
+          padding: 14px 0; flex: 1;
+          transition: color 0.2s; text-decoration: none;
+        }
+        .wcx-mob-trigger-label:hover { color: var(--coral); }
+        .wcx-mob-chevron-btn {
+          background: none; border: none; cursor: pointer;
+          padding: 14px 0 14px 20px;
+          display: flex; align-items: center;
+          color: rgba(255,255,255,0.45);
+          -webkit-tap-highlight-color: transparent;
+          transition: color 0.2s;
+        }
+        .wcx-mob-chevron-btn:hover { color: var(--coral); }
         .wcx-mob-chevron {
-          width: 16px; height: 16px; opacity: 0.5; transition: transform 0.2s;
+          width: 16px; height: 16px; transition: transform 0.2s;
         }
-        .wcx-mob-trigger.open .wcx-mob-chevron { transform: rotate(180deg); }
         .wcx-mob-children { overflow: hidden; transition: max-height 0.25s ease; }
         .wcx-mob-child {
           display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.06em;
@@ -303,7 +331,7 @@ export default function Navbar() {
                 >
                   <button
                     className={`wcx-nav-drop-trigger${openDrop === item.label ? " active" : ""}`}
-                    onClick={() => setOpenDrop(openDrop === item.label ? null : item.label)}
+                    onClick={() => router.push(item.href)}
                   >
                     {item.label}
                     <svg className="wcx-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -361,15 +389,28 @@ export default function Navbar() {
         {NAV.map((item) =>
           item.children ? (
             <div key={item.label}>
-              <button
-                className={`wcx-mob-trigger${mobileOpen === item.label ? " open" : ""}`}
-                onClick={() => setMobileOpen(mobileOpen === item.label ? null : item.label)}
-              >
-                {item.label}
-                <svg className="wcx-mob-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <path d="M6 9l6 6 6-6"/>
-                </svg>
-              </button>
+              <div className="wcx-mob-trigger-row">
+                <Link
+                  href={item.href}
+                  className="wcx-mob-trigger-label"
+                  onClick={() => { setMenuOpen(false); setMobileOpen(null); }}
+                >
+                  {item.label}
+                </Link>
+                <button
+                  className="wcx-mob-chevron-btn"
+                  onClick={() => setMobileOpen(mobileOpen === item.label ? null : item.label)}
+                  aria-label={`Toggle ${item.label} submenu`}
+                >
+                  <svg
+                    className="wcx-mob-chevron"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
+                    style={{ transform: mobileOpen === item.label ? "rotate(180deg)" : "none" }}
+                  >
+                    <path d="M6 9l6 6 6-6"/>
+                  </svg>
+                </button>
+              </div>
               <div
                 className="wcx-mob-children"
                 style={{ maxHeight: mobileOpen === item.label ? `${item.children.length * 48}px` : "0" }}

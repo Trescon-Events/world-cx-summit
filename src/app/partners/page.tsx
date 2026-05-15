@@ -743,7 +743,7 @@ export default function PartnersPage() {
                 ))}
               </div>
               <div style={{ marginTop: 40, textAlign: "center" }}>
-                <a href="/attend?tab=sponsor#enquire-form" className="wcx-btn-primary" style={{ display: "inline-flex" }}>
+                <a href="/attend?tab=media-partner#enquire-form" className="wcx-btn-primary" style={{ display: "inline-flex" }}>
                   Become a Media Partner
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>

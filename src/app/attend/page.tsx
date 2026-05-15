@@ -877,15 +877,17 @@ export default function AttendPage() {
             </div>
 
             {/* Embedded Sponsorship Form */}
-            <div id="enquire-form" className="att-form-section">
-              <div className="att-form-heading">
-                <span className="att-form-overline">Sponsorship Enquiry</span>
-                <h2 className="att-form-h2">Get in Touch About <span>Sponsorship</span></h2>
-                <p className="att-form-desc">Fill in the form below and our partnerships team will respond within one business day with the full sponsorship deck.</p>
-              </div>
-              <div className="att-form-card" style={{ borderColor: "rgba(201,168,76,0.20)" }}>
-                <div className="att-form-card-bar" style={{ background: "linear-gradient(90deg, #C9A84C, #36BCB0)" }} />
-                <HubSpotForm formId={HS_FORMS.sponsorExhibitor} targetId="hs-sponsor-form" />
+            <div style={{ background: "var(--bg-surface)", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+              <div id="enquire-form" className="att-form-section">
+                <div className="att-form-heading">
+                  <span className="att-form-overline">Sponsorship Enquiry</span>
+                  <h2 className="att-form-h2">Get in Touch About <span>Sponsorship</span></h2>
+                  <p className="att-form-desc">Fill in the form below and our partnerships team will respond within one business day with the full sponsorship deck.</p>
+                </div>
+                <div className="att-form-card" style={{ borderColor: "rgba(201,168,76,0.20)" }}>
+                  <div className="att-form-card-bar" style={{ background: "linear-gradient(90deg, #C9A84C, #36BCB0)" }} />
+                  <HubSpotForm formId={HS_FORMS.sponsorExhibitor} targetId="hs-sponsor-form" />
+                </div>
               </div>
             </div>
           </>
@@ -940,15 +942,17 @@ export default function AttendPage() {
             </div>
 
             {/* Embedded Exhibitor Form (same as sponsor) */}
-            <div id="enquire-form" className="att-form-section">
-              <div className="att-form-heading">
-                <span className="att-form-overline">Exhibition Enquiry</span>
-                <h2 className="att-form-h2">Book Your <em>Exhibition Stand</em></h2>
-                <p className="att-form-desc">Complete the form below and our team will respond within one business day with stand options and pricing.</p>
-              </div>
-              <div className="att-form-card">
-                <div className="att-form-card-bar" style={{ background: "linear-gradient(90deg, #36BCB0, #C9A84C)" }} />
-                <HubSpotForm formId={HS_FORMS.sponsorExhibitor} targetId="hs-exhibitor-form" />
+            <div style={{ background: "var(--bg-surface)", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+              <div id="enquire-form" className="att-form-section">
+                <div className="att-form-heading">
+                  <span className="att-form-overline">Exhibition Enquiry</span>
+                  <h2 className="att-form-h2">Book Your <em>Exhibition Stand</em></h2>
+                  <p className="att-form-desc">Complete the form below and our team will respond within one business day with stand options and pricing.</p>
+                </div>
+                <div className="att-form-card">
+                  <div className="att-form-card-bar" style={{ background: "linear-gradient(90deg, #36BCB0, #C9A84C)" }} />
+                  <HubSpotForm formId={HS_FORMS.sponsorExhibitor} targetId="hs-exhibitor-form" />
+                </div>
               </div>
             </div>
           </>
@@ -1002,15 +1006,17 @@ export default function AttendPage() {
             </div>
 
             {/* Embedded Speaker Form */}
-            <div id="enquire-form" className="att-form-section">
-              <div className="att-form-heading">
-                <span className="att-form-overline">Speaker Application</span>
-                <h2 className="att-form-h2">Apply to <em>Speak</em></h2>
-                <p className="att-form-desc">Fill in the form below. Speaker applications are reviewed on a rolling basis and confirmed speakers are notified directly.</p>
-              </div>
-              <div className="att-form-card">
-                <div className="att-form-card-bar" style={{ background: "linear-gradient(90deg, #36BCB0, #C9A84C)" }} />
-                <HubSpotForm formId={HS_FORMS.speaker} targetId="hs-speaker-form" />
+            <div style={{ background: "var(--bg-surface)", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+              <div id="enquire-form" className="att-form-section">
+                <div className="att-form-heading">
+                  <span className="att-form-overline">Speaker Application</span>
+                  <h2 className="att-form-h2">Apply to <em>Speak</em></h2>
+                  <p className="att-form-desc">Fill in the form below. Speaker applications are reviewed on a rolling basis and confirmed speakers are notified directly.</p>
+                </div>
+                <div className="att-form-card">
+                  <div className="att-form-card-bar" style={{ background: "linear-gradient(90deg, #36BCB0, #C9A84C)" }} />
+                  <HubSpotForm formId={HS_FORMS.speaker} targetId="hs-speaker-form" />
+                </div>
               </div>
             </div>
           </>
@@ -1066,15 +1072,17 @@ export default function AttendPage() {
             </div>
 
             {/* Embedded Media Partner Form */}
-            <div id="enquire-form" className="att-form-section">
-              <div className="att-form-heading">
-                <span className="att-form-overline">Media Partnership Enquiry</span>
-                <h2 className="att-form-h2">Apply for <span>Media Partnership</span></h2>
-                <p className="att-form-desc">Fill in the form below and our media team will respond within one business day with accreditation details and the official media pack.</p>
-              </div>
-              <div className="att-form-card" style={{ borderColor: "rgba(201,168,76,0.20)" }}>
-                <div className="att-form-card-bar" style={{ background: "linear-gradient(90deg, #C9A84C, #36BCB0)" }} />
-                <HubSpotForm formId={HS_FORMS.media} targetId="hs-media-form" />
+            <div style={{ background: "var(--bg-surface)", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+              <div id="enquire-form" className="att-form-section">
+                <div className="att-form-heading">
+                  <span className="att-form-overline">Media Partnership Enquiry</span>
+                  <h2 className="att-form-h2">Apply for <span>Media Partnership</span></h2>
+                  <p className="att-form-desc">Fill in the form below and our media team will respond within one business day with accreditation details and the official media pack.</p>
+                </div>
+                <div className="att-form-card" style={{ borderColor: "rgba(201,168,76,0.20)" }}>
+                  <div className="att-form-card-bar" style={{ background: "linear-gradient(90deg, #C9A84C, #36BCB0)" }} />
+                  <HubSpotForm formId={HS_FORMS.media} targetId="hs-media-form" />
+                </div>
               </div>
             </div>
           </>
