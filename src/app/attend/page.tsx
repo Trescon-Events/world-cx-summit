@@ -31,6 +31,8 @@ function HubSpotForm({ formId, targetId }: { formId: string; targetId: string })
         formId,
         region: "na1",
         target: `#${targetId}`,
+        cssRequired: "",
+        css: "",
       });
     };
 
@@ -630,47 +632,91 @@ export default function AttendPage() {
           position: absolute; top: 0; left: 0; right: 0; height: 2px;
         }
 
-        /* ── HubSpot form — consistent styling across all tabs ── */
-        .att-form-card .hs-form fieldset {
-          max-width: 100% !important; border: none !important; padding: 0 !important; margin: 0 !important;
+        /* ── HubSpot form — consistent dark styling across all tabs ── */
+        .att-form-card .hbspt-form,
+        .att-form-card .hs-form-private,
+        .att-form-card form { background: transparent !important; }
+
+        .att-form-card .hs-form fieldset,
+        .att-form-card .hs-form-private fieldset {
+          max-width: 100% !important; border: none !important;
+          padding: 0 !important; margin: 0 0 4px !important;
         }
-        .att-form-card .hs-form .hs-form-field { margin-bottom: 22px !important; }
-        .att-form-card .hs-form label {
+        .att-form-card .hs-form .hs-form-field,
+        .att-form-card .hs-form-private .hs-form-field {
+          margin-bottom: 22px !important;
+        }
+
+        /* Labels */
+        .att-form-card label,
+        .att-form-card .hs-form label,
+        .att-form-card .hs-form-private label {
           font-size: 10px !important; font-weight: 700 !important;
           letter-spacing: 0.14em !important; text-transform: uppercase !important;
-          color: rgba(255,255,255,0.45) !important; margin-bottom: 8px !important;
+          color: rgba(255,255,255,0.50) !important; margin-bottom: 8px !important;
           display: block !important; font-family: inherit !important;
+          background: transparent !important;
         }
+
+        /* All inputs, selects, textareas — covers .hs-input and type selectors */
+        .att-form-card .hs-input,
+        .att-form-card input.hs-input,
+        .att-form-card select.hs-input,
+        .att-form-card textarea.hs-input,
         .att-form-card .hs-form input[type="text"],
         .att-form-card .hs-form input[type="email"],
         .att-form-card .hs-form input[type="tel"],
         .att-form-card .hs-form input[type="number"],
+        .att-form-card .hs-form input[type="url"],
         .att-form-card .hs-form select,
-        .att-form-card .hs-form textarea {
-          background: rgba(255,255,255,0.04) !important;
-          border: 1px solid rgba(255,255,255,0.11) !important;
+        .att-form-card .hs-form textarea,
+        .att-form-card .hs-form-private input[type="text"],
+        .att-form-card .hs-form-private input[type="email"],
+        .att-form-card .hs-form-private input[type="tel"],
+        .att-form-card .hs-form-private select,
+        .att-form-card .hs-form-private textarea {
+          background: rgba(255,255,255,0.05) !important;
+          border: 1px solid rgba(255,255,255,0.14) !important;
           border-radius: 0 !important; color: #fff !important;
           padding: 12px 16px !important; width: 100% !important;
           font-size: 14px !important; font-family: inherit !important;
           box-sizing: border-box !important; outline: none !important;
           transition: border-color 0.2s, background 0.2s !important;
           appearance: none !important; -webkit-appearance: none !important;
+          box-shadow: none !important;
         }
-        .att-form-card .hs-form input::placeholder,
-        .att-form-card .hs-form textarea::placeholder {
-          color: rgba(255,255,255,0.22) !important;
-        }
+        .att-form-card input::placeholder,
+        .att-form-card textarea::placeholder { color: rgba(255,255,255,0.22) !important; }
+        .att-form-card .hs-input:focus,
         .att-form-card .hs-form input:focus,
         .att-form-card .hs-form select:focus,
-        .att-form-card .hs-form textarea:focus {
+        .att-form-card .hs-form textarea:focus,
+        .att-form-card .hs-form-private input:focus,
+        .att-form-card .hs-form-private select:focus {
           border-color: #36BCB0 !important;
-          background: rgba(54,188,176,0.05) !important;
+          background: rgba(54,188,176,0.06) !important;
         }
+        .att-form-card select option,
         .att-form-card .hs-form select option {
           background: #0A1628 !important; color: #fff !important;
         }
+
+        /* File upload */
+        .att-form-card input[type="file"] {
+          background: rgba(255,255,255,0.04) !important;
+          border: 1px solid rgba(255,255,255,0.14) !important;
+          color: rgba(255,255,255,0.55) !important;
+          padding: 10px 14px !important; font-size: 13px !important;
+          font-family: inherit !important; width: 100% !important;
+          box-sizing: border-box !important; cursor: pointer !important;
+        }
+
+        /* Submit button */
+        .att-form-card .hs-button,
+        .att-form-card .hs-button.primary,
+        .att-form-card input[type="submit"],
         .att-form-card .hs-form .hs-button,
-        .att-form-card .hs-form input[type="submit"] {
+        .att-form-card .hs-form-private .hs-button {
           background: #36BCB0 !important; color: #fff !important;
           font-size: 12px !important; font-weight: 700 !important;
           letter-spacing: 0.12em !important; text-transform: uppercase !important;
@@ -678,27 +724,38 @@ export default function AttendPage() {
           border-radius: 0 !important; cursor: pointer !important;
           font-family: inherit !important; transition: background 0.2s !important;
           margin-top: 8px !important; display: inline-block !important;
+          box-shadow: none !important;
         }
-        .att-form-card .hs-form .hs-button:hover,
-        .att-form-card .hs-form input[type="submit"]:hover {
-          background: #4ECFC4 !important;
+        .att-form-card .hs-button:hover,
+        .att-form-card input[type="submit"]:hover { background: #4ECFC4 !important; }
+
+        /* Errors, descriptions, success */
+        .att-form-card .hs-error-msgs {
+          list-style: none !important; padding: 0 !important; margin: 5px 0 0 !important;
         }
-        .att-form-card .hs-form .hs-error-msgs {
-          list-style: none !important; padding: 0 !important; margin: 4px 0 0 !important;
-        }
-        .att-form-card .hs-form .hs-error-msgs li,
-        .att-form-card .hs-form .hs-main-font-element {
+        .att-form-card .hs-error-msgs li,
+        .att-form-card .hs-main-font-element,
+        .att-form-card .no-list.hs-error-msgs li {
           font-size: 11px !important; color: #E8785A !important; font-family: inherit !important;
         }
-        .att-form-card .hs-form .hs-field-desc {
+        .att-form-card .hs-field-desc {
           font-size: 11px !important; color: rgba(255,255,255,0.30) !important;
           margin-top: 5px !important; font-family: inherit !important;
         }
-        .att-form-card .hs-form .actions { margin-top: 12px !important; }
+        .att-form-card .actions { margin-top: 12px !important; }
+        .att-form-card .submitted-message,
         .att-form-card .hs-form .submitted-message {
           font-size: 15px !important; color: #36BCB0 !important;
           font-weight: 700 !important; text-align: center !important;
-          padding: 20px 0 !important; font-family: inherit !important;
+          padding: 24px 0 !important; font-family: inherit !important;
+        }
+
+        /* Rich text block HubSpot injects (event banner on Sponsor form) */
+        .att-form-card .hs-richtext { margin-bottom: 28px !important; }
+        .att-form-card .hs-richtext img { max-width: 100% !important; display: block !important; }
+        .att-form-card .hs-richtext p {
+          color: rgba(255,255,255,0.70) !important; font-size: 14px !important;
+          line-height: 1.6 !important; font-family: inherit !important;
         }
 
         @media (max-width: 640px) {
